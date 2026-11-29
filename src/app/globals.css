@@ -1121,6 +1121,22 @@ body::before {
   }
 }
 
+/* Coupons page only. Hide LitBuy AI while the main claim button is on screen. */
+@media (max-width: 639px) {
+  body[data-coupon-claim-visible] .ai-launcher-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body:has([data-coupon-sticky]) .ai-launcher-fab {
+    bottom: calc(8.6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has([data-coupon-sticky]) .site-main {
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .mobile-dock {
   position: fixed;
   left: max(0.4rem, env(safe-area-inset-left, 0px));

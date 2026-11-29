@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import RegisterLink from "@/components/RegisterLink";
 import { trackConversion } from "@/lib/analytics-events";
@@ -29,36 +29,69 @@ function trackCoupon(
   });
 }
 
+/** Bottom dock plus the LitBuy AI button. A claim control in this band is covered. */
+const MOBILE_OBSTRUCTION_PX = 176;
+
+function claimButtonIsUsable(node: HTMLElement, viewportHeight: number) {
+  const rect = node.getBoundingClientRect();
+  if (rect.height <= 0) return false;
+  const limit = viewportHeight - MOBILE_OBSTRUCTION_PX;
+  return rect.top >= 0 && rect.bottom <= limit;
+}
+
 export default function CouponPageOffer() {
-  const offerRef = useRef<HTMLDivElement>(null);
+  const claimRef = useRef<HTMLAnchorElement>(null);
   const [sticky, setSticky] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     trackCoupon("coupon_page_view", "litbuy_coupons");
   }, []);
 
-  useEffect(() => {
-    const node = offerRef.current;
-    if (!node) return;
+  useLayoutEffect(() => {
+    const node = claimRef.current;
     const mobile = window.matchMedia("(max-width: 639px)");
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setSticky(mobile.matches && !entry.isIntersecting);
-      },
-      { threshold: 0, rootMargin: "0px 0px -72px 0px" }
-    );
-    observer.observe(node);
-
-    const onChange = () => {
-      if (!mobile.matches) setSticky(false);
+    const syncClaimChrome = (claimOnScreen: boolean) => {
+      const hideAi = claimOnScreen && mobile.matches;
+      const hidden = document.body.hasAttribute("data-coupon-claim-visible");
+      if (hideAi && !hidden) document.body.setAttribute("data-coupon-claim-visible", "");
+      else if (!hideAi && hidden) document.body.removeAttribute("data-coupon-claim-visible");
     };
-    mobile.addEventListener("change", onChange);
+
+    const claimOnScreen = () => {
+      if (!node) return false;
+      const rect = node.getBoundingClientRect();
+      return rect.height > 0 && rect.bottom > 12 && rect.top < window.innerHeight - 12;
+    };
+
+    const sync = () => {
+      const onScreen = mobile.matches && claimOnScreen();
+      syncClaimChrome(onScreen);
+      if (!mobile.matches || !node) {
+        setSticky(false);
+        return;
+      }
+      setSticky(!claimButtonIsUsable(node, window.innerHeight));
+    };
+
+    setMounted(true);
+    sync();
+
+    const observer = new IntersectionObserver(() => sync(), {
+      threshold: [0, 0.5, 1],
+    });
+    if (node) observer.observe(node);
+
+    mobile.addEventListener("change", sync);
+    window.addEventListener("resize", sync);
+    window.addEventListener("scroll", sync, { passive: true });
     return () => {
       observer.disconnect();
-      mobile.removeEventListener("change", onChange);
+      mobile.removeEventListener("change", sync);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("scroll", sync);
+      document.body.removeAttribute("data-coupon-claim-visible");
     };
   }, []);
 
@@ -80,9 +113,9 @@ export default function CouponPageOffer() {
             <RegisterLink
               location="litbuy_coupons_sticky"
               onClick={() => trackCoupon("coupon_sticky_signup_click", "coupon_sticky")}
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-3.5 py-2 text-xs font-black text-background"
+              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-accent px-3.5 py-2 text-[11px] font-black text-background"
             >
-              Claim Coupon
+              {CLAIM_LABEL}
             </RegisterLink>
           </div>,
           document.body
@@ -91,10 +124,7 @@ export default function CouponPageOffer() {
 
   return (
     <>
-      <div
-        ref={offerRef}
-        className="mt-3 rounded-2xl border border-accent/30 bg-panel px-3.5 py-2.5 shadow-[0_8px_24px_rgba(26,25,22,0.05)] sm:mt-5 sm:px-5 sm:py-4"
-      >
+      <div className="mt-3 rounded-2xl border border-accent/30 bg-panel px-3.5 py-2.5 shadow-[0_8px_24px_rgba(26,25,22,0.05)] sm:mt-5 sm:px-5 sm:py-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
           Current new user offer
         </p>
@@ -112,6 +142,7 @@ export default function CouponPageOffer() {
           </span>
         </p>
         <RegisterLink
+          ref={claimRef}
           location="litbuy_coupons_offer"
           onClick={() => trackCoupon("coupon_hero_signup_click", "coupon_hero")}
           className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-4 text-sm font-black text-background transition hover:bg-accent-hover sm:mt-3 sm:min-h-12"
