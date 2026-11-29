@@ -1121,8 +1121,13 @@ body::before {
   }
 }
 
-/* Coupons page only, and only while its mobile claim bar is on screen. */
+/* Coupons page only. Hide LitBuy AI while the main claim button is on screen. */
 @media (max-width: 639px) {
+  body[data-coupon-claim-visible] .ai-launcher-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   body:has([data-coupon-sticky]) .ai-launcher-fab {
     bottom: calc(8.6rem + env(safe-area-inset-bottom, 0px));
   }

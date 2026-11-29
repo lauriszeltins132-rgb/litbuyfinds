@@ -52,7 +52,22 @@ export default function CouponPageOffer() {
     const node = claimRef.current;
     const mobile = window.matchMedia("(max-width: 639px)");
 
+    const syncClaimChrome = (claimOnScreen: boolean) => {
+      const hideAi = claimOnScreen && mobile.matches;
+      const hidden = document.body.hasAttribute("data-coupon-claim-visible");
+      if (hideAi && !hidden) document.body.setAttribute("data-coupon-claim-visible", "");
+      else if (!hideAi && hidden) document.body.removeAttribute("data-coupon-claim-visible");
+    };
+
+    const claimOnScreen = () => {
+      if (!node) return false;
+      const rect = node.getBoundingClientRect();
+      return rect.height > 0 && rect.bottom > 12 && rect.top < window.innerHeight - 12;
+    };
+
     const sync = () => {
+      const onScreen = mobile.matches && claimOnScreen();
+      syncClaimChrome(onScreen);
       if (!mobile.matches || !node) {
         setSticky(false);
         return;
@@ -63,31 +78,20 @@ export default function CouponPageOffer() {
     setMounted(true);
     sync();
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!mobile.matches) {
-          setSticky(false);
-          return;
-        }
-        const usable =
-          entry.isIntersecting &&
-          entry.intersectionRatio >= 0.95 &&
-          claimButtonIsUsable(entry.target as HTMLElement, window.innerHeight);
-        setSticky(!usable);
-      },
-      {
-        threshold: [0, 0.95, 1],
-        rootMargin: `0px 0px -${MOBILE_OBSTRUCTION_PX}px 0px`,
-      }
-    );
+    const observer = new IntersectionObserver(() => sync(), {
+      threshold: [0, 0.5, 1],
+    });
     if (node) observer.observe(node);
 
     mobile.addEventListener("change", sync);
     window.addEventListener("resize", sync);
+    window.addEventListener("scroll", sync, { passive: true });
     return () => {
       observer.disconnect();
       mobile.removeEventListener("change", sync);
       window.removeEventListener("resize", sync);
+      window.removeEventListener("scroll", sync);
+      document.body.removeAttribute("data-coupon-claim-visible");
     };
   }, []);
 

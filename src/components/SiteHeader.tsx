@@ -4,11 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useWishlist } from "@/context/WishlistContext";
-import { REGISTER_HEADER_CTA_LABEL, SITE_NAME } from "@/lib/constants";
+import { SITE_NAME } from "@/lib/constants";
+import { LITBUY_COUPONS_OFFER } from "@/lib/litbuy-coupons-page";
 import CommunityLinks from "./CommunityLinks";
 import RegisterLink from "./RegisterLink";
 import GlobalSearch from "./GlobalSearch";
 import AgentSelector from "./agents/AgentSelector";
+
+const HEADER_SHIPPING_OFFER = `Up to ${LITBUY_COUPONS_OFFER.shippingDiscount.replace(/\s*OFF$/i, "")} Off Shipping`;
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -76,9 +79,9 @@ export default function SiteHeader() {
             <GlobalSearch className="hidden sm:inline-flex" />
             <RegisterLink
               location="header"
-              className="inline-flex shrink-0 rounded-full bg-accent px-2 py-1.5 text-[10px] font-black leading-none text-background sm:px-3 sm:py-2 sm:text-sm lg:px-4"
+              className="inline-flex shrink-0 whitespace-nowrap rounded-full bg-accent px-2 py-1.5 text-[10px] font-black leading-none text-background sm:px-3 sm:py-2 sm:text-sm lg:px-4"
             >
-              {REGISTER_HEADER_CTA_LABEL}
+              {HEADER_SHIPPING_OFFER}
             </RegisterLink>
           </div>
         </div>
