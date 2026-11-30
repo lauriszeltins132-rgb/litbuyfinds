@@ -71,23 +71,6 @@ export function spreadsheetMobileProductsNewestFirst(): Product[] {
   return newest;
 }
 
-/**
- * Homepage-only: Mobile rows newest first with their ORIGINAL snapshot IDs.
- * The homepage swaps each row for the catalog product with that ID, so it
- * keeps showing exactly what it shows today. Kept separate on purpose until
- * the Mobile prices are corrected; do not use for spreadsheet links.
- */
-export function homepageLegacyMobileProductsNewestFirst(): Product[] {
-  const byRawId = new Map(rawProducts.map((product) => [product.id, product]));
-  const rawOrder = mobilePriority.orderedIds as string[];
-  const newest: Product[] = [];
-  for (let index = rawOrder.length - 1; index >= 0; index -= 1) {
-    const product = byRawId.get(rawOrder[index]);
-    if (product) newest.push(product);
-  }
-  return newest;
-}
-
 /** Append Mobile products that are not already in the shared browse catalog. */
 export function mergeSpreadsheetMobileProducts(catalog: Product[]): Product[] {
   const seen = new Set(catalog.map((product) => product.id));
