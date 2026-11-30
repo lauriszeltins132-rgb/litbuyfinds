@@ -61,6 +61,11 @@ async function main() {
   const report = await runSpreadsheetSync({ dryRun });
   console.log("\n" + formatSyncReport(report));
 
+  if (report.aborted) {
+    console.error("\nSync aborted: one or more tabs could not be parsed. Nothing was written.");
+    process.exit(1);
+  }
+
   if (!dryRun) {
     appendImportLog(report, trigger);
 
