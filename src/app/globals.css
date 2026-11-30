@@ -108,6 +108,37 @@ body::before {
 .animate-float { animation: float 5s ease-in-out infinite; }
 .pulse-ring { animation: pulse-ring 2.5s ease-in-out infinite; }
 .coupon-enter { animation: coupon-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Coupon popup: a ticket with notches cut at the tear line (200px = stub height). */
+.coupon-ticket {
+  --cut: 200px;
+  border-radius: 28px 28px 0 0;
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 var(--cut), transparent 12px, #000 12.5px),
+    radial-gradient(circle 13px at 100% var(--cut), transparent 12px, #000 12.5px);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 13px at 0 var(--cut), transparent 12px, #000 12.5px),
+    radial-gradient(circle 13px at 100% var(--cut), transparent 12px, #000 12.5px);
+  mask-composite: intersect;
+  overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 640px) {
+  .coupon-ticket { border-radius: 28px; padding-bottom: 0; }
+}
+@keyframes coupon-pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes coupon-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.coupon-pop { animation: coupon-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.coupon-backdrop { animation: coupon-backdrop-in 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .coupon-pop, .coupon-backdrop { animation: none; }
+}
 .modal-enter { animation: modal-enter 0.35s ease-out; }
 
 .panel-shell {
