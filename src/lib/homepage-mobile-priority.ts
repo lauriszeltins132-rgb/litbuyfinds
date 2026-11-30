@@ -4,7 +4,7 @@ import { dedupeListingRail, getListingDedupeKey } from "./listing-dedupe";
 import { passesCardDisplayGate } from "./product-image-presentation";
 import { getProductById } from "./products";
 import { hasExactPrice } from "./pricing";
-import { spreadsheetMobileProductsNewestFirst } from "./spreadsheet-mobile-order";
+import { homepageLegacyMobileProductsNewestFirst } from "./spreadsheet-mobile-order";
 import type { Product } from "./types";
 
 /** Share of a 12-card budget rail that should be current Mobile products. */
@@ -32,7 +32,7 @@ function isHomepageMobileCandidate(product: Product): boolean {
 /** Newest Mobile rows that can render on an existing homepage card. */
 export function homepageMobileProductsNewestFirst(): Product[] {
   return dedupeListingRail(
-    spreadsheetMobileProductsNewestFirst()
+    homepageLegacyMobileProductsNewestFirst()
       .map(resolveMobileProduct)
       .filter(isHomepageMobileCandidate)
   );
