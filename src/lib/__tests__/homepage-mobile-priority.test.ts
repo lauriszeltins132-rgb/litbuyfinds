@@ -16,8 +16,8 @@ import type { Product } from "@/lib/types";
 const rawMobile = mobilePriority.products as Product[];
 const resolvedId = new Map(rawMobile.map((p) => [p.id, resolveMobileProductId(p)]));
 const orderedIds = (mobilePriority.orderedIds as string[]).map((id) => resolvedId.get(id) ?? id);
-/** The homepage deliberately keeps the original snapshot IDs (see homepageLegacyMobileProductsNewestFirst). */
-const homepageIds = mobilePriority.orderedIds as string[];
+/** The homepage uses the same resolved Mobile IDs as the spreadsheet. */
+const homepageIds = orderedIds;
 const newestId = orderedIds[orderedIds.length - 1];
 const oldestId = orderedIds[0];
 
