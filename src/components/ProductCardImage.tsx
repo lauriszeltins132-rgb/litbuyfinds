@@ -38,7 +38,7 @@ export default function ProductCardImage({
     fetchPriority,
     decoding,
     confirmLoaded,
-    softRetryOrAdvance,
+    handleError,
   } = useProductImageLoader({
     src,
     preferredSrc,
@@ -94,7 +94,9 @@ export default function ProductCardImage({
           if (!displaySrc) return;
           confirmLoaded(event.currentTarget, displaySrc);
         }}
-        onError={displaySrc ? softRetryOrAdvance : undefined}
+        onError={handleError}
+        /* Some source CDNs (alicdn) 403 any foreign Referer — send none. */
+        referrerPolicy="no-referrer"
       />
     </div>
   );
