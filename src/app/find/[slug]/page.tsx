@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductDetailView from "@/components/ProductDetailView";
 import ProductGrid from "@/components/ProductGrid";
@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const canonicalSlug = getProductSlug(product);
   if (slug !== canonicalSlug) {
-    redirect(`/find/${canonicalSlug}`);
+    permanentRedirect(`/find/${canonicalSlug}`);
   }
 
   const brand = getDisplayBrand(product);
