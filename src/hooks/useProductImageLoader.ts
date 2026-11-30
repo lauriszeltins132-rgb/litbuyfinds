@@ -61,6 +61,13 @@ const SOFT_RETRY_BACKOFF_MS = [700, 1600] as const;
 /** Faster mobile timeout so blank visible cards recover sooner. */
 const MOBILE_IMAGE_LOAD_TIMEOUT_MS = 10_000;
 
+/**
+ * Hard ceiling for the final candidate. Slow downloads keep going past the
+ * soft timeout, but a request that stalls without ever erroring (dead socket,
+ * captive portal) must still end in the placeholder instead of a skeleton.
+ */
+const FINAL_CANDIDATE_DEADLINE_MS = 45_000;
+
 function buildCandidates(
   src: string,
   preferredSrc: string | undefined,
@@ -299,13 +306,16 @@ export function useProductImageLoader({
   ]);
 
   // Acquire a concurrency slot once near viewport (skip if session-cached).
+  // `slotReady` is deliberately NOT a dependency: it is this effect's own
+  // output. Depending on it made every grant re-run the effect, whose cleanup
+  // released the slot and reset `slotReady`, which re-acquired — an endless
+  // loop that remounted the <img> ~100×/s per pending card.
   useEffect(() => {
     if (!nearReady || failed || !displaySrc) return;
     if (cacheBoost || isImageUrlCached(displaySrc)) {
       setSlotReady(true);
       return;
     }
-    if (slotReady || releaseSlotRef.current) return;
 
     const mobile = isMobileViewport();
     // Visible / near-viewport mobile cards jump ahead of off-screen waits.
@@ -333,7 +343,6 @@ export function useProductImageLoader({
     failed,
     displaySrc,
     cacheBoost,
-    slotReady,
     priority,
     nearViewport,
     retryToken,
@@ -405,6 +414,42 @@ export function useProductImageLoader({
     });
   }, [clearSoftRetryTimer, failExhausted]);
 
+  /**
+   * Slow, not broken: a timeout means the bytes may still be arriving (large
+   * PNGs on cellular). Restarting the same URL throws away the partial
+   * download, so a soft timeout only switches to the next candidate. The
+   * final candidate gets FINAL_CANDIDATE_DEADLINE_MS before we give up.
+   */
+  const handleLoadTimeout = useCallback(
+    (isFinalCandidate: boolean) => {
+      if (isFinalCandidate) {
+        abortImageElementLoad(imgRef.current);
+        failExhausted();
+        return;
+      }
+      softRetryCountRef.current = MAX_SOFT_RETRIES;
+      softRetryOrAdvance();
+    },
+    [failExhausted, softRetryOrAdvance]
+  );
+
+  /**
+   * `<img onError>` handler. Ignores the synthetic error the browser fires
+   * when we blank `src` ourselves (abortImageElementLoad / gated attach):
+   * without this, one retry re-entered itself and burned every retry and
+   * fallback within milliseconds, reporting healthy images as broken.
+   */
+  const handleError = useCallback(
+    (event: { currentTarget: HTMLImageElement }) => {
+      const img = event.currentTarget;
+      const attr = img.getAttribute("src");
+      if (!attr || !displaySrc) return;
+      if (img !== imgRef.current) return;
+      softRetryOrAdvance();
+    },
+    [displaySrc, softRetryOrAdvance]
+  );
+
   const confirmLoaded = useCallback(
     (img: HTMLImageElement, url: string) => {
       if (!hasPlausibleImageDimensions(img.naturalWidth, img.naturalHeight)) {
@@ -475,12 +520,15 @@ export function useProductImageLoader({
   useEffect(() => {
     if (!allowFetch || failed || !displaySrc || loaded) return;
 
-    const timeoutMs = isMobileViewport()
-      ? MOBILE_IMAGE_LOAD_TIMEOUT_MS
-      : IMAGE_LOAD_TIMEOUT_MS;
+    const isFinalCandidate = srcIndex + 1 >= candidatesRef.current.length;
+    const timeoutMs = isFinalCandidate
+      ? FINAL_CANDIDATE_DEADLINE_MS
+      : isMobileViewport()
+        ? MOBILE_IMAGE_LOAD_TIMEOUT_MS
+        : IMAGE_LOAD_TIMEOUT_MS;
 
     const timer = window.setTimeout(() => {
-      softRetryOrAdvance();
+      handleLoadTimeout(isFinalCandidate);
     }, timeoutMs);
 
     return () => window.clearTimeout(timer);
@@ -490,7 +538,7 @@ export function useProductImageLoader({
     failed,
     loaded,
     retryToken,
-    softRetryOrAdvance,
+    handleLoadTimeout,
     srcIndex,
   ]);
 
@@ -523,6 +571,7 @@ export function useProductImageLoader({
     decoding,
     confirmLoaded,
     softRetryOrAdvance,
+    handleError,
     validation,
   };
 }

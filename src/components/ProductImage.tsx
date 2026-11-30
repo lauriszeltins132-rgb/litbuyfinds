@@ -58,7 +58,7 @@ export default function ProductImage({
     fetchPriority,
     decoding,
     confirmLoaded,
-    softRetryOrAdvance,
+    handleError,
   } = useProductImageLoader({
     src,
     preferredSrc,
@@ -109,7 +109,9 @@ export default function ProductImage({
         if (!displaySrc) return;
         handleLoad(event);
       }}
-      onError={displaySrc ? softRetryOrAdvance : undefined}
+      onError={handleError}
+      /* Some source CDNs (alicdn) 403 any foreign Referer — send none. */
+      referrerPolicy="no-referrer"
     />
   );
 
