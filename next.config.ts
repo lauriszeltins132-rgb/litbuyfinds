@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+// Old /find/ slugs of products renamed from the owner's sheet (Phase 2): permanent redirects.
+import findSlugRedirects from "./src/data/find-slug-redirects.json";
 
 /**
  * Production security headers.
@@ -42,6 +44,7 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 300,
   async redirects() {
     return [
+      ...findSlugRedirects,
       {
         source: "/guides/why-use-an-agent",
         destination: "/guides/why-use-a-shopping-agent",
