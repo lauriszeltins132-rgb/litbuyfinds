@@ -154,7 +154,7 @@ export function normalizeProductName(name) {
   return value;
 }
 
-function nameFromImage(url) {
+export function nameFromImage(url) {
   const file = url.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
   if (!file || isSocialAsset(file)) return "";
 
