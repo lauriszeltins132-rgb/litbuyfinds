@@ -5,8 +5,13 @@ import type { Product } from "./types";
 /** Below this USD value prices are treated as bad data (e.g. parsed from "Jordan 1"). */
 export const MIN_TRUSTED_PRICE_USD = 3;
 
-/** Above this USD value we show "Check latest price" (likely CNY or data errors). */
-export const MAX_VERIFIED_PRICE_USD = 400;
+/**
+ * Above this USD value we show "Check latest price" (likely CNY or data errors).
+ * Raised from $400 to $1,000 for watches (e.g. ~$400–$780 Rolex/AP/Patek/Cartier listings,
+ * verified against live Weidian prices). The importer's ¥/$ ratio check still stops a
+ * CNY amount from being stored as dollars.
+ */
+export const MAX_VERIFIED_PRICE_USD = 1000;
 
 /** Upper bound for audit reporting. */
 export const MAX_AUDIT_PRICE_USD = 5000;

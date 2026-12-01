@@ -14,7 +14,7 @@ const products = JSON.parse(
 );
 
 const MIN_TRUSTED = 3;
-const MAX_VERIFIED = 400;
+const MAX_VERIFIED = 1000; // keep in sync with MAX_VERIFIED_PRICE_USD in src/lib/pricing.ts
 const MAX_AUDIT = 5000;
 
 function classify(price) {

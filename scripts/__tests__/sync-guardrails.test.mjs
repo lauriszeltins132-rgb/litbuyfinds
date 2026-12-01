@@ -92,7 +92,7 @@ test("completeness: a repurposed tab (embedded pictures, no names) fails", () =>
 
 /* ------------------------------------ currency ------------------------------------ */
 
-test("currency: own $ cell only, $3-$400, ¥/$ 6.0-7.6, $ never >= ¥", () => {
+test("currency: own $ cell only, $3-$1,000, ¥/$ 6.0-7.6, $ never >= ¥", () => {
   assert.deepEqual(checkBlockPrice({ usd: 20, cny: 140 }), { price: 20, issue: null });
   assert.equal(checkBlockPrice({ usd: 37, cny: 37 }).issue, "usd_not_below_cny"); // "37¥" written as dollars
   assert.equal(checkBlockPrice({ usd: 140, cny: 20 }).issue, "usd_not_below_cny"); // columns swapped
