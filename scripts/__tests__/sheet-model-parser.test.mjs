@@ -82,7 +82,9 @@ test("detects the Trending-style layout (name | image | CNY | LINK | USD)", () =
 
 test("price guardrails", () => {
   assert.deepEqual(checkBlockPrice({ usd: 20, cny: 140 }), { price: 20, issue: null });
-  assert.equal(checkBlockPrice({ usd: 601.14, cny: 4208 }).issue, "price_out_of_range");
+  // Watches up to $1,000 are accepted (e.g. a ¥4,208 Rolex at $601.14); above that is not.
+  assert.deepEqual(checkBlockPrice({ usd: 601.14, cny: 4208 }), { price: 601.14, issue: null });
+  assert.equal(checkBlockPrice({ usd: 1200, cny: 8400 }).issue, "price_out_of_range");
   assert.equal(checkBlockPrice({ usd: 2, cny: 14 }).issue, "price_out_of_range");
   // $ cell does not belong to this row's ¥ cell (e.g. ¥653 next to $24.71)
   assert.equal(checkBlockPrice({ usd: 24.71, cny: 653 }).issue, "price_cny_mismatch");

@@ -184,7 +184,8 @@ export function parseSheetModel(html, gid) {
   return blocks.sort((a, b) => a.row - b.row || a.col - b.col);
 }
 
-export const TRUSTED_PRICE_USD = { min: 3, max: 400 };
+// Max raised from $400 to $1,000 for watches; CNY_PER_USD_RANGE below still guards units.
+export const TRUSTED_PRICE_USD = { min: 3, max: 1000 };
 // The sheet's $ column is ¥ ÷ 7; allow 6.0–7.6 so a hand-entered $ still passes.
 export const CNY_PER_USD_RANGE = { min: 6.0, max: 7.6 };
 
