@@ -118,7 +118,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       { href: "/deals", label: "Deals page" },
     ],
     clusterLinks: [
-      { href: "/guides/litbuy-spreadsheet", label: "Spreadsheet guide" },
+      { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
     ],
   }),
   "best-qc-approved-finds": wrap("best-qc-approved-finds", {
@@ -226,7 +226,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Skip endless rows. Search by brand, open product pages with QC badges, and share collection links instead of fragile sheet URLs.",
     getProducts: () => getEditorsPicks(72),
     relatedLinks: [
-      { href: "/guides/litbuy-spreadsheet", label: "Spreadsheet guide" },
+      { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
       { href: "/guides/litbuy-finds", label: "LitBuy finds guide" },
     ],
     clusterLinks: [

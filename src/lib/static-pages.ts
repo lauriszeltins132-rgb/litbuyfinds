@@ -69,7 +69,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
           "Featured rails and top lists rank items by category placement, QC availability, image quality, and engagement signals when available.",
         ],
         links: [
-          { href: "/guides/litbuy-spreadsheet-guide", label: "Spreadsheet guide" },
+          { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
           { href: "/recently-added", label: "Recently added" },
         ],
       },

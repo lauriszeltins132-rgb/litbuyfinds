@@ -142,8 +142,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet guide" },
-          { href: "/litbuy-spreadsheet-2026", label: "Spreadsheet 2026" },
-          { href: "/guides/litbuy-spreadsheet-guide", label: "Extended spreadsheet guide" },
         ],
       },
       {
@@ -333,7 +331,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "Complete LitBuy spreadsheet" },
-          { href: "/collections/litbuy-spreadsheet-alternative", label: "Spreadsheet alternative" },
         ],
       },
       {
@@ -374,7 +371,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     ],
     relatedLinks: [
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet (canonical)" },
-      { href: "/best-litbuy-spreadsheet", label: "Best LitBuy spreadsheet" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/rep-finds", label: "Rep finds" },
       { href: "/litbuy-finds", label: "LitBuy Finds" },
@@ -421,7 +417,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         links: [
           { href: "/latest-finds", label: "Latest spreadsheet finds" },
           { href: "/litbuy-qc", label: "QC finds database" },
-          { href: "/litbuy-spreadsheet-2026", label: "Spreadsheet 2026 guide" },
         ],
       },
       {
@@ -472,7 +467,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     ],
     relatedLinks: [
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet (canonical)" },
-      { href: "/litbuy-spreadsheet-2026", label: "Spreadsheet 2026" },
       { href: "/litbuy-finds", label: "LitBuy finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-qc", label: "QC finds" },

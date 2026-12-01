@@ -3,6 +3,9 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SchemaScript from "@/components/SchemaScript";
 import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "@/lib/share-collections";
+import consolidatedPageRedirects from "@/data/consolidated-page-redirects.json";
+
+const REDIRECTED_PATHS = new Set(consolidatedPageRedirects.map((entry) => entry.source));
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { buildCollectionPageSchema } from "@/lib/schema";
 import { getCollectionsHubMetadataCopy } from "@/lib/metadata-copy";
@@ -17,7 +20,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function CollectionsHubPage() {
-  const collections = SHARE_COLLECTION_SLUGS.map((slug) => SHARE_COLLECTIONS[slug]);
+  // Collections that permanently redirect (see consolidated-page-redirects.json) are not listed.
+  const collections = SHARE_COLLECTION_SLUGS.map((slug) => SHARE_COLLECTIONS[slug]).filter(
+    (collection) => !REDIRECTED_PATHS.has(collection.path)
+  );
   const curatedRails = COLLECTION_SLUGS.map((slug) => COLLECTIONS[slug]).filter(
     (item) => item.href !== "/trending" && item.href !== "/deals"
   );

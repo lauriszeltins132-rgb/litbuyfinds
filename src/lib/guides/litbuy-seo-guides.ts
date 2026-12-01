@@ -105,7 +105,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/guides/litbuy-spreadsheet", label: "Spreadsheet guide" },
+      { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
       { href: "/most-popular-finds-now", label: "Popular today" },
       ...CORE_LINKS,
     ],

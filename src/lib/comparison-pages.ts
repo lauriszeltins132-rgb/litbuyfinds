@@ -116,7 +116,7 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
       { href: "/recently-added", label: "Recently added" },
     ],
     clusterLinks: [
-      { href: "/guides/litbuy-spreadsheet-guide", label: "Spreadsheet guide" },
+      { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
       { href: "/guides/how-to-use-litbuy-finds", label: "How to use LitBuy Finds" },
     ],
   },

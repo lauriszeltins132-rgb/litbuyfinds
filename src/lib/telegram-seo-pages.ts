@@ -417,7 +417,6 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet guide" },
-          { href: "/collections/litbuy-spreadsheet-alternative", label: "Sheet alternative" },
         ],
       },
       {
