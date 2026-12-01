@@ -1189,6 +1189,14 @@ body::before {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+/* The dock is mobile navigation. Its `display: flex` above overrides the
+ * component's `sm:hidden` utility, so hide it explicitly on desktop. */
+@media (min-width: 1024px) {
+  .mobile-dock {
+    display: none;
+  }
+}
+
 .mobile-dock__search,
 .mobile-dock__link {
   display: flex;
