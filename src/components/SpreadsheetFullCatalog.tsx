@@ -30,6 +30,7 @@ export default function SpreadsheetFullCatalog() {
           basePath="/litbuy-spreadsheet"
           catalogSource={BROWSE_CATALOG_URL}
           inlineCategories
+          enableSheetView
         />
       </Suspense>
     </>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { BrandInfo } from "@/lib/brands";
@@ -31,6 +31,7 @@ import FilterChips from "./FilterChips";
 import Pagination from "./Pagination";
 import ProductGrid from "./ProductGrid";
 import ProductGridSkeleton from "./ProductGridSkeleton";
+import SpreadsheetSheetView from "./SpreadsheetSheetView";
 
 const PAGE_SIZE = CATALOG_PAGE_SIZE;
 
@@ -56,7 +57,95 @@ type CatalogPanelProps = {
    * to category pages. Default preserves homepage and category-page behavior.
    */
   inlineCategories?: boolean;
+  /** Show a Cards | Sheet toggle (spreadsheet hub only). Cards stays the default. */
+  enableSheetView?: boolean;
 };
+
+type CatalogView = "cards" | "sheet";
+const VIEW_STORAGE_KEY = "litbuy-spreadsheet-view";
+
+/** Remembered per device; not in the URL, so URLs and canonicals never change. */
+function useCatalogView(enabled: boolean) {
+  const [view, setViewState] = useState<CatalogView>("cards");
+  useEffect(() => {
+    if (!enabled) return;
+    try {
+      if (localStorage.getItem(VIEW_STORAGE_KEY) === "sheet") setViewState("sheet");
+    } catch {
+      // storage unavailable: stay on cards
+    }
+  }, [enabled]);
+  const setView = useCallback((next: CatalogView) => {
+    setViewState(next);
+    try {
+      localStorage.setItem(VIEW_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+  }, []);
+  return [enabled ? view : "cards", setView] as const;
+}
+
+function ViewToggle({
+  view,
+  onChange,
+}: {
+  view: CatalogView;
+  onChange: (view: CatalogView) => void;
+}) {
+  const options: { value: CatalogView; label: string; icon: React.ReactNode }[] = [
+    {
+      value: "cards",
+      label: "Cards",
+      icon: (
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+          <rect x="1" y="1" width="5" height="5" rx="1.2" fill="currentColor" />
+          <rect x="8" y="1" width="5" height="5" rx="1.2" fill="currentColor" />
+          <rect x="1" y="8" width="5" height="5" rx="1.2" fill="currentColor" />
+          <rect x="8" y="8" width="5" height="5" rx="1.2" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      value: "sheet",
+      label: "Sheet",
+      icon: (
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+          <rect x="1" y="1.5" width="12" height="2.2" rx="0.8" fill="currentColor" />
+          <rect x="1" y="5.9" width="12" height="2.2" rx="0.8" fill="currentColor" />
+          <rect x="1" y="10.3" width="12" height="2.2" rx="0.8" fill="currentColor" />
+        </svg>
+      ),
+    },
+  ];
+  return (
+    <div
+      role="group"
+      aria-label="Catalog view"
+      className="inline-flex shrink-0 rounded-full border border-border bg-surface p-0.5"
+    >
+      {options.map((option) => {
+        const active = view === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(option.value)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${
+              active
+                ? "bg-foreground text-background shadow-sm"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            {option.icon}
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function currentParams(searchParams: URLSearchParams) {
   const record: Record<string, string> = {};
@@ -106,7 +195,9 @@ export default function CatalogPanel({
   basePath = "/",
   catalogSource,
   inlineCategories = false,
+  enableSheetView = false,
 }: CatalogPanelProps) {
+  const [view, setView] = useCatalogView(enableSheetView);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -535,6 +626,7 @@ export default function CatalogPanel({
             </span>{" "}
             finds
           </p>
+          {enableSheetView ? <ViewToggle view={view} onChange={setView} /> : null}
         </div>
 
         <div id="catalog-product-grid" className="catalog-product-grid mt-6 scroll-mt-24">
@@ -543,7 +635,11 @@ export default function CatalogPanel({
           ) : isPending ? (
             <ProductGridSkeleton count={8} />
           ) : paginated.length > 0 ? (
-            <ProductGrid products={paginated} instant priorityCount={4} />
+            view === "sheet" ? (
+              <SpreadsheetSheetView products={paginated} />
+            ) : (
+              <ProductGrid products={paginated} instant priorityCount={4} />
+            )
           ) : (
             <div className="rounded-2xl border border-border bg-surface/30 px-6 py-10 text-center">
               <p className="text-base font-bold text-foreground">No finds matched</p>
