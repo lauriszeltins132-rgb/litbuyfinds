@@ -1,0 +1,5 @@
+[
+  { "source": "/best-litbuy-spreadsheet", "destination": "/litbuy-spreadsheet", "permanent": true },
+  { "source": "/litbuy-spreadsheet-2026", "destination": "/litbuy-spreadsheet", "permanent": true },
+  { "source": "/collections/litbuy-spreadsheet-alternative", "destination": "/litbuy-spreadsheet", "permanent": true }
+]

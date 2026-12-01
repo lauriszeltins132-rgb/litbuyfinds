@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 // Old /find/ slugs of products renamed from the owner's sheet (Phase 2): permanent redirects.
 import findSlugRedirects from "./src/data/find-slug-redirects.json";
+// Secondary spreadsheet pages consolidated into /litbuy-spreadsheet (0 clicks / 0 impressions in
+// Search Console over 3 months): permanent redirects, also excluded from the sitemap.
+import consolidatedPageRedirects from "./src/data/consolidated-page-redirects.json";
 
 /**
  * Production security headers.
@@ -45,6 +48,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...findSlugRedirects,
+      ...consolidatedPageRedirects,
       {
         source: "/guides/why-use-an-agent",
         destination: "/guides/why-use-a-shopping-agent",
