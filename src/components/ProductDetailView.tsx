@@ -42,6 +42,8 @@ type ProductDetailViewProps = {
   engagementViews?: number;
   engagementSaves?: number;
   engagementTrending?: boolean;
+  /** Listing deleted at the seller: no buy actions, show a notice instead. */
+  unavailable?: boolean;
 };
 
 export default function ProductDetailView({
@@ -54,6 +56,7 @@ export default function ProductDetailView({
   engagementViews: _engagementViews = 0,
   engagementSaves = 0,
   engagementTrending = false,
+  unavailable = false,
 }: ProductDetailViewProps) {
   const { currency } = usePreferences();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -120,7 +123,36 @@ export default function ProductDetailView({
     </div>
   );
 
-  const purchaseActions = (
+  const unavailableNotice = (
+    <div
+      role="status"
+      className="rounded-2xl border border-border bg-surface p-5"
+    >
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
+        No longer available
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-foreground/90">
+        The seller has removed this listing, so it can&apos;t be bought through an agent anymore.
+        Similar finds below are still available.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a
+          href="#similar-finds"
+          className="inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-black text-background hover:bg-accent-hover"
+        >
+          See similar finds
+        </a>
+        <a
+          href={categoryHref}
+          className="inline-flex items-center justify-center rounded-full border border-border-strong px-5 py-2.5 text-sm font-bold text-foreground hover:border-accent/40 hover:text-accent"
+        >
+          Browse {product.category}
+        </a>
+      </div>
+    </div>
+  );
+
+  const purchaseActions = unavailable ? unavailableNotice : (
     <div className="product-purchase-actions flex flex-col gap-3">
       <ProductPurchaseSignals facts={facts} source={source.toUpperCase()} />
       <BuyingAgentPanel product={product} />
@@ -143,11 +175,13 @@ export default function ProductDetailView({
 
   return (
     <>
-      <ProductMobileStickyBuy
-        product={product}
-        visible={showStickyBuy}
-        displayName={facts.displayName}
-      />
+      {unavailable ? null : (
+        <ProductMobileStickyBuy
+          product={product}
+          visible={showStickyBuy}
+          displayName={facts.displayName}
+        />
+      )}
 
       <section className="product-detail-hero px-4 pb-6 pt-2 sm:px-6 sm:pt-3">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:gap-12">
