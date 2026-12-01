@@ -22,7 +22,7 @@ import {
   isProductTrending,
 } from "@/lib/analytics-store";
 import { getAllProductSlugs, getProductBySlug, getProductSlug, slugify } from "@/lib/slugs";
-import { getLatestProducts, getTrendingProducts } from "@/lib/products";
+import { getLatestProducts, getTrendingProducts, isUnavailableListing } from "@/lib/products";
 import { buildPageMetadata } from "@/lib/seo";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import FloatingBackButton from "@/components/FloatingBackButton";
@@ -81,12 +81,16 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: getProductSeoTitle(product),
     description: getProductSeoDescription(product),
     path: `/find/${getProductSlug(product)}`,
     image: product.image || undefined,
   });
+  // Listing deleted at the seller: keep the page for visitors and links, but out of the index.
+  return isUnavailableListing(product.id)
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -118,6 +122,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const facts = getProductFacts(product, categoryHref);
   const engagement = getProductEngagementStats(product.id);
   const showTrending = isProductTrending(product.id);
+  const unavailable = isUnavailableListing(product.id);
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -128,7 +133,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <ProductJsonLd product={product} slug={slug} />
+      <ProductJsonLd product={product} slug={slug} unavailable={unavailable} />
       <SchemaScript
         data={buildBreadcrumbSchema(breadcrumbItems, `/find/${slug}`)}
       />
@@ -151,11 +156,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
         engagementViews={engagement.views}
         engagementSaves={engagement.saves}
         engagementTrending={showTrending}
+        unavailable={unavailable}
       />
 
       {similar.length > 0 ? (
         <RevealOnScroll>
-          <section className="px-4 pt-4 sm:px-6">
+          <section id="similar-finds" className="scroll-mt-24 px-4 pt-4 sm:px-6">
             <div className="mx-auto max-w-7xl">
               <h2 className="text-xl font-black">Similar finds</h2>
               <p className="mt-1 text-sm text-muted">

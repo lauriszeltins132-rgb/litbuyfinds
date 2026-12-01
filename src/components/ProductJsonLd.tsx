@@ -11,9 +11,11 @@ import SchemaScript from "@/components/SchemaScript";
 type ProductJsonLdProps = {
   product: Product;
   slug: string;
+  /** Listing deleted at the seller: no Offer (it can't be bought). */
+  unavailable?: boolean;
 };
 
-export default function ProductJsonLd({ product, slug }: ProductJsonLdProps) {
+export default function ProductJsonLd({ product, slug, unavailable = false }: ProductJsonLdProps) {
   const brand = getDisplayBrand(product);
   const displayName = getDisplayProductName(product);
   const url = `${SITE_URL}/find/${slug}`;
@@ -34,7 +36,7 @@ export default function ProductJsonLd({ product, slug }: ProductJsonLdProps) {
           },
         }
       : {}),
-    offers: hasExactPrice(product.price)
+    offers: !unavailable && hasExactPrice(product.price)
       ? {
           "@type": "Offer",
           price: product.price,
