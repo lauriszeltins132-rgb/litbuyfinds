@@ -40,6 +40,12 @@ import {
 import { getDatasetSyncedIso } from "@/lib/catalog-meta";
 import { AUTHORITY_PAGE_SLUGS, getAuthorityPage } from "@/lib/litbuy-authority-pages";
 import { SITE_URL } from "@/lib/site";
+import consolidatedPageRedirects from "@/data/consolidated-page-redirects.json";
+
+/** URLs that permanently redirect elsewhere (next.config redirects) — never list them in the sitemap. */
+const SITEMAP_EXCLUDED_URLS = new Set(
+  consolidatedPageRedirects.map((entry) => `${SITE_URL}${entry.source}`)
+);
 
 /** Guides that 301/308 to root authority pages — omit from sitemap to avoid duplicate URLs. */
 const SITEMAP_EXCLUDED_GUIDE_SLUGS = new Set([
@@ -311,6 +317,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const seen = new Set<string>();
   return routes.filter((entry) => {
+    if (SITEMAP_EXCLUDED_URLS.has(entry.url)) return false;
     if (seen.has(entry.url)) return false;
     seen.add(entry.url);
     return true;
