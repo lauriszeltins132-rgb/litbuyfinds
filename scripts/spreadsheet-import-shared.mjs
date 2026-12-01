@@ -16,11 +16,14 @@ export const PRODUCTS_PATH = path.join(ROOT, "src", "data", "products.json");
 
 export const SPREADSHEET_ID = "1uCskcK_kpAjJ82uAbHJ-do8jqLZ2_WBx4SRnhKDMmTA";
 
-/** Tab name → gid mapping (parsed from sheet bootstrap model). */
+/** Tab name → gid mapping. Verified against the live sheet on every run (tab identity check). */
 export const SPREADSHEET_SHEETS = [
   {
+    // gid 470997016 used to be this tab; the owner repurposed it as "📱 Mobile📱" (different
+    // layout, embedded images). The real Trending Now tab is 2124324948. The tab identity
+    // guardrail (sync-guardrails.mjs) aborts the sync if a gid and name stop matching again.
     sheet: "🔥Trending Now 🔥",
-    gid: "470997016",
+    gid: "2124324948",
     category: "Trending Now",
     slug: "trending-now",
     group: "featured",
