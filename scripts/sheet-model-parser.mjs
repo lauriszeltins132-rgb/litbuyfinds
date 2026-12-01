@@ -199,6 +199,9 @@ export function checkBlockPrice(block) {
     return { price: null, issue: "price_out_of_range" };
   }
   if (cny != null && cny > 0) {
+    // A $ value at or above the ¥ value means a dollar amount sits in the ¥ column (the
+    // Mobile tab's "37¥" pattern) or the columns are swapped: never convert, just reject.
+    if (usd >= cny) return { price: null, issue: "usd_not_below_cny" };
     const rate = cny / usd;
     if (rate < CNY_PER_USD_RANGE.min || rate > CNY_PER_USD_RANGE.max) {
       return { price: null, issue: "price_cny_mismatch" };

@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "test:ai": "tsx --test src/lib/ai/__tests__/ai-search.test.ts",
-    "test:importer": "node --test scripts/__tests__/sheet-model-parser.test.mjs",
+    "test:importer": "node --test scripts/__tests__/",
     "convert-data": "node scripts/convert-spreadsheet.mjs && node scripts/generate-bright-bg-manifest.mjs",
     "merge:latest-finds": "node scripts/merge-latest-finds.mjs",
     "merge:spreadsheet": "node scripts/merge-spreadsheet.mjs",
