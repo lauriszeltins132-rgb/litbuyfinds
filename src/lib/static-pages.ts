@@ -327,7 +327,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
       "Found something on LitBuy Finds? Here is the usual flow from discovery to delivery. Exact steps can vary by seller and shipping line, but this covers what most new buyers need.",
     sections: [
       {
-        heading: "1. Claim your 30% shipping coupon",
+        heading: "1. Claim your up to 40% off shipping coupon",
         paragraphs: [
           "Create a LitBuy account using a referral link if you want shipping discounts for new users. Registration is free and takes a few minutes.",
         ],
