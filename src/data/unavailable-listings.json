@@ -1,0 +1,5 @@
+{
+  "note": "Listings confirmed deleted on Weidian (item page: 该商品已经被删除). Kept as product pages, but never shown in rails, grids, catalog or search, so the next healthy product fills their slot.",
+  "checked": "2026-11-30",
+  "ids": ["3020", "3307", "3312", "3389", "3657"]
+}

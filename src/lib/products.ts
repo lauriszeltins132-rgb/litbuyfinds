@@ -9,6 +9,7 @@ import {
 import { auditCatalogPrices, hasExactPrice } from "./pricing";
 import { isDeadImageUrl } from "./dead-images";
 import { validateImageUrl } from "./image-url";
+import unavailableListings from "@/data/unavailable-listings.json";
 
 function normalizeProduct(product: Product): Product {
   const validation = validateImageUrl(product.image);
@@ -32,6 +33,16 @@ const catalogProducts = normalizedProducts.filter((product) => {
   return passesCardDisplayGate(product);
 });
 
+/**
+ * Listings deleted at the seller. Their product pages stay (product lookup, slugs and
+ * sitemap use `catalogProducts`), but rails, grids, catalog and search use
+ * `listedProducts`, so the next healthy product takes the slot and counts stay the same.
+ */
+const UNAVAILABLE_LISTING_IDS = new Set<string>(unavailableListings.ids);
+const listedProducts = catalogProducts.filter(
+  (product) => !UNAVAILABLE_LISTING_IDS.has(product.id)
+);
+
 export function sortWithImagesFirst(items: Product[]): Product[] {
   return [...items].sort((a, b) => {
     const visual = compareProductVisualQuality(a, b);
@@ -43,7 +54,26 @@ export function sortWithImagesFirst(items: Product[]): Product[] {
 }
 
 export function getAllProducts(): Product[] {
+  return sortWithImagesFirst(listedProducts);
+}
+
+export function isUnavailableListing(id: string): boolean {
+  return UNAVAILABLE_LISTING_IDS.has(id);
+}
+
+/**
+ * Same as getAllProducts / getLatestProducts but still including unavailable listings.
+ * Only for computing rotation windows, so removing a dead listing does not shift which
+ * products a rotating rail shows (the dead item is replaced, nothing else moves).
+ */
+export function getAllProductsIncludingUnavailable(): Product[] {
   return sortWithImagesFirst(catalogProducts);
+}
+
+export function getLatestProductsIncludingUnavailable(): Product[] {
+  return sortWithImagesFirst(
+    catalogProducts.filter((product) => product.category_slug === "latest-finds")
+  );
 }
 
 export function getProductById(id: string): Product | undefined {
@@ -52,19 +82,19 @@ export function getProductById(id: string): Product | undefined {
 
 export function getTrendingProducts(): Product[] {
   return sortWithImagesFirst(
-    catalogProducts.filter((product) => product.category_slug === "trending-now")
+    listedProducts.filter((product) => product.category_slug === "trending-now")
   );
 }
 
 export function getLatestProducts(): Product[] {
   return sortWithImagesFirst(
-    catalogProducts.filter((product) => product.category_slug === "latest-finds")
+    listedProducts.filter((product) => product.category_slug === "latest-finds")
   );
 }
 
 export function getDealProducts(maxPrice = 30): Product[] {
   return sortWithImagesFirst(
-    catalogProducts.filter(
+    listedProducts.filter(
       (product) =>
         hasExactPrice(product.price) && (product.price as number) <= maxPrice
     )
@@ -73,13 +103,13 @@ export function getDealProducts(maxPrice = 30): Product[] {
 
 export function getQcProducts(): Product[] {
   return sortWithImagesFirst(
-    catalogProducts.filter((product) => product.qc_link && product.qc_link.length > 0)
+    listedProducts.filter((product) => product.qc_link && product.qc_link.length > 0)
   );
 }
 
 export function getProductsByCategorySlug(slug: string): Product[] {
   return sortWithImagesFirst(
-    catalogProducts.filter((product) => product.category_slug === slug)
+    listedProducts.filter((product) => product.category_slug === slug)
   );
 }
 
