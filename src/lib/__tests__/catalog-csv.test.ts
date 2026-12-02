@@ -7,6 +7,10 @@ import {
   escapeCsvCell,
 } from "@/lib/catalog-csv";
 import { getAllProducts } from "@/lib/products";
+import {
+  mergeSpreadsheetMobileProducts,
+  spreadsheetMobileExtras,
+} from "@/lib/spreadsheet-mobile-order";
 import type { Product } from "@/lib/types";
 
 const base: Product = {
@@ -52,5 +56,17 @@ describe("catalog csv", () => {
     for (const line of lines.slice(1)) {
       assert.match(line, /inviteCode=SMKS/);
     }
+  });
+
+  it("includes the Mobile-tab finds once each, all with SMKS", () => {
+    const merged = mergeSpreadsheetMobileProducts(getAllProducts());
+    const lines = buildCatalogCsv(merged).trimEnd().split("\r\n").slice(1);
+    assert.equal(lines.length, merged.length);
+    const views = lines.map((line) => line.split('","').at(-1));
+    assert.equal(new Set(views).size, views.length, "no duplicate products");
+    for (const mobile of spreadsheetMobileExtras()) {
+      assert.ok(views.some((view) => view?.endsWith(`-${mobile.id}"`)), `missing ${mobile.id}`);
+    }
+    for (const line of lines) assert.match(line, /inviteCode=SMKS/);
   });
 });
