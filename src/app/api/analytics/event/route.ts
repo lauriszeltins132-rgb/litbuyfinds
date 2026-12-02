@@ -29,6 +29,7 @@ const ALLOWED_EVENTS = new Set<ConversionEvent>([
   "coupon_page_view",
   "coupon_hero_signup_click",
   "coupon_sticky_signup_click",
+  "coupon_mid_signup_click",
 ]);
 
 const MAX_STRING = 160;
@@ -87,6 +88,8 @@ export async function POST(request: Request) {
     "query",
     "href",
     "variant",
+    "destination",
+    "sessionId",
     "ts",
   ]);
   for (const key of Object.keys(record)) {

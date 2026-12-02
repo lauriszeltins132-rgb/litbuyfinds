@@ -22,7 +22,8 @@ export type ConversionEvent =
   | "popup_close"
   | "coupon_page_view"
   | "coupon_hero_signup_click"
-  | "coupon_sticky_signup_click";
+  | "coupon_sticky_signup_click"
+  | "coupon_mid_signup_click";
 
 export type ConversionPayload = {
   location?: string;
@@ -33,6 +34,10 @@ export type ConversionPayload = {
   query?: string;
   href?: string;
   variant?: string;
+  /** Outbound URL a click opens (e.g. the LitBuy register link with SMKS). */
+  destination?: string;
+  /** Anonymous per-tab session id (coupon funnel only). */
+  sessionId?: string;
 };
 
 function cleanPayload(payload: ConversionPayload) {

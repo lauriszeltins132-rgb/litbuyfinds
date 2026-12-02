@@ -3,31 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import RegisterLink from "@/components/RegisterLink";
-import { trackConversion } from "@/lib/analytics-events";
-import { isMobileViewport } from "@/lib/is-mobile-viewport";
-import {
-  LITBUY_COUPONS_OFFER,
-  LITBUY_COUPONS_PATH,
-  LITBUY_INVITE_CODE,
-} from "@/lib/litbuy-coupons-page";
+import { trackCouponFunnel, trackCouponPageView } from "@/lib/coupon-funnel";
+import { LITBUY_COUPONS_OFFER, LITBUY_INVITE_CODE } from "@/lib/litbuy-coupons-page";
 
 const SHIPPING_PERCENT = LITBUY_COUPONS_OFFER.shippingDiscount.replace(/\s*OFF$/i, "");
 const CLAIM_LABEL = `Claim Your ${SHIPPING_PERCENT} Coupon`;
-
-function deviceVariant() {
-  return isMobileViewport() ? "mobile" : "desktop";
-}
-
-function trackCoupon(
-  event: "coupon_page_view" | "coupon_hero_signup_click" | "coupon_sticky_signup_click",
-  location: string
-) {
-  trackConversion(event, {
-    location,
-    href: typeof window !== "undefined" ? window.location.pathname : LITBUY_COUPONS_PATH,
-    variant: deviceVariant(),
-  });
-}
 
 /** Bottom dock plus the LitBuy AI button. A claim control in this band is covered. */
 const MOBILE_OBSTRUCTION_PX = 176;
@@ -45,7 +25,7 @@ export default function CouponPageOffer() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    trackCoupon("coupon_page_view", "litbuy_coupons");
+    trackCouponPageView();
   }, []);
 
   useLayoutEffect(() => {
@@ -112,7 +92,9 @@ export default function CouponPageOffer() {
             </p>
             <RegisterLink
               location="litbuy_coupons_sticky"
-              onClick={() => trackCoupon("coupon_sticky_signup_click", "coupon_sticky")}
+              onClick={(event) =>
+                trackCouponFunnel("coupon_sticky_signup_click", "coupon_sticky", event.currentTarget.href)
+              }
               className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-accent px-3.5 py-2 text-[11px] font-black text-background"
             >
               {CLAIM_LABEL}
@@ -144,7 +126,9 @@ export default function CouponPageOffer() {
         <RegisterLink
           ref={claimRef}
           location="litbuy_coupons_offer"
-          onClick={() => trackCoupon("coupon_hero_signup_click", "coupon_hero")}
+          onClick={(event) =>
+            trackCouponFunnel("coupon_hero_signup_click", "coupon_hero", event.currentTarget.href)
+          }
           className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-4 text-sm font-black text-background transition hover:bg-accent-hover sm:mt-3 sm:min-h-12"
         >
           {CLAIM_LABEL}
