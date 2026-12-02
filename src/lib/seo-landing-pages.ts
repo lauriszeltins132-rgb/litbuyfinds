@@ -102,7 +102,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         links: [
           { href: "/latest-finds", label: "Latest finds" },
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/litbuy-spreadsheet-2026", label: "2026 spreadsheet guide" },
         ],
       },
       {
@@ -140,7 +139,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Always confirm the live agent price before paying. Spreadsheet prices can lag seller updates.",
         ],
         links: [
-          { href: "/collections/litbuy-spreadsheet-alternative", label: "Spreadsheet alternative" },
           { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets" },
           { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
           { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
@@ -211,8 +209,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     relatedLinks: [
       { href: "/finds", label: "Finds database hub" },
       { href: "/latest-finds", label: "Latest finds hub" },
-      { href: "/litbuy-spreadsheet-2026", label: "Spreadsheet 2026 guide" },
-      { href: "/best-litbuy-spreadsheet", label: "Best LitBuy spreadsheet" },
       { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
       { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
       { href: "/rep-finds", label: "Rep finds" },
@@ -228,7 +224,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       { href: "/litbuy-finds", label: "LitBuy finds" },
       { href: "/litbuy-guide", label: "LitBuy guide hub" },
       { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets" },
-      { href: "/collections/litbuy-spreadsheet-alternative", label: "Spreadsheet alternative" },
       { href: "/usfans-spreadsheet", label: "USFans spreadsheet" },
       { href: "/gtbuy-spreadsheet", label: "GTBuy spreadsheet" },
       { href: "/oopbuy-spreadsheet", label: "OopBuy spreadsheet" },
@@ -419,7 +414,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-          { href: "/collections/litbuy-spreadsheet-alternative", label: "Spreadsheet alternative" },
         ],
       },
       {

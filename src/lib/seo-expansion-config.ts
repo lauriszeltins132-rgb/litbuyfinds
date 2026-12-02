@@ -781,7 +781,6 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/latest-finds", label: "Latest finds" },
-          { href: "/guides/litbuy-spreadsheet-guide", label: "Spreadsheet guide" },
         ],
       },
     ],
@@ -1280,7 +1279,6 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Keep your spreadsheet for seller notes and batch comparisons. Use LitBuy Finds when you need search, filters, shareable product URLs, and QC badges without downloading a new file every week.",
         ],
         links: [
-          { href: "/collections/litbuy-spreadsheet-alternative", label: "Spreadsheet alternative" },
           { href: "/litbuy-finds", label: "LitBuy finds catalog" },
         ],
       },

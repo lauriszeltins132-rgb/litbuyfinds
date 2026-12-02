@@ -113,7 +113,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/brands", label: "Browse brands" },
-          { href: "/guides/litbuy-spreadsheet-guide", label: "Spreadsheet guide" },
+          { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
         ],
       },
     ],
@@ -416,7 +416,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Each page shows price, source marketplace when we have it, and an agent link to LitBuy. Some listings include QC references — photos or threads from other buyers. They are guides, not a promise about your pair.",
         ],
-        links: [{ href: "/guides/litbuy-spreadsheet-guide", label: "Where listings come from" }],
+        links: [{ href: "/litbuy-spreadsheet", label: "Where listings come from" }],
       },
       {
         heading: "Compare before you click buy",

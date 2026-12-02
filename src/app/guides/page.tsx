@@ -22,7 +22,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function GuidesHubPage() {
-  const guides = getAllGuides();
+  // These guide URLs permanently redirect to /litbuy-spreadsheet; don't link the redirects.
+  const REDIRECTED_GUIDE_SLUGS = new Set(["litbuy-spreadsheet", "litbuy-spreadsheet-guide"]);
+  const guides = getAllGuides().filter((guide) => !REDIRECTED_GUIDE_SLUGS.has(guide.slug));
 
   return (
     <>

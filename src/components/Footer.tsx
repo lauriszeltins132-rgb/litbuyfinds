@@ -32,7 +32,6 @@ const COLLECTION_LINKS = [
   { href: "/collections/best-nike-finds", label: "Best Nike finds" },
   { href: "/collections/best-qc-approved-finds", label: "QC finds" },
   { href: "/collections/best-budget-finds", label: "Budget collection" },
-  { href: "/collections/litbuy-spreadsheet-alternative", label: "Sheet alternative" },
 ];
 
 const RESOURCE_LINKS = [
