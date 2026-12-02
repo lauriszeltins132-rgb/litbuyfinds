@@ -123,7 +123,8 @@ export const CONTACT_EMAIL = "hello@litbuyfinds.io";
 export const EXCHANGE_RATES = {
   USD: 1,
   EUR: 0.93,
-  CNY: 6.5,
+  // Same rate the spreadsheet uses for its $ column (¥ ÷ 7), so ¥ shown here matches the sheet.
+  CNY: 7,
 };
 
 export type { AgentId } from "./agents";
