@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { BrandInfo } from "@/lib/brands";
@@ -255,6 +256,21 @@ export default function CatalogPanel({
   const [minInput, setMinInput] = useState(minPrice);
   const [maxInput, setMaxInput] = useState(maxPrice);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  /** Spreadsheet hub only: on mobile all filters live in one Filter & Sort bottom sheet. */
+  const compactMobileFilters = enableSheetView;
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setSheetOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", close);
+    };
+  }, [sheetOpen]);
 
   function requestScrollToResults() {
     pendingScrollRef.current = true;
@@ -467,10 +483,61 @@ export default function CatalogPanel({
     pathname.startsWith("/category/") || pathname.startsWith("/categories/");
   const onFeaturedPage = pathname === "/trending" || pathname === "/latest";
 
-  const filterControls = (
+  const activeFilterCount = [
+    inlineCategories && category,
+    brand,
+    minPrice || maxPrice,
+    qcOnly,
+    savedOnly,
+    sort !== "featured",
+  ].filter(Boolean).length;
+
+  const chipFilters = (
+    <>
+      <FilterChips
+        title="Categories"
+        allHref={
+          inlineCategories
+            ? buildUrl(basePath, params, { category: "" })
+            : "/"
+        }
+        allActive={
+          inlineCategories
+            ? !category
+            : pathname === "/" && !onCategoryPage && !onFeaturedPage
+        }
+        onNavigate={navigate}
+        items={categories.map((item) => ({
+          label: item.name,
+          count: item.count,
+          href: inlineCategories
+            ? buildUrl(basePath, params, { category: item.slug })
+            : item.href,
+          active: inlineCategories
+            ? category === item.slug
+            : pathname === item.href,
+        }))}
+      />
+
+      <FilterChips
+        title="Brands"
+        allHref={buildUrl(basePath, params, { brand: "", q: search })}
+        allActive={!brand}
+        onNavigate={navigate}
+        items={topBrands.map((item) => ({
+          label: item.name,
+          count: item.count,
+          href: buildUrl(basePath, params, { brand: item.slug, q: "" }),
+          active: brand === item.slug,
+        }))}
+      />
+    </>
+  );
+
+  const renderFilterControls = (idPrefix = "") => (
     <>
       <Select
-        id="sort"
+        id={`${idPrefix}sort`}
         label="Sort items"
         value={sort}
         onChange={(value) =>
@@ -481,7 +548,7 @@ export default function CatalogPanel({
       />
 
       <TextInput
-        id="min-price"
+        id={`${idPrefix}min-price`}
         label="Min price (USD)"
         type="number"
         min={0}
@@ -491,7 +558,7 @@ export default function CatalogPanel({
       />
 
       <TextInput
-        id="max-price"
+        id={`${idPrefix}max-price`}
         label="Max price (USD)"
         type="number"
         min={0}
@@ -509,6 +576,66 @@ export default function CatalogPanel({
       </ControlButton>
     </>
   );
+
+  const sheetToggleClass = (active: boolean) =>
+    `min-h-11 rounded-full border px-4 text-sm font-bold transition ${
+      active ? "border-accent bg-accent/12 text-accent" : "border-border text-muted"
+    }`;
+
+  const filterSheet =
+    compactMobileFilters && sheetOpen
+      ? createPortal(
+          <div className="fixed inset-0 z-[140] sm:hidden" role="dialog" aria-modal="true" aria-label="Filter and sort">
+            <button
+              type="button"
+              aria-label="Close filters"
+              onClick={() => setSheetOpen(false)}
+              className="absolute inset-0 bg-black/40"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-[28px] border-t border-border-strong bg-panel shadow-[0_-12px_32px_rgba(26,25,22,0.18)]">
+              <div className="flex items-center justify-between border-b border-border px-5 py-4">
+                <p className="text-base font-black text-foreground">Filter &amp; Sort</p>
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen(false)}
+                  aria-label="Close filters"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-xl text-muted"
+                >
+                  ×
+                </button>
+              </div>
+              <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-5">
+                <div className="grid grid-cols-1 gap-4">{renderFilterControls("sheet-")}</div>
+                {chipFilters}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={qcOnly}
+                    onClick={() => toggleParam("qc", qcOnly)}
+                    className={sheetToggleClass(qcOnly)}
+                  >
+                    QC linked only
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={savedOnly}
+                    onClick={() => toggleParam("saved", savedOnly)}
+                    className={sheetToggleClass(savedOnly)}
+                  >
+                    Saved only
+                  </button>
+                </div>
+              </div>
+              <div className="border-t border-border px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3">
+                <ControlButton variant="primary" onClick={() => setSheetOpen(false)} className="w-full">
+                  Show {filtered.length.toLocaleString()} results
+                </ControlButton>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <section className="px-4 pb-16 sm:px-6">
@@ -534,7 +661,27 @@ export default function CatalogPanel({
           </div>
         </form>
 
-        <div className="mb-4 flex flex-wrap gap-2">
+        {compactMobileFilters ? (
+          <div className="mb-4 sm:hidden">
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={sheetOpen}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-4 text-sm font-bold text-foreground"
+            >
+              Filter &amp; Sort
+              {activeFilterCount > 0 ? (
+                <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-black text-background">
+                  {activeFilterCount}
+                </span>
+              ) : null}
+            </button>
+          </div>
+        ) : null}
+        {filterSheet}
+
+        <div className={`mb-4 flex-wrap gap-2 ${compactMobileFilters ? "hidden sm:flex" : "flex"}`}>
           <button
             type="button"
             onClick={() => toggleParam("qc", qcOnly)}
@@ -566,52 +713,18 @@ export default function CatalogPanel({
           </button>
         </div>
 
-        <div className="space-y-6 border-b border-border pb-6">
-          <FilterChips
-            title="Categories"
-            allHref={
-              inlineCategories
-                ? buildUrl(basePath, params, { category: "" })
-                : "/"
-            }
-            allActive={
-              inlineCategories
-                ? !category
-                : pathname === "/" && !onCategoryPage && !onFeaturedPage
-            }
-            onNavigate={navigate}
-            items={categories.map((item) => ({
-              label: item.name,
-              count: item.count,
-              href: inlineCategories
-                ? buildUrl(basePath, params, { category: item.slug })
-                : item.href,
-              active: inlineCategories
-                ? category === item.slug
-                : pathname === item.href,
-            }))}
-          />
-
-          <FilterChips
-            title="Brands"
-            allHref={buildUrl(basePath, params, { brand: "", q: search })}
-            allActive={!brand}
-            onNavigate={navigate}
-            items={topBrands.map((item) => ({
-              label: item.name,
-              count: item.count,
-              href: buildUrl(basePath, params, { brand: item.slug, q: "" }),
-              active: brand === item.slug,
-            }))}
-          />
+        <div
+          className={`space-y-6 border-b border-border pb-6 ${compactMobileFilters ? "hidden sm:block" : ""}`}
+        >
+          {chipFilters}
         </div>
 
         <div
           className={`mt-6 grid grid-cols-1 gap-4 border-b border-border pb-6 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end ${
-            filtersOpen ? "" : "hidden sm:grid"
+            filtersOpen && !compactMobileFilters ? "" : "hidden sm:grid"
           }`}
         >
-          {filterControls}
+          {renderFilterControls()}
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
