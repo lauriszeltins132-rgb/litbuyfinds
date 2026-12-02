@@ -107,6 +107,8 @@ export default function LitbuyCouponsPage() {
             <div className="mt-8">
               <RegisterLink
                 location="litbuy_coupons_hero"
+                funnelEvent="coupon_hero_signup_click"
+                funnelLocation="coupon_hero_button"
                 className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-sm font-black text-background transition hover:opacity-90"
               >
                 {LITBUY_COUPONS_CTA.label}
@@ -281,6 +283,8 @@ export default function LitbuyCouponsPage() {
               </p>
               <RegisterLink
                 location="litbuy_coupons_current"
+                funnelEvent="coupon_mid_signup_click"
+                funnelLocation="coupon_mid"
                 className="mt-4 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-bold text-background hover:opacity-90"
               >
                 Open LitBuy registration →

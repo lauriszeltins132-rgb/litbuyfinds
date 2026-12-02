@@ -207,6 +207,7 @@ export function recordEvent(body: EventBody) {
       break;
     case "coupon_hero_signup_click":
     case "coupon_sticky_signup_click":
+    case "coupon_mid_signup_click":
       bumpPlacement(store, couponPlacement(body), "clicks");
       break;
     default:
