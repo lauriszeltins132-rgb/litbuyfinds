@@ -28,7 +28,7 @@ export type AnalyticsStore = {
   updatedAt: string;
 };
 
-type EventBody = {
+export type EventBody = {
   event: ConversionEvent;
   location?: string;
   productId?: string;
@@ -62,7 +62,7 @@ function emptyStore(): AnalyticsStore {
   };
 }
 
-function couponPlacement(body: EventBody): string {
+export function couponPlacement(body: EventBody): string {
   return [body.location, body.variant, body.href].filter(Boolean).join(" · ");
 }
 

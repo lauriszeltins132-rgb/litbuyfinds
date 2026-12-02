@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { persistEvent } from "@/lib/analytics-durable";
 import { recordEvent } from "@/lib/analytics-store";
 import type { ConversionEvent } from "@/lib/analytics-events";
 import { readJsonBodyLimited } from "@/lib/ai/rate-limit";
@@ -103,7 +105,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    recordEvent({
+    const clean = {
       event: event as ConversionEvent,
       location: clip(record.location, 80),
       productId: clip(record.productId, 64),
@@ -112,7 +114,10 @@ export async function POST(request: Request) {
       category: clip(record.category, 80),
       href: clip(record.href, 120),
       variant: clip(record.variant, 16),
-    });
+    };
+    recordEvent(clean);
+    // Runs after the response is sent; a Redis failure never affects the visitor.
+    after(() => persistEvent({ ...clean, sessionId: clip(record.sessionId, 64) }));
     return Response.json({ ok: true });
   } catch {
     return Response.json({ ok: false }, { status: 400 });
