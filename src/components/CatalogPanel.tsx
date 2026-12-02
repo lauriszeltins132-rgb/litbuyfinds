@@ -24,6 +24,7 @@ import {
   type CatalogSearchDetail,
 } from "@/lib/catalog-search-sync";
 import { scrollToCatalogResults } from "@/lib/scroll-to-catalog";
+import { SITE_URL } from "@/lib/site";
 import { useWishlist } from "@/context/WishlistContext";
 import ControlButton from "@/components/ui/ControlButton";
 import Select from "@/components/ui/Select";
@@ -85,6 +86,36 @@ function useCatalogView(enabled: boolean) {
     }
   }, []);
   return [enabled ? view : "cards", setView] as const;
+}
+
+/** Served by src/app/litbuy-spreadsheet.csv/route.ts (not imported: that module is server-only and heavy). */
+const CSV_PATH = "/litbuy-spreadsheet.csv";
+const SHEETS_FORMULA = `=IMPORTDATA("${SITE_URL}${CSV_PATH}")`;
+
+/** Spreadsheet hub only: download the catalog CSV or copy a Google Sheets formula that imports it. */
+function CsvLinks({ className }: { className: string }) {
+  const [copied, setCopied] = useState(false);
+  async function copyFormula() {
+    try {
+      await navigator.clipboard.writeText(SHEETS_FORMULA);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copy this formula into a Google Sheets cell:", SHEETS_FORMULA);
+    }
+  }
+  const chip =
+    "inline-flex min-h-9 shrink-0 items-center rounded-full border border-border bg-surface px-3 text-xs font-bold text-muted transition hover:border-accent/40 hover:text-foreground";
+  return (
+    <div className={`items-center gap-2 ${className}`}>
+      <a href={CSV_PATH} download className={chip}>
+        Download CSV
+      </a>
+      <button type="button" onClick={copyFormula} title={SHEETS_FORMULA} className={chip}>
+        <span aria-live="polite">{copied ? "Formula copied" : "Copy Sheets formula"}</span>
+      </button>
+    </div>
+  );
 }
 
 function ViewToggle({
@@ -739,8 +770,14 @@ export default function CatalogPanel({
             </span>{" "}
             finds
           </p>
-          {enableSheetView ? <ViewToggle view={view} onChange={setView} /> : null}
+          {enableSheetView ? (
+            <div className="flex items-center gap-2">
+              <CsvLinks className="hidden sm:flex" />
+              <ViewToggle view={view} onChange={setView} />
+            </div>
+          ) : null}
         </div>
+        {enableSheetView ? <CsvLinks className="mt-3 flex sm:hidden" /> : null}
 
         <div id="catalog-product-grid" className="catalog-product-grid mt-6 scroll-mt-24">
           {catalogLoading ? (
