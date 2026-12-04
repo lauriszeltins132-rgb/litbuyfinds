@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import DurableStats from "@/components/DurableStats";
 import StatsDashboard from "@/components/StatsDashboard";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -24,6 +25,13 @@ export default function StatsPage() {
           clicks. Events are sent to Vercel Analytics and aggregated here.
         </p>
         <div className="mt-8">
+          <DurableStats />
+        </div>
+        <h2 className="mt-12 text-lg font-black">This server instance</h2>
+        <p className="mt-1 text-sm text-muted">
+          In-memory counts; reset on every deploy and cold start.
+        </p>
+        <div className="mt-4">
           <StatsDashboard />
         </div>
       </div>
