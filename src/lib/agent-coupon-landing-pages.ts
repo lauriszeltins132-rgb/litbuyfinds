@@ -1,4 +1,5 @@
 import type { StaticPageSection } from "./static-pages";
+import { consolidateLinks } from "./consolidated-links";
 import {
   SEO_AGENTS,
   type SeoAgentDefinition,
@@ -316,12 +317,12 @@ const BOONBUY_COUPON_FAQS = [
   {
     question: "Are there BoonBuy coupons for 2026?",
     answer:
-      "Yes — use the BoonBuy coupons 2026 page for year-focused wording, or this hub for the full cluster. Offers can change; always confirm the live total on BoonBuy.",
+      "Yes — this page covers BoonBuy coupons for 2026: register with invite JOINUP, then use whatever promo BoonBuy shows live. Offers can change; always confirm the live total on BoonBuy.",
   },
   {
     question: "Where is the main BoonBuy coupons page?",
     answer:
-      "The primary BoonBuy coupons hub is /boonbuy-coupons. Supporting pages for best coupons, 2026 wording, and coupon-code searches link back there.",
+      "This page is the main BoonBuy coupons page on LitBuy Finds: claim steps, JOINUP registration, FAQs, and links to BoonBuy finds, spreadsheet and Telegram.",
   },
 ] as const;
 
@@ -413,12 +414,14 @@ function buildPageConfig(
       : {}),
     ...(isBoonBuy && boonbuySections
       ? {
-          sections: boonbuySections,
+          sections: boonbuySections.map((section) =>
+            section.links ? { ...section, links: consolidateLinks(section.links, path) } : section
+          ),
           faqs: isBoonBuyHub || isBoonBuyCode ? [...BOONBUY_COUPON_FAQS] : [
             {
               question: "Where are all current BoonBuy coupons?",
               answer:
-                "See the main BoonBuy coupons hub at /boonbuy-coupons for claim steps, JOINUP registration, FAQs, and BoonBuy finds / spreadsheet / Telegram links.",
+                "See the main BoonBuy coupons page at /boonbuy-coupon-code for claim steps, JOINUP registration, FAQs, and BoonBuy finds / spreadsheet / Telegram links.",
             },
             {
               question: "Is JOINUP a discount code I paste at checkout?",
@@ -438,7 +441,7 @@ function buildPageConfig(
           entry.titleSuffix.split(" | ")[0],
       }))
     ),
-    relatedDeals: [
+    relatedDeals: consolidateLinks([
       { href: "/deals", label: "Best deals" },
       { href: "/recently-added", label: "Recently added finds" },
       { href: agent.findsPath, label: `${agent.name} finds catalog` },
@@ -459,7 +462,7 @@ function buildPageConfig(
               { href: `/telegram-${agent.slug}`, label: `${agent.name} Telegram` },
               { href: `/discord-${agent.slug}`, label: `${agent.name} Discord` },
             ]),
-    ],
+    ], path),
   };
 }
 

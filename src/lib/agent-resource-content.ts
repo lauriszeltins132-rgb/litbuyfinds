@@ -358,7 +358,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
           },
           { href: "/boonbuy-finds", label: "Browse BoonBuy Finds" },
           { href: "/latest-finds", label: "Latest Finds" },
-          { href: "/boonbuy-coupons", label: "BoonBuy Coupons" },
+          { href: "/boonbuy-coupon-code", label: "BoonBuy Coupons" },
         ]
       : undefined) as DiscoveryPageActionLink[] | undefined,
     sections: [
@@ -378,9 +378,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
           { href: agentFindsPath(agent), label: `${name} finds catalog` },
           ...(isBoonBuy
             ? [
-                { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
-                { href: "/boonbuy-spreadsheet-2026", label: "BoonBuy spreadsheet 2026" },
-                { href: "/best-boonbuy-spreadsheet", label: "Best BoonBuy spreadsheet" },
+                { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
               ]
             : [
                 { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet hub" },
@@ -404,7 +402,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
           { href: "/how-to-buy", label: "How to buy" },
           { href: agentTelegramPath(agent), label: `${name} Telegram` },
           ...(isBoonBuy
-            ? [{ href: "/boonbuy-coupons", label: "BoonBuy coupons" }]
+            ? [{ href: "/boonbuy-coupon-code", label: "BoonBuy coupons" }]
             : []),
         ],
       },
@@ -485,7 +483,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
           { href: agentDiscordPath(agent), label: `${name} Discord` },
           { href: agentReviewPath(agent), label: `${name} review` },
           ...(isBoonBuy
-            ? [{ href: "/boonbuy-coupons", label: "BoonBuy coupons" }]
+            ? [{ href: "/boonbuy-coupon-code", label: "BoonBuy coupons" }]
             : [{ href: "/spreadsheet-telegram", label: "Spreadsheet Telegram guide" }]),
         ],
       },
@@ -494,9 +492,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
       { href: agentFindsPath(agent), label: `${name} finds hub` },
       ...(isBoonBuy
         ? [
-            { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
-            { href: "/boonbuy-spreadsheet-2026", label: "BoonBuy spreadsheet 2026" },
-            { href: "/best-boonbuy-spreadsheet", label: "Best BoonBuy spreadsheet" },
+            { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
           ]
         : []),
       { href: agentTelegramPath(agent), label: `${name} Telegram` },
@@ -618,7 +614,7 @@ export function buildBoonbuySpreadsheetSupportPages() {
           links: [
             { href: hub, label: "Main BoonBuy spreadsheet" },
             { href: "/boonbuy-finds", label: "BoonBuy finds" },
-            { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
+            { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
             { href: "/latest-finds", label: "Latest finds" },
           ],
         },
@@ -627,7 +623,7 @@ export function buildBoonbuySpreadsheetSupportPages() {
         { href: hub, label: "BoonBuy Spreadsheet" },
         { href: "/best-boonbuy-spreadsheet", label: "Best BoonBuy spreadsheet" },
         { href: "/boonbuy-finds", label: "BoonBuy finds" },
-        { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
+        { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
         { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
         { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
       ],
@@ -677,7 +673,7 @@ export function buildBoonbuySpreadsheetSupportPages() {
           links: [
             { href: hub, label: "Complete BoonBuy product spreadsheet" },
             { href: "/boonbuy-spreadsheet-2026", label: "BoonBuy spreadsheet 2026" },
-            { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
+            { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
           ],
         },
       ],
@@ -685,7 +681,7 @@ export function buildBoonbuySpreadsheetSupportPages() {
         { href: hub, label: "BoonBuy Spreadsheet" },
         { href: "/boonbuy-spreadsheet-2026", label: "BoonBuy spreadsheet 2026" },
         { href: "/boonbuy-finds", label: "BoonBuy finds" },
-        { href: "/boonbuy-coupons", label: "BoonBuy coupons" },
+        { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
         { href: "/discord-boonbuy", label: "BoonBuy Discord" },
         { href: "/boonbuy-review", label: "BoonBuy review" },
       ],
