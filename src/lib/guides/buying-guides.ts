@@ -380,9 +380,9 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
   }),
 
   "how-to-use-litbuy-agent-links": buildGuide("how-to-use-litbuy-agent-links", "buying", {
-    title: "How to Use LitBuy Agent Links",
+    title: "LitBuy Agent Links: Convert Weidian & Agent Links to LitBuy",
     metaDescription:
-      "How LitBuy agent links work on product listings — opening the right item, avoiding wrong variants, and when to re-check the find page.",
+      "Paste a Weidian or agent product link and get the LitBuy link to copy or open. How LitBuy agent links work and how to avoid wrong variants. Taobao and 1688 not supported yet.",
     badge: "Agent links",
     h1: "How to use LitBuy agent links",
     intro:

@@ -22,6 +22,8 @@ type ContentPageLayoutProps = {
   contentDates?: ContentDates;
   showAuthorMeta?: boolean;
   showSignupCta?: boolean;
+  /** Rendered right after the intro, e.g. an interactive tool. */
+  children?: React.ReactNode;
 };
 
 export default function ContentPageLayout({
@@ -36,6 +38,7 @@ export default function ContentPageLayout({
   contentDates,
   showAuthorMeta = false,
   showSignupCta = false,
+  children,
 }: ContentPageLayoutProps) {
   const breadcrumbs: BreadcrumbItem[] = parentCrumb
     ? [
@@ -70,6 +73,8 @@ export default function ContentPageLayout({
           {showAuthorMeta && contentDates ? (
             <ContentAuthorMeta dates={contentDates} />
           ) : null}
+
+          {children}
 
           {showSignupCta ? (
             <div className="mt-8">

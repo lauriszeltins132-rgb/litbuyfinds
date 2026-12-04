@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AgentLinkConverter from "@/components/AgentLinkConverter";
 import ContentPageLayout from "@/components/ContentPageLayout";
 import RelatedPages from "@/components/RelatedPages";
 import SchemaScript from "@/components/SchemaScript";
@@ -71,7 +72,9 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
         contentDates={dates}
         showAuthorMeta
         showSignupCta
-      />
+      >
+        {slug === "how-to-use-litbuy-agent-links" ? <AgentLinkConverter /> : null}
+      </ContentPageLayout>
       <RelatedPages currentPath={guide.path} />
     </>
   );
