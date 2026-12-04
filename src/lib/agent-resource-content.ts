@@ -2,7 +2,7 @@ import type { StaticPageSection } from "./static-pages";
 import type { AuthorityPage } from "./litbuy-authority-pages";
 import { getDatasetSyncedIso } from "./catalog-meta";
 import { getFindsAuthorityStats } from "./finds-authority";
-import { getAgentById } from "./agents";
+import { getAgentById, isAgentId } from "./agents";
 import {
   CATEGORY_FINDS_LINKS,
   FINDS_DATABASE_LINKS,
@@ -162,6 +162,25 @@ export function buildAgentTelegramSections(
         { href: agentDiscordPath(agent), label: `${name} Discord guide` },
         { href: "/telegram", label: "All Telegram agent guides" },
         { href: "/how-to-buy", label: "How to buy" },
+      ],
+    },
+    ...buildLitBuyCrossSell(agent),
+  ];
+}
+
+/** Agents without our affiliate code get a closing LitBuy option; it disappears once theirs is enabled. */
+function buildLitBuyCrossSell(agent: AgentResourceDefinition): StaticPageSection[] {
+  if (!isAgentId(agent.slug) || getAgentById(agent.slug).affiliateEnabled) return [];
+  return [
+    {
+      heading: "Using LitBuy instead?",
+      paragraphs: [
+        `Found a Weidian item in a ${agent.name} link? Paste it into the LitBuy agent link converter to get the same listing as a LitBuy link — no searching for the seller again. Taobao and 1688 links still need to be opened on LitBuy directly.`,
+        "New to LitBuy? Check the current LitBuy sign-up offer before your first order.",
+      ],
+      links: [
+        { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
+        { href: "/litbuy-coupons", label: "LitBuy sign-up coupons" },
       ],
     },
   ];

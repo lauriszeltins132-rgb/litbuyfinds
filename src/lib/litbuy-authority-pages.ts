@@ -32,9 +32,9 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
   "what-is-litbuy": {
     slug: "what-is-litbuy",
     path: "/what-is-litbuy",
-    title: "What Is LitBuy? Shopping Agent Explained",
+    title: "What Is LitBuy? How the Shopping Agent Works (2026)",
     metaDescription:
-      "LitBuy is a shopping agent that buys from Weidian, Taobao, and 1688 for international customers. Learn how LitBuy works, what it costs, and how it connects to LitBuy Finds.",
+      "LitBuy is a shopping agent that buys from Weidian, Taobao and 1688 for you, shows QC photos and ships worldwide. How it works, what it costs and how to start.",
     badge: "LitBuy basics",
     h1: "What is LitBuy?",
     directAnswer:
@@ -62,6 +62,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
           { href: "/how-to-buy", label: "How to buy overview" },
+          { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
         ],
       },
       {
@@ -224,24 +225,25 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
   "how-to-use-litbuy": {
     slug: "how-to-use-litbuy",
     path: "/how-to-use-litbuy",
-    title: "How to Use LitBuy – Step-by-Step Buying Guide",
+    title: "How to Use LitBuy (2026): Order Step by Step",
     metaDescription:
-      "Learn how to use LitBuy step by step: find products on LitBuy Finds, open agent links, pay, request QC photos, and ship your haul internationally.",
+      "How to buy from LitBuy: sign up, paste a Weidian or Taobao link, pick your size, pay, check warehouse QC photos and ship. Each step with what to check.",
     badge: "Buying guide",
     h1: "How to use LitBuy",
     directAnswer:
-      "To use LitBuy, create an account, find a product link on LitBuy Finds or a spreadsheet, open the LitBuy listing, add the item to your cart, pay for purchasing, wait for warehouse arrival, review QC photos, then pay for international shipping when you are ready to receive the parcel.",
+      "How to buy from LitBuy: 1) create a LitBuy account, 2) find a product on LitBuy Finds or a spreadsheet — or convert another agent's Weidian link to a LitBuy link, 3) open the LitBuy listing and pick size and color, 4) pay for the item and domestic shipping, 5) review warehouse QC photos when it arrives, 6) choose an international shipping line and pay freight when you are ready to receive the parcel.",
     summary:
       "Discovery happens on LitBuy Finds or spreadsheets. Purchasing, QC, and shipping happen on LitBuy. Allow time for seller dispatch and freight selection.",
     sections: [
       {
         heading: "Step 1 — Discover a product",
         paragraphs: [
-          "Search LitBuy Finds by brand, category, or keyword. Open the product page, check price and QC references, and click the LitBuy buy button. You can also paste a Weidian or Taobao URL directly into LitBuy if you already have a link.",
+          "Search LitBuy Finds by brand, category, or keyword. Open the product page, check price and QC references, and click the LitBuy buy button. You can also paste a Weidian or Taobao URL directly into LitBuy if you already have a link. If your link comes from another agent (HipoBuy, KakoBuy, OopBuy and similar), the LitBuy agent link converter turns a Weidian item into a LitBuy link.",
         ],
         links: [
           { href: "/litbuy-finds", label: "LitBuy Finds" },
           { href: "/ai", label: "Search with LitBuy AI" },
+          { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
         ],
       },
       {
