@@ -3,6 +3,7 @@ import type { Product } from "./types";
 import { productMatchesBrand } from "./brands";
 import { getDisplayBrand } from "./product-validation";
 import { getProductSource } from "./affiliate-source";
+import { extractWeidianItemId } from "./weidian-link";
 
 export { getProductSource } from "./affiliate-source";
 
@@ -107,11 +108,17 @@ export function filterProducts(
   }
 
   const search = filters.search.trim();
+  // A pasted Weidian or agent link matches that exact item instead of words.
+  const itemId = extractWeidianItemId(search);
   const min = filters.minPrice ? parseFloat(filters.minPrice) : null;
   const max = filters.maxPrice ? parseFloat(filters.maxPrice) : null;
 
   let result = products.filter((product) => {
-    if (search && !matchesSearch(product, search)) return false;
+    if (itemId) {
+      if (extractWeidianItemId(product.affiliate_link ?? "") !== itemId) return false;
+    } else if (search && !matchesSearch(product, search)) {
+      return false;
+    }
 
     if (filters.category && product.category_slug !== filters.category) {
       return false;

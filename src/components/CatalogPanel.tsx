@@ -25,6 +25,7 @@ import {
 } from "@/lib/catalog-search-sync";
 import { scrollToCatalogResults } from "@/lib/scroll-to-catalog";
 import { SITE_URL } from "@/lib/site";
+import { extractWeidianItemId } from "@/lib/weidian-link";
 import { useWishlist } from "@/context/WishlistContext";
 import ControlButton from "@/components/ui/ControlButton";
 import Select from "@/components/ui/Select";
@@ -493,7 +494,11 @@ export default function CatalogPanel({
   function handleSearch(event: FormEvent) {
     event.preventDefault();
     // Text replaces brand filter so results aren't AND-narrowed to empty.
-    navigate(buildUrl(basePath, params, { q: query.trim(), brand: "" }));
+    // A pasted item link also drops every other filter that could hide that item.
+    const clear: Record<string, string> = extractWeidianItemId(query)
+      ? { category: "", min: "", max: "", qc: "", saved: "" }
+      : {};
+    navigate(buildUrl(basePath, params, { q: query.trim(), brand: "", ...clear }));
   }
 
   function applyPrice() {
@@ -792,10 +797,21 @@ export default function CatalogPanel({
             )
           ) : (
             <div className="rounded-2xl border border-border bg-surface/30 px-6 py-10 text-center">
-              <p className="text-base font-bold text-foreground">No finds matched</p>
-              <p className="mt-2 text-sm text-muted">
-                Try a broader search, clear filters, or browse popular picks.
-              </p>
+              {extractWeidianItemId(search) ? (
+                <>
+                  <p className="text-base font-bold text-foreground">We don&apos;t list this item yet</p>
+                  <p className="mt-2 text-sm text-muted">
+                    This Weidian item isn&apos;t in the LitBuy Finds catalog. Try searching by brand or item name.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-base font-bold text-foreground">No finds matched</p>
+                  <p className="mt-2 text-sm text-muted">
+                    Try a broader search, clear filters, or browse popular picks.
+                  </p>
+                </>
+              )}
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {POPULAR_SEARCHES.slice(0, 6).map((term) => (
                   <button
