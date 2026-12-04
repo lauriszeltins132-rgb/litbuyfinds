@@ -80,6 +80,13 @@ export default function GuidesHubPage() {
             <Link href="/litbuy-coupons" className="font-bold text-accent hover:underline">
               LitBuy coupons
             </Link>
+            {" · "}
+            <Link
+              href="/guides/how-to-use-litbuy-agent-links"
+              className="font-bold text-accent hover:underline"
+            >
+              LitBuy agent link converter
+            </Link>
           </p>
         </div>
       </section>

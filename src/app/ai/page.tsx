@@ -124,6 +124,16 @@ export default async function AiPage({ searchParams }: AiPageProps) {
               <li>LitBuy AI searches the live catalogue with price and category filters.</li>
               <li>You get product cards with links to find pages and LitBuy checkout.</li>
             </ol>
+            <p className="mt-4 text-sm text-muted">
+              Already have a product link from another agent? Use the{" "}
+              <SmartLink
+                href="/guides/how-to-use-litbuy-agent-links"
+                className="font-bold text-accent hover:underline"
+              >
+                LitBuy agent link converter
+              </SmartLink>{" "}
+              to turn a Weidian link into a LitBuy link.
+            </p>
           </section>
 
           <section className="mt-10">

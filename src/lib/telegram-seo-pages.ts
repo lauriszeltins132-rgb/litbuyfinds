@@ -226,10 +226,12 @@ const HUB_PAGE: TelegramSeoPageConfig = {
       paragraphs: [
         "Members share daily finds, QC photos, spreadsheet product links, sneaker finds, streetwear picks, and multi-agent checkout URLs. The channel is active enough that many buyers treat it as a supplement to static spreadsheets.",
         "You will see LitBuy links often because they are verified on this catalog, but the Telegram feed intentionally supports MuleBuy, OopBuy, ACBuy, Kakobuy, HipoBuy, USFans, GTBuy, and BoonBuy when a listing fits that workflow.",
+        "Got an agent link from the channel for a different agent? Paste a Weidian or agent link into the LitBuy agent link converter to open the same item on LitBuy.",
       ],
       links: [
         { href: "/rn-finds", label: "About RN Finds" },
         { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram" },
+        { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
       ],
     },
     {
