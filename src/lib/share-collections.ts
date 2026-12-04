@@ -122,17 +122,18 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     ],
   }),
   "best-qc-approved-finds": wrap("best-qc-approved-finds", {
-    title: "Best QC Approved LitBuy Finds",
+    title: "QC Finds 2026: QC-Approved LitBuy Finds with QC Photos",
     metaDescription:
-      "QC-approved LitBuy finds with warehouse photo references — sneakers, jackets, bags, and more.",
+      "Browse QC finds: LitBuy listings with QC photo references — sneakers, jackets, bags and more. Compare the QC set, then request warehouse QC on your own order.",
     badge: "Collection",
     h1: "Best QC approved finds",
     intro:
-      "Listings with QC references attached. Use these when you want extra confidence before buying.",
+      "QC finds are LitBuy listings that come with QC photo references — photos other buyers received from the same link. Use them to compare batches and shortlist lower-risk picks, then request warehouse QC of your own item before it ships.",
     getProducts: TOP_LISTS["best-qc-approved-finds"].getProducts,
     relatedLinks: [
       { href: "/best-qc-approved-finds", label: "QC list page" },
-      { href: "/guides/litbuy-qc-photos", label: "QC guide" },
+      { href: "/litbuy-qc-photos", label: "LitBuy QC photos" },
+      { href: "/guides/how-to-check-qc-photos", label: "How to check QC photos" },
     ],
     clusterLinks: [
       { href: "/collections/best-nike-finds", label: "Nike finds" },

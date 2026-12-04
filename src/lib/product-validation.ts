@@ -182,6 +182,19 @@ function resolveTrustedBrand(
   return extractBrand(title);
 }
 
+const SUB_BRAND_PARENTS: Record<string, string> = { yeezy: "adidas", nocta: "nike" };
+
+/** Real names that trip a confidence rule ("New Balance", "A x B" collabs, Adidas Yeezy). */
+function isReadableDespiteIssues(title: string, titleBrands: string[], issues: string[]): boolean {
+  const only = (...allowed: string[]) =>
+    issues.length > 0 && issues.every((issue) => allowed.includes(issue));
+  if (only("generic_title", "title_too_short")) return /^new balance\b/i.test(title);
+  if (!only("multiple_brands_in_title")) return false;
+  if (/\s(x|×)\s/i.test(title)) return true;
+  const [a, b] = titleBrands.map((brand) => brand.toLowerCase());
+  return titleBrands.length === 2 && (SUB_BRAND_PARENTS[a] === b || SUB_BRAND_PARENTS[b] === a);
+}
+
 function isCollabTitle(title: string, titleBrands: string[]): boolean {
   return (
     titleBrands.length > 1 &&
@@ -279,9 +292,11 @@ export function validateProduct(product: Product): ProductValidation {
   );
 
   const collabTitle = isCollabTitle(title, titleBrands);
+  // Display-only: confidence and issues stay unchanged so ranking and featured eligibility don't move.
   const isTitleTrusted =
     isBrandTypeTitle ||
     collabTitle ||
+    isReadableDespiteIssues(title, titleBrands, issues) ||
     (normalized >= 0.6 &&
       !issues.includes("likely_multi_item_listing") &&
       !issues.includes("batch_generic_mislabel") &&
