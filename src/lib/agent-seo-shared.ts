@@ -1,4 +1,5 @@
 import { BUYING_AGENTS } from "./agents";
+import { consolidateLinks, consolidatedPath } from "./consolidated-links";
 import {
   LITBUY_OFFER_DESCRIPTION,
   LITBUY_OFFER_HEADLINE,
@@ -99,7 +100,7 @@ export function getAgentPlatformPaths(agent: SeoAgentDefinition) {
     discord: `/discord-${agent.slug}`,
     spreadsheet: `/${agent.slug}-spreadsheet`,
     review: `/${agent.slug}-review`,
-    coupons: `/${agent.slug}-coupons`,
+    coupons: consolidatedPath(`/${agent.slug}-coupons`),
     finds: agent.findsPath,
   };
 }
@@ -170,7 +171,7 @@ export function buildCouponFooterLinks(
 ) {
   const paths = getAgentPlatformPaths(agent);
 
-  return [
+  return consolidateLinks([
     { href: "/", label: "LitBuy Finds homepage" },
     { href: "/finds", label: "Finds database hub" },
     { href: "/latest-finds", label: "Latest finds" },
@@ -186,5 +187,5 @@ export function buildCouponFooterLinks(
       href: `/${entry.slug}-coupons`,
       label: `${entry.name} coupons`,
     })),
-  ];
+  ], currentPath);
 }

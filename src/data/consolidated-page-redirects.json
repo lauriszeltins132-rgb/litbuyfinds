@@ -1,5 +1,10 @@
 [
   { "source": "/best-litbuy-spreadsheet", "destination": "/litbuy-spreadsheet", "permanent": true },
   { "source": "/litbuy-spreadsheet-2026", "destination": "/litbuy-spreadsheet", "permanent": true },
-  { "source": "/collections/litbuy-spreadsheet-alternative", "destination": "/litbuy-spreadsheet", "permanent": true }
+  { "source": "/collections/litbuy-spreadsheet-alternative", "destination": "/litbuy-spreadsheet", "permanent": true },
+  { "source": "/boonbuy-coupons", "destination": "/boonbuy-coupon-code", "permanent": true },
+  { "source": "/best-boonbuy-coupons", "destination": "/boonbuy-coupon-code", "permanent": true },
+  { "source": "/boonbuy-coupons-2026", "destination": "/boonbuy-coupon-code", "permanent": true },
+  { "source": "/boonbuy-spreadsheet-2026", "destination": "/boonbuy-spreadsheet", "permanent": true },
+  { "source": "/best-boonbuy-spreadsheet", "destination": "/boonbuy-spreadsheet", "permanent": true }
 ]

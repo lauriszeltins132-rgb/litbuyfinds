@@ -67,7 +67,7 @@ function buildAgentLandingConfig(seed: AgentLandingSeed): SeoLandingConfig {
     ].some((slug) => seed.slug.startsWith(`${slug}-`));
 
   const boonbuyCouponLinks = isBoonBuy
-    ? [{ href: "/boonbuy-coupons", label: "BoonBuy coupons" }]
+    ? [{ href: "/boonbuy-coupon-code", label: "BoonBuy coupons" }]
     : [];
 
   return {
