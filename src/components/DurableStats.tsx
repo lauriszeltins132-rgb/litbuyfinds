@@ -6,7 +6,7 @@ import type { DayStatus, DurableSummary } from "@/lib/analytics-durable-read";
 type Response = DurableSummary | { configured: false } | { configured: true; error: string };
 
 const STATUS_NOTE: Record<DayStatus, string> = {
-  "no-data": "no data (before collection)",
+  "no-data": "not tracked (incomplete)",
   "partial-start": "partial (collection started)",
   today: "today so far",
   complete: "",
@@ -44,7 +44,11 @@ export default function DurableStats() {
       <div>
         <h2 className="text-lg font-black">Last 7 days (durable)</h2>
         <p className="mt-1 text-sm text-muted">
-          UTC days from Upstash Redis; survives deploys. Days marked partial or so far are incomplete.
+          UTC days from Upstash Redis; survives deploys.{" "}
+          {data.trackingSince
+            ? `Tracking since ${data.trackingSince}; earlier days were not tracked.`
+            : "No events recorded yet."}{" "}
+          Days marked not tracked, partial or so far are incomplete.
           Coupon sessions count only /litbuy-coupons visitors.
         </p>
       </div>
