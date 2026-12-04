@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { convertToLitBuyLink, type LinkConversion } from "@/lib/agent-link-converter";
 
 const ERRORS = {
@@ -12,7 +12,8 @@ const ERRORS = {
 export default function AgentLinkConverter() {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<LinkConversion | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<boolean | "failed">(false);
+  const outputRef = useRef<HTMLInputElement>(null);
 
   function convert(event: React.FormEvent) {
     event.preventDefault();
@@ -26,7 +27,9 @@ export default function AgentLinkConverter() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      setCopied(false);
+      // In-app browsers often block the clipboard: select the link so it can be copied by hand.
+      outputRef.current?.select();
+      setCopied("failed");
     }
   }
 
@@ -76,16 +79,21 @@ export default function AgentLinkConverter() {
         {message ? <p className="text-sm font-semibold text-red-400">{message}</p> : null}
         {result?.ok ? (
           <div className="space-y-3">
-            <p className="break-all rounded-xl border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
-              {result.url}
-            </p>
+            <input
+              ref={outputRef}
+              readOnly
+              value={result.url}
+              aria-label="LitBuy link"
+              onFocus={(event) => event.currentTarget.select()}
+              className="w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 font-mono text-xs text-foreground"
+            />
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => copy(result.url)}
                 className="min-h-11 rounded-xl border border-border px-4 text-sm font-bold text-foreground hover:border-accent/40 hover:text-accent"
               >
-                {copied ? "Copied ✓" : "Copy link"}
+                {copied === true ? "Copied ✓" : "Copy link"}
               </button>
               <a
                 href={result.url}
@@ -96,6 +104,11 @@ export default function AgentLinkConverter() {
                 Open on LitBuy
               </a>
             </div>
+            {copied === "failed" ? (
+              <p className="text-xs font-semibold text-foreground">
+                Your browser blocked copying. The link above is selected — copy it manually.
+              </p>
+            ) : null}
             <p className="text-xs text-muted">
               Weidian item {result.itemId}. Check the color, size and photos on LitBuy before you pay.
             </p>
