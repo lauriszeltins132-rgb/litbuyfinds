@@ -122,7 +122,8 @@ export const CONTACT_EMAIL = "hello@litbuyfinds.io";
 
 export const EXCHANGE_RATES = {
   USD: 1,
-  EUR: 0.93,
+  // EUR/USD ≈ 1.12 (Oct 2026); prices in EUR are shown as approximate (≈).
+  EUR: 0.89,
   // Same rate the spreadsheet uses for its $ column (¥ ÷ 7), so ¥ shown here matches the sheet.
   CNY: 7,
 };
