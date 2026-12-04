@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ComponentProps } from "react";
+import { useCallback, useEffect, useState, type ComponentProps, type Ref } from "react";
 import { LITBUY_SIGNUP_URL } from "@/lib/constants";
 import { trackRegisterClick, trackRegisterImpression } from "@/lib/analytics-events";
 import { trackCouponFunnel, type CouponFunnelEvent } from "@/lib/coupon-funnel";
@@ -19,14 +19,41 @@ export default function RegisterLink({
   funnelLocation,
   onClick,
   children,
+  ref,
   ...props
 }: RegisterLinkProps) {
+  const [node, setNode] = useState<HTMLAnchorElement | null>(null);
+  const attachRef = useCallback(
+    (element: HTMLAnchorElement | null) => {
+      setNode(element);
+      setRef(ref, element);
+    },
+    [ref]
+  );
+
+  // An impression is the link being at least half on screen, not merely mounted.
   useEffect(() => {
-    trackRegisterImpression(location);
-  }, [location]);
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      trackRegisterImpression(location);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          trackRegisterImpression(location);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [node, location]);
 
   return (
     <a
+      ref={attachRef}
       href={LITBUY_SIGNUP_URL}
       target="_blank"
       rel="noopener noreferrer sponsored"
@@ -42,4 +69,9 @@ export default function RegisterLink({
       {children}
     </a>
   );
+}
+
+function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
 }

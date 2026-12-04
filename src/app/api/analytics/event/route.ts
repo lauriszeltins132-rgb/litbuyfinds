@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { persistEvent } from "@/lib/analytics-durable";
+import { isTrustedEventSource, resolveEventProduct } from "@/lib/analytics-guard";
 import { recordEvent } from "@/lib/analytics-store";
 import type { ConversionEvent } from "@/lib/analytics-events";
 import { readJsonBodyLimited } from "@/lib/ai/rate-limit";
@@ -55,6 +56,11 @@ export async function POST(request: Request) {
     return rateLimitResponse(limit.retryAfterSec);
   }
 
+  // Bots and cross-site posts get a silent 204: nothing is counted, nothing to retry.
+  if (!isTrustedEventSource(request.headers, request.url)) {
+    return new Response(null, { status: 204 });
+  }
+
   const bodyResult = await readJsonBodyLimited(request, MAX_BODY_BYTES);
   if (!bodyResult.ok) {
     logSecurityEvent("malformed_api_request", {
@@ -108,16 +114,17 @@ export async function POST(request: Request) {
     const clean = {
       event: event as ConversionEvent,
       location: clip(record.location, 80),
-      productId: clip(record.productId, 64),
-      productName: clip(record.productName, MAX_STRING),
-      brand: clip(record.brand, 80),
+      ...resolveEventProduct(clip(record.productId, 64)),
       category: clip(record.category, 80),
       href: clip(record.href, 120),
       variant: clip(record.variant, 16),
     };
     recordEvent(clean);
     // Runs after the response is sent; a Redis failure never affects the visitor.
-    after(() => persistEvent({ ...clean, sessionId: clip(record.sessionId, 64) }));
+    // broken_image is debug-only: kept in memory, not worth Redis commands.
+    if (clean.event !== "broken_image") {
+      after(() => persistEvent({ ...clean, sessionId: clip(record.sessionId, 64) }));
+    }
     return Response.json({ ok: true });
   } catch {
     return Response.json({ ok: false }, { status: 400 });

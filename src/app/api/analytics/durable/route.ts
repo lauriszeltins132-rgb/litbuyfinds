@@ -8,6 +8,11 @@ import { logSecurityEvent } from "@/lib/security/log";
 
 export const dynamic = "force-dynamic";
 
+// Query strings bypass the CDN cache, so each instance also reuses its last Redis read
+// for a minute: at most one 43-command read per instance per minute.
+const MEMO_MS = 60_000;
+let memo: { at: number; summary: Awaited<ReturnType<typeof readDurableSummary>> } | null = null;
+
 /**
  * Last-7-day aggregates from the durable Redis counters, for /stats.
  * Same access model as /api/analytics/summary: public, rate-limited, aggregates only.
@@ -24,7 +29,10 @@ export async function GET(request: Request) {
   }
 
   try {
-    const summary = await readDurableSummary();
+    if (!memo || Date.now() - memo.at > MEMO_MS) {
+      memo = { at: Date.now(), summary: await readDurableSummary() };
+    }
+    const summary = memo.summary;
     return Response.json(summary, {
       headers: { "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" },
     });
