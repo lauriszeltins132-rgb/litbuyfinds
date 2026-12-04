@@ -284,14 +284,31 @@ export function sortByProductQuality(
   items: Product[],
   options: { analyticsRankById?: Map<string, number> } = {}
 ): Product[] {
+  // Score each product once instead of on every comparison (same values, same order).
+  const keys = new Map<Product, [number, number, number, number]>();
+  const key = (product: Product) => {
+    let k = keys.get(product);
+    if (!k) {
+      const rank = options.analyticsRankById?.get(product.id) ?? 99;
+      k = [
+        getProductQualityScore(product, { analyticsRank: rank }),
+        computeVisualAppealScore(product),
+        computeImageQualityScore(product),
+        getProductQualityScore(product),
+      ];
+      keys.set(product, k);
+    }
+    return k;
+  };
   return [...items].sort((a, b) => {
-    const aRank = options.analyticsRankById?.get(a.id) ?? 99;
-    const bRank = options.analyticsRankById?.get(b.id) ?? 99;
-    const diff =
-      getProductQualityScore(b, { analyticsRank: bRank }) -
-      getProductQualityScore(a, { analyticsRank: aRank });
-    if (diff !== 0) return diff;
-    return compareProductQualityScore(a, b);
+    const ka = key(a);
+    const kb = key(b);
+    // Same comparisons, in the same order, as compareProductQualityScore.
+    for (let i = 0; i < 4; i += 1) {
+      const diff = kb[i] - ka[i];
+      if (diff !== 0) return diff;
+    }
+    return 0;
   });
 }
 
