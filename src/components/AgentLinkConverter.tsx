@@ -55,7 +55,7 @@ export default function AgentLinkConverter() {
         </label>
         <input
           id="agent-link-input"
-          type="url"
+          type="text"
           inputMode="url"
           autoComplete="off"
           spellCheck={false}
