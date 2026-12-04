@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { isTrustedEventSource, resolveEventProduct } from "../analytics-guard";
+import { spreadsheetMobileExtras } from "../spreadsheet-mobile-order";
 
 const URL_ = "https://litbuyfinds.io/api/analytics/event";
 const CHROME =
@@ -30,5 +31,9 @@ test("event source: same-origin browser accepted; bots, other sites and bare cli
 test("event product: catalog name and brand, unknown ids dropped", () => {
   assert.deepEqual(resolveEventProduct("81"), { productId: "81", productName: "Nike Air Max Plus", brand: "Nike" });
   assert.deepEqual(resolveEventProduct("999999"), {});
+  // Mobile-tab products, including ids moved to the "m" namespace, keep their attribution.
+  for (const p of spreadsheetMobileExtras()) {
+    assert.equal(resolveEventProduct(p.id).productName, p.product_name, p.id);
+  }
   assert.deepEqual(resolveEventProduct(undefined), {});
 });
