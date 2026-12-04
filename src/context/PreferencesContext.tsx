@@ -11,6 +11,7 @@ import {
 import type { AgentId, CurrencyCode } from "@/lib/constants";
 import { DEFAULT_AGENT_ID, isAgentId } from "@/lib/agents";
 import { BUYING_AGENTS } from "@/lib/agents";
+import { initialCurrency } from "@/lib/currency";
 
 type PreferencesContextValue = {
   currency: CurrencyCode;
@@ -30,24 +31,28 @@ export function PreferencesProvider({
 }) {
   const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
   const [agentId, setAgentIdState] = useState<AgentId>(DEFAULT_AGENT_ID);
+  const [currencyChosen, setCurrencyChosen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    let parsed: { currency?: CurrencyCode; currencyChosen?: boolean; agentId?: AgentId } | null =
+      null;
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored) as {
-          currency?: CurrencyCode;
-          agentId?: AgentId;
-        };
-        if (parsed.currency) setCurrencyState(parsed.currency);
-        if (parsed.agentId && isAgentId(parsed.agentId)) {
-          setAgentIdState(parsed.agentId);
-        }
-      }
+      if (stored) parsed = JSON.parse(stored);
     } catch {
       // ignore
     }
+    if (parsed?.agentId && isAgentId(parsed.agentId)) setAgentIdState(parsed.agentId);
+    let timeZone: string | undefined;
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
+      // ignore: falls back to USD
+    }
+    const initial = initialCurrency(parsed, timeZone);
+    setCurrencyState(initial.currency);
+    setCurrencyChosen(initial.chosen);
     setHydrated(true);
   }, []);
 
@@ -55,12 +60,14 @@ export function PreferencesProvider({
     if (!hydrated) return;
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ currency, agentId })
+      // The automatic default is not saved, so it is worked out again on each visit.
+      JSON.stringify(currencyChosen ? { currency, currencyChosen, agentId } : { agentId })
     );
-  }, [currency, agentId, hydrated]);
+  }, [currency, currencyChosen, agentId, hydrated]);
 
   const setCurrency = useCallback((next: CurrencyCode) => {
     setCurrencyState(next);
+    setCurrencyChosen(true);
   }, []);
 
   const setAgentId = useCallback((next: AgentId) => {
