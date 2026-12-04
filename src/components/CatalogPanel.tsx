@@ -495,9 +495,14 @@ export default function CatalogPanel({
     event.preventDefault();
     // Text replaces brand filter so results aren't AND-narrowed to empty.
     // A pasted item link also drops every other filter that could hide that item.
-    const clear: Record<string, string> = extractWeidianItemId(query)
+    const isItemLink = Boolean(extractWeidianItemId(query));
+    const clear: Record<string, string> = isItemLink
       ? { category: "", min: "", max: "", qc: "", saved: "" }
       : {};
+    if (isItemLink) {
+      setMinInput("");
+      setMaxInput("");
+    }
     navigate(buildUrl(basePath, params, { q: query.trim(), brand: "", ...clear }));
   }
 
