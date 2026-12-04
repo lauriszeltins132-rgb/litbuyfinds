@@ -1,5 +1,6 @@
 import productsData from "@/data/products.json";
 import { extractBrand } from "./brands";
+import { spreadsheetMobileExtras } from "./spreadsheet-mobile-order";
 
 /**
  * Server-side checks for first-party analytics events, so counters (and the Redis bill)
@@ -33,8 +34,11 @@ export function isTrustedEventSource(headers: Headers, requestUrl: string): bool
   return Boolean(self && source === self);
 }
 
+// Catalog plus Mobile-tab products (some live only there, some under an "m" id).
 const PRODUCT_NAMES = new Map(
-  (productsData as { id: string; product_name: string }[]).map((p) => [p.id, p.product_name])
+  [...(productsData as { id: string; product_name: string }[]), ...spreadsheetMobileExtras()].map(
+    (p) => [p.id, p.product_name]
+  )
 );
 
 /**
