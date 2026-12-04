@@ -260,9 +260,9 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
   }),
 
   "beginner-guide-to-litbuy": buildGuide("beginner-guide-to-litbuy", "beginner", {
-    title: "Beginner Guide to LitBuy",
+    title: "LitBuy Beginner Guide: First Haul Checklist",
     metaDescription:
-      "New to LitBuy and agent buying? A short path from browsing finds to your first warehouse QC and shipment.",
+      "New to LitBuy and agent buying? A first-haul checklist: one test item, careful QC, then ship. For the full ordering steps see how to buy from LitBuy.",
     badge: "Start here",
     h1: "Beginner guide to LitBuy",
     intro:
@@ -291,8 +291,13 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         heading: "Buy small, inspect carefully",
         paragraphs: [
           "Open the agent link from a find page, double-check size charts, and pay. When QC photos appear, zoom in. Wrong color or bad stitching is cheaper to fix before international shipping.",
+          "Only have another agent's link? The LitBuy agent link converter turns a Weidian item into a LitBuy link.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "Order walkthrough" }],
+        links: [
+          { href: "/how-to-use-litbuy", label: "How to buy from LitBuy" },
+          { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
+          { href: "/guides/how-to-order-from-litbuy", label: "Order walkthrough" },
+        ],
       },
       {
         heading: "Ship when ready — not instantly",
