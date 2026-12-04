@@ -621,13 +621,13 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
   "is-litbuy-safe": {
     slug: "is-litbuy-safe",
     path: "/is-litbuy-safe",
-    title: "Is LitBuy Safe? Practical Buyer Safety Guide",
+    title: "Is LitBuy Safe? What to Check Before You Pay (2026)",
     metaDescription:
-      "Is LitBuy safe to use? Practical safety tips for agent buying — QC, payments, shipping, scams to avoid, and what LitBuy Finds does not guarantee.",
+      "Is LitBuy safe? It's an active shopping agent, but risk depends on the seller, QC and shipping. What to check before you pay and how to protect your order.",
     badge: "Safety",
     h1: "Is LitBuy safe?",
     directAnswer:
-      "Using LitBuy can be safe when you follow standard agent-buying practices: pay only through LitBuy checkout, request warehouse QC before shipping, avoid off-platform payment requests, and understand that marketplace goods vary in quality. No agent can guarantee perfect orders every time.",
+      "LitBuy is an active shopping agent that buys from Weidian, Taobao and 1688 for you and shows warehouse QC photos of your item before it ships. That lowers some risks but doesn't remove them: seller quality, customs and shipping delays stay with the buyer. Pay only through LitBuy's official checkout, review your own QC photos, and start with a small test order. No agent can guarantee perfect orders every time.",
     summary:
       "Safety comes from process — QC review, official payment channels, realistic expectations — not from assuming every find is low-risk.",
     sections: [
@@ -684,6 +684,31 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         question: "Should beginners use LitBuy?",
         answer:
           "Many beginners start with a small test order and a lower-cost item. Read our new user guide and QC pages first.",
+      },
+      {
+        question: "Is LitBuy legit?",
+        answer:
+          "LitBuy is a real shopping agent with its own website and checkout. Whether a specific order goes well still depends on the seller, the batch and the QC photos you review. See our Is LitBuy legit page for more detail.",
+      },
+      {
+        question: "How do I pay safely on LitBuy?",
+        answer:
+          "Pay only inside LitBuy's official checkout on litbuy.com. Never send money to anyone who contacts you on Telegram, Discord or by DM claiming to be LitBuy support.",
+      },
+      {
+        question: "Is LitBuy reliable for shipping?",
+        answer:
+          "Delivery time depends on the shipping line you choose, your country and customs. LitBuy Finds does not track or guarantee shipping times — compare the available lines on LitBuy before you ship.",
+      },
+      {
+        question: "What if my item arrives wrong or damaged?",
+        answer:
+          "Check the warehouse QC photos before you approve shipping — that is when problems are easiest to fix. Return, exchange and compensation rules are set by LitBuy and the seller, so read LitBuy's own terms before you pay.",
+      },
+      {
+        question: "Ist LitBuy sicher?",
+        answer:
+          "LitBuy ist ein aktiver Einkaufsagent, aber das Risiko hängt von Verkäufer, QC-Fotos und Versand ab. Bezahle nur über den offiziellen LitBuy-Checkout und prüfe deine QC-Fotos vor dem Versand.",
       },
     ],
     relatedLinks: CORE_RELATED,

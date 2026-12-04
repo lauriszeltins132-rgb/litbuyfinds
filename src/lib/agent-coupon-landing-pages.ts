@@ -154,6 +154,15 @@ function buildVariants(agent: SeoAgentDefinition): CouponPageVariant[] {
     ...(isBoonBuy ? EXTRA_BOONBUY_VARIANTS : []),
   ];
 
+  // HipoBuy hub snippet names only offers visible on hipobuy.com (2026-12-04): sign-up coupon pack, shipping savings. No amounts or codes.
+  if (agent.slug === "hipobuy") {
+    variants[0] = {
+      ...variants[0],
+      titleSuffix: "HipoBuy Coupons & Coupon Codes 2026: Sign-Up & Shipping Deals",
+      metaDescription:
+        "HipoBuy coupon codes and coupons: register to unlock HipoBuy's new-user sign-up coupon pack and shipping savings, then confirm the live value at checkout.",
+    };
+  }
   // Year page is an authority support landing with unique 2026 intent.
   if (agent.slug === "litbuy") {
     return variants.filter((variant) => variant.slug !== "litbuy-coupons-2026");
