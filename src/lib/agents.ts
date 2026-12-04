@@ -228,16 +228,22 @@ export function buildAgentProductUrl(
   }
 
   const listing = extractListingFromAffiliateLink(affiliateLink);
-  if (listing) {
-    const sourceUrl = buildMarketplaceSourceUrl(listing.platform, listing.id);
-    return AGENT_URL_BUILDERS[agentId].fromListing(
-      listing.platform,
-      listing.id,
-      sourceUrl
-    );
-  }
+  if (listing) return buildAgentListingUrl(agentId, listing.platform, listing.id);
 
   return AGENT_URL_BUILDERS[agentId].search(product.product_name);
+}
+
+/** Agent product URL for one marketplace listing (LitBuy carries the SMKS invite). */
+export function buildAgentListingUrl(
+  agentId: AgentId,
+  platform: MarketplacePlatform,
+  id: string
+): string {
+  return AGENT_URL_BUILDERS[agentId].fromListing(
+    platform,
+    id,
+    buildMarketplaceSourceUrl(platform, id)
+  );
 }
 
 export function buildAgentSearchUrl(agentId: AgentId, query: string): string {
