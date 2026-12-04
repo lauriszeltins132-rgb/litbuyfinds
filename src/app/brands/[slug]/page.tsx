@@ -14,6 +14,7 @@ import BrandStats from "@/components/brand/BrandStats";
 import BestOfLinks from "@/components/BestOfLinks";
 import RelatedPages from "@/components/RelatedPages";
 import SchemaScript from "@/components/SchemaScript";
+import { CrawlIndex } from "@/components/CrawlPager";
 import { buildCollectionPageSchema } from "@/lib/schema";
 import {
   getBrandBySlug,
@@ -128,6 +129,8 @@ export default async function BrandLandingPage({ params }: BrandPageProps) {
           basePath={pagePath}
         />
       </Suspense>
+
+      <CrawlIndex basePath={pagePath} name={brand.name} products={products} />
 
       <BrandSeoCollapsible brandSlug={slug} brandName={brand.name} intro={copy.intro} />
 

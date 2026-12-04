@@ -14,6 +14,7 @@ import { getRelatedGuidesForCategory } from "@/lib/related-guides";
 import CategorySeoBlock from "@/components/seo/CategorySeoBlock";
 import CollectionAiRefine from "@/components/ai/CollectionAiRefine";
 import SchemaScript from "@/components/SchemaScript";
+import { CrawlIndex } from "@/components/CrawlPager";
 import { buildCollectionPageSchema } from "@/lib/schema";
 import { getBrandsFromProducts } from "@/lib/brands";
 import {
@@ -162,6 +163,10 @@ export default async function CategoryLandingPage({ params }: CategoryPageProps)
           basePath={resolved.href}
         />
       </Suspense>
+
+      {resolved.slug === resolved.canonicalSlug ? (
+        <CrawlIndex basePath={pagePath} name={resolved.name} products={resolved.products} />
+      ) : null}
 
       <CategorySeoBlock
         categorySlug={slug}
