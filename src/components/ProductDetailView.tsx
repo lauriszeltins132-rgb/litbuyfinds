@@ -60,7 +60,11 @@ export default function ProductDetailView({
   const qcHref = safeHref(product.qc_link, "qc");
   const displayImage = resolveProductDisplayImage(product);
   const imageAlt = getProductImageAlt(product);
-  const badges = useMemo(() => getProductBadges(product, { maxBadges: 3 }), [product]);
+  // A removed listing keeps only its QC badge: Trending/New/Editor's pick would advertise a dead item.
+  const badges = useMemo(() => {
+    const all = getProductBadges(product, { maxBadges: 3 });
+    return unavailable ? all.filter((badge) => badge.kind === "qc") : all;
+  }, [product, unavailable]);
   const rnScore = useMemo(() => getRnScore(product), [product]);
   const freshnessLabel = useMemo(() => getProductFreshnessLabel(product), [product]);
 
