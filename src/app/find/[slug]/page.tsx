@@ -22,7 +22,12 @@ import {
   isProductTrending,
 } from "@/lib/analytics-store";
 import { getAllProductSlugs, getProductBySlug, getProductSlug, slugify } from "@/lib/slugs";
-import { getLatestProducts, getTrendingProducts, isUnavailableListing } from "@/lib/products";
+import {
+  getLatestProducts,
+  getTrendingProducts,
+  isNoindexListing,
+  isUnavailableListing,
+} from "@/lib/products";
 import { buildPageMetadata } from "@/lib/seo";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import FloatingBackButton from "@/components/FloatingBackButton";
@@ -87,8 +92,9 @@ export async function generateMetadata({
     path: `/find/${getProductSlug(product)}`,
     image: product.image || undefined,
   });
-  // Listing deleted at the seller: keep the page for visitors and links, but out of the index.
-  return isUnavailableListing(product.id)
+  // Listing deleted at the seller: keep the page for visitors and links, but out of the index
+  // unless the page still gets search traffic.
+  return isNoindexListing(product.id)
     ? { ...metadata, robots: { index: false, follow: true } }
     : metadata;
 }
