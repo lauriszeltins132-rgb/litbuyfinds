@@ -3,6 +3,7 @@ import test from "node:test";
 import siteNavigation from "@/data/site-navigation.json";
 import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "@/lib/catalog-count-public";
 import { getFindsAuthorityStats } from "@/lib/finds-authority";
+import { getLiveSiteSignals } from "@/lib/site-signals";
 import { getAllProducts } from "@/lib/products";
 import { spreadsheetMobileExtras } from "@/lib/spreadsheet-mobile-order";
 
@@ -31,4 +32,5 @@ test("every public count label uses the same live figures", () => {
   const stats = getFindsAuthorityStats();
   assert.equal(stats.totalFindsLabel, PUBLIC_CATALOG_COUNT);
   assert.equal(stats.qcFindsLabel, PUBLIC_QC_COUNT);
+  assert.equal(getLiveSiteSignals().totalIndexedLabel, PUBLIC_CATALOG_COUNT);
 });

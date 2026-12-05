@@ -12,6 +12,7 @@ import {
   getBrandsHubItemList,
   getBrandsHubStats,
 } from "@/lib/brands-hub";
+import { PUBLIC_CATALOG_COUNT } from "@/lib/catalog-count-public";
 import { getAllProducts } from "@/lib/products";
 import {
   buildBreadcrumbSchema,
@@ -86,7 +87,7 @@ export default function BrandsPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             {stats.totalBrands.toLocaleString()} brands ·{" "}
-            {stats.totalProducts.toLocaleString()} finds indexed · Updated daily
+            {PUBLIC_CATALOG_COUNT} finds indexed · Updated daily
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
