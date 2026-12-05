@@ -58,7 +58,6 @@ const FEATURED_COLLECTION_SLUGS = [
   "best-hoodies",
   "best-qc-approved-finds",
   "trending-this-week",
-  "most-saved-finds",
   "best-under-50",
 ];
 

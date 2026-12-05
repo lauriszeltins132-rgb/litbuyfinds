@@ -12,7 +12,6 @@ const FEATURED_COLLECTION_SLUGS = [
   "best-bags",
   "best-qc-approved-finds",
   "trending-this-week",
-  "most-saved-finds",
   "best-under-50",
 ];
 

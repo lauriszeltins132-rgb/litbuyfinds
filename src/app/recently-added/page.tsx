@@ -22,23 +22,23 @@ export const metadata: Metadata = buildPageMetadata({
 const SECTIONS = [
   {
     id: "today",
-    title: "New Today",
+    title: "Today's rotation",
     description:
-      "A rotating selection from the latest sheet — refreshes daily so there is always something new at the top.",
+      "A daily rotating selection from the Latest Finds sheet and the newest catalog rows.",
     getProducts: () => getNewToday(24),
   },
   {
     id: "week",
-    title: "New This Week",
+    title: "Newest additions",
     description:
-      "Recent arrivals buyers are bookmarking and adding to hauls right now.",
+      "The newest Latest Finds rows, then the newest catalog rows.",
     getProducts: () => getNewThisWeek(24),
   },
   {
     id: "month",
-    title: "New This Month",
+    title: "Recent additions",
     description:
-      "The full latest-finds window plus recent high-ID catalog additions.",
+      "The full Latest Finds sheet plus recent catalog additions.",
     getProducts: () => getNewThisMonth(48),
   },
 ] as const;

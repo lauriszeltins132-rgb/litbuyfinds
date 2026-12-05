@@ -28,8 +28,6 @@ import ProductAiActions from "./ai/ProductAiActions";
 import BuyWithAgentButton, {
   BuyingAgentPanel,
 } from "./agents/BuyWithAgentButton";
-import { ProductPopularitySection } from "./ProductSaveSignal";
-import { formatSaveCount, getVisibleSaveCount } from "@/lib/product-popularity";
 import { safeHref } from "@/lib/security/url-policy";
 
 type ProductDetailViewProps = {
@@ -39,9 +37,6 @@ type ProductDetailViewProps = {
   highlights: string[];
   brand: string | null;
   categoryHref: string;
-  engagementViews?: number;
-  engagementSaves?: number;
-  engagementTrending?: boolean;
   /** Listing deleted at the seller: no buy actions, show a notice instead. */
   unavailable?: boolean;
 };
@@ -53,9 +48,6 @@ export default function ProductDetailView({
   highlights,
   brand,
   categoryHref,
-  engagementViews: _engagementViews = 0,
-  engagementSaves = 0,
-  engagementTrending = false,
   unavailable = false,
 }: ProductDetailViewProps) {
   const { currency } = usePreferences();
@@ -68,7 +60,11 @@ export default function ProductDetailView({
   const qcHref = safeHref(product.qc_link, "qc");
   const displayImage = resolveProductDisplayImage(product);
   const imageAlt = getProductImageAlt(product);
-  const badges = useMemo(() => getProductBadges(product, { maxBadges: 3 }), [product]);
+  // A removed listing keeps only its QC badge: Trending/New/Editor's pick would advertise a dead item.
+  const badges = useMemo(() => {
+    const all = getProductBadges(product, { maxBadges: 3 });
+    return unavailable ? all.filter((badge) => badge.kind === "qc") : all;
+  }, [product, unavailable]);
   const rnScore = useMemo(() => getRnScore(product), [product]);
   const freshnessLabel = useMemo(() => getProductFreshnessLabel(product), [product]);
 
@@ -106,7 +102,9 @@ export default function ProductDetailView({
   const priceBlock = (
     <div className="inline-flex w-full flex-col gap-2 rounded-2xl border border-accent/20 bg-accent/8 px-5 py-4">
       <div className="flex items-baseline gap-2">
-        <span className="text-sm font-semibold text-muted">Catalog price</span>
+        <span className="text-sm font-semibold text-muted">
+          {unavailable ? "Last listed price" : "Catalog price"}
+        </span>
         <span
           className={`text-3xl font-black sm:text-4xl ${
             getPriceStatus(product.price) === "exact"
@@ -118,7 +116,9 @@ export default function ProductDetailView({
         </span>
       </div>
       <p className="text-xs text-muted">
-        Confirm live price on your preferred agent before checkout.
+        {unavailable
+          ? "The seller removed this listing; the price is shown for reference only."
+          : "Confirm live price on your preferred agent before checkout."}
       </p>
     </div>
   );
@@ -246,19 +246,6 @@ export default function ProductDetailView({
 
               <div className="mt-4">{priceBlock}</div>
 
-              <div className="mt-4">
-                <ProductPopularitySection
-                  product={product}
-                  isSaved={saved}
-                  analyticsSaves={engagementSaves}
-                  forceTrending={engagementTrending}
-                  onToggleSave={() => {
-                    if (!saved) trackSaveClick(product.id, "product_page");
-                    toggleWishlist(product.id);
-                  }}
-                />
-              </div>
-
               <div ref={buySentinelRef} className="mt-5">
                 {purchaseActions}
               </div>
@@ -277,10 +264,7 @@ export default function ProductDetailView({
                       : "border-border text-foreground hover:border-accent/40"
                   }`}
                 >
-                  {saved ? "❤️ Saved" : "❤️ Save"} ·{" "}
-                  {formatSaveCount(
-                    getVisibleSaveCount(product, saved, engagementSaves)
-                  )}
+                  {saved ? "❤️ Saved" : "❤️ Save"}
                 </button>
                 <button
                   type="button"

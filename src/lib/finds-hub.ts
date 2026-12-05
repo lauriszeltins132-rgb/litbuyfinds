@@ -81,7 +81,7 @@ export function getFindsHubSections(): FindsHubSection[] {
     {
       id: "daily",
       title: getDailyFindsTitle(),
-      description: "What buyers are clicking today — engagement-weighted picks with verified photos and prices.",
+      description: "A daily rotation of catalog picks with verified photos and prices.",
       href: "/trending-today",
       linkLabel: "All daily finds →",
       freshness: "updated-daily",

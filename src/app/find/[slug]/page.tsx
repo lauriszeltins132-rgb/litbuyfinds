@@ -17,10 +17,6 @@ import {
   getProductSeoDescription,
   getProductSeoTitle,
 } from "@/lib/product-details";
-import {
-  getProductEngagementStats,
-  isProductTrending,
-} from "@/lib/analytics-store";
 import { getAllProductSlugs, getProductBySlug, getProductSlug, slugify } from "@/lib/slugs";
 import {
   getLatestProducts,
@@ -126,8 +122,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : `/categories/${product.category_slug}`;
   const categoryFindsHref = getCategoryFindsPagePath(product.category_slug);
   const facts = getProductFacts(product, categoryHref);
-  const engagement = getProductEngagementStats(product.id);
-  const showTrending = isProductTrending(product.id);
   const unavailable = isUnavailableListing(product.id);
 
   const breadcrumbItems = [
@@ -159,9 +153,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
         highlights={getProductHighlights(product)}
         brand={brand}
         categoryHref={categoryHref}
-        engagementViews={engagement.views}
-        engagementSaves={engagement.saves}
-        engagementTrending={showTrending}
         unavailable={unavailable}
       />
 

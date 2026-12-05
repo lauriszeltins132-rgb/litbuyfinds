@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SeoListLanding from "@/components/SeoListLanding";
 import {
+  HIDDEN_COLLECTION_SLUGS,
   SHARE_COLLECTION_SLUGS,
   getShareCollection,
 } from "@/lib/share-collections";
@@ -22,11 +23,14 @@ export async function generateMetadata({
   const config = getShareCollection(slug);
   if (!config) return {};
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: config.title,
     description: config.metaDescription,
     path: config.path,
   });
+  return HIDDEN_COLLECTION_SLUGS.has(slug)
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 export default async function ShareCollectionPage({ params }: CollectionPageProps) {

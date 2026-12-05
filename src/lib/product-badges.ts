@@ -1,7 +1,6 @@
-import { getTrendingScore, getEditorsPicks } from "./discovery";
+import { getEditorsPicks } from "./discovery";
 import { hasExactPrice } from "./pricing";
 import { getProductQualityBreakdown } from "./product-quality-score";
-import { getRecencyPool } from "./recency";
 import { BADGE_LABELS, badgeClassName } from "./product-badge-ui";
 import type { Product, ProductBadgeKind } from "./types";
 
@@ -22,29 +21,6 @@ function getEditorsPickIds(): Set<string> {
   return editorsPickIds;
 }
 
-let popularIds: Set<string> | null = null;
-
-function getPopularIds(): Set<string> {
-  if (!popularIds) {
-    popularIds = new Set(
-      getEditorsPicks(48)
-        .filter((product) => getTrendingScore(product) >= 62)
-        .slice(0, 24)
-        .map((product) => product.id)
-    );
-  }
-  return popularIds;
-}
-
-let recentIds: Set<string> | null = null;
-
-function getRecentIds(): Set<string> {
-  if (!recentIds) {
-    recentIds = new Set(getRecencyPool().slice(0, 36).map((product) => product.id));
-  }
-  return recentIds;
-}
-
 type BadgeOptions = {
   showTrendingScore?: boolean;
   maxBadges?: number;
@@ -58,7 +34,6 @@ export function getProductBadges(
 ): ProductBadge[] {
   const maxBadges = options.maxBadges ?? 2;
   const badges: ProductBadge[] = [];
-  const heat = getTrendingScore(product);
   const breakdown = getProductQualityBreakdown(product);
 
   if (product.qc_link) {
@@ -83,19 +58,13 @@ export function getProductBadges(
     });
   }
 
-  const trendingThreshold = options.showTrendingScore ? 68 : 74;
-  if (heat >= trendingThreshold) {
+  // Only what the catalog actually says: the owner's Trending Now and Latest Finds tabs.
+  // No activity data exists, so no "popular" badge and no score-based trending.
+  if (product.category_slug === "trending-now") {
     badges.push({ kind: "trending", label: BADGE_LABELS.trending, priority: 2 });
   }
 
-  if (getPopularIds().has(product.id)) {
-    badges.push({ kind: "popular", label: BADGE_LABELS.popular, priority: 3 });
-  }
-
-  if (
-    product.category_slug === "latest-finds" ||
-    getRecentIds().has(product.id)
-  ) {
+  if (product.category_slug === "latest-finds") {
     badges.push({ kind: "new", label: BADGE_LABELS.new, priority: 4 });
   }
 

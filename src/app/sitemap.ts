@@ -7,7 +7,11 @@ import { getAllProductSlugs } from "@/lib/slugs";
 import { GUIDE_SLUGS, GUIDES_HUB, GUIDE_PAGES } from "@/lib/guides";
 import { SEO_LIST_SLUGS, SEO_LIST_ROUTES } from "@/lib/seo-list-routes";
 import { STATIC_PAGES } from "@/lib/static-pages";
-import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "@/lib/share-collections";
+import {
+  HIDDEN_COLLECTION_SLUGS,
+  SHARE_COLLECTION_SLUGS,
+  SHARE_COLLECTIONS,
+} from "@/lib/share-collections";
 import { BEST_OF_PAGES, BEST_OF_SLUGS } from "@/lib/best-of-pages";
 import { SEO_LANDING_PAGES, SEO_LANDING_SLUGS } from "@/lib/seo-landing-pages";
 import {
@@ -299,6 +303,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const slug of SHARE_COLLECTION_SLUGS) {
+    if (HIDDEN_COLLECTION_SLUGS.has(slug)) continue;
     const collection = SHARE_COLLECTIONS[slug];
     routes.push({
       url: `${SITE_URL}${collection.path}`,

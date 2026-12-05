@@ -161,41 +161,15 @@ function qualityTotal(product) {
   return Math.round(imageScore * 0.58 + qc * 0.12 + recency * 0.1 + 20);
 }
 
-function buildRecencyPool(catalog) {
-  const latest = catalog
-    .filter((p) => p.category_slug === "latest-finds")
-    .sort((a, b) => Number(b.id) - Number(a.id));
-  const recentCatalog = catalog
-    .filter(
-      (p) =>
-        p.group === "category" &&
-        p.category_slug !== "latest-finds" &&
-        Number(p.id) >= 2700
-    )
-    .sort((a, b) => Number(b.id) - Number(a.id));
-
-  const seen = new Set();
-  const merged = [];
-  for (const product of [...latest, ...recentCatalog]) {
-    if (seen.has(product.id)) continue;
-    seen.add(product.id);
-    merged.push(product);
-  }
-  return merged;
+// Only the Latest Finds tab says an item is new; catalog ids carry no dates.
+function buildFreshness(product) {
+  return product.category_slug === "latest-finds" ? "r" : null;
 }
 
-function buildFreshness(product, recencyRank) {
-  if (product.category_slug === "latest-finds") return "r";
-  if (recencyRank === null) return null;
-  if (recencyRank < 12) return "r";
-  if (recencyRank < 36) return "w";
-  if (recencyRank < 96) return "i";
-  return null;
-}
-
-function buildBadges(product, ctx, trendingThreshold) {
+// Trending / New come from the owner's Trending Now and Latest Finds tabs only: there is no
+// activity data, so no "popular" badge and no score-based trending.
+function buildBadges(product, ctx) {
   const badges = [];
-  const heat = trendingScore(product, ctx.trendingIndex.get(product.id) ?? 999);
   const breakdown = qualityTotal(product);
 
   if (product.qc_link) badges.push({ kind: "qc", priority: 6 });
@@ -207,13 +181,10 @@ function buildBadges(product, ctx, trendingThreshold) {
   if (ctx.editorsPick.has(product.id)) {
     badges.push({ kind: "editors-pick", priority: 1 });
   }
-  if (heat >= trendingThreshold) {
+  if (product.category_slug === "trending-now") {
     badges.push({ kind: "trending", priority: 2 });
   }
-  if (ctx.popular.has(product.id)) {
-    badges.push({ kind: "popular", priority: 3 });
-  }
-  if (product.category_slug === "latest-finds" || ctx.recent.has(product.id)) {
+  if (product.category_slug === "latest-finds") {
     badges.push({ kind: "new", priority: 4 });
   }
   if (hasExactPrice(product.price)) {
@@ -241,10 +212,6 @@ function buildBadges(product, ctx, trendingThreshold) {
 
 function main() {
   const catalog = products.filter((p) => p.image && String(p.image).trim());
-  const trendingProducts = catalog.filter((p) => p.category_slug === "trending-now");
-  const trendingIndex = new Map(
-    trendingProducts.map((p, index) => [p.id, index])
-  );
 
   const editorsPick = new Set(
     [...catalog]
@@ -254,21 +221,7 @@ function main() {
       .map((p) => p.id)
   );
 
-  const popular = new Set(
-    [...catalog]
-      .filter((p) => editorsPick.has(p.id) && trendingScore(p) >= 62)
-      .sort((a, b) => trendingScore(b) - trendingScore(a))
-      .slice(0, 24)
-      .map((p) => p.id)
-  );
-
-  const recencyPool = buildRecencyPool(catalog);
-  const recent = new Set(recencyPool.slice(0, 36).map((p) => p.id));
-  const recencyRankById = new Map(
-    recencyPool.map((product, index) => [product.id, index])
-  );
-
-  const ctx = { editorsPick, popular, recent, trendingIndex };
+  const ctx = { editorsPick };
   const cardProps = {};
   let withQc = 0;
 
@@ -278,15 +231,10 @@ function main() {
     if (!image.src.startsWith("/processed/") && deadUrls.has(image.src)) continue;
     const entry = { ...image };
 
-    const b = buildBadges(product, ctx, 74);
-    const bt = buildBadges(product, ctx, 68);
+    const b = buildBadges(product, ctx);
     if (b.length) entry.b = b;
-    if (bt.length && JSON.stringify(bt) !== JSON.stringify(b)) entry.bt = bt;
 
-    const freshness = buildFreshness(
-      product,
-      recencyRankById.get(product.id) ?? null
-    );
+    const freshness = buildFreshness(product);
     if (freshness) entry.f = freshness;
 
     cardProps[product.id] = entry;
