@@ -25,7 +25,7 @@ export default function HomepageConversion() {
             Rep finds database
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Search thousands of QC-linked rep products from the LitBuy spreadsheet catalog — sneakers,
+            Search thousands of rep products from the LitBuy spreadsheet catalog, many with QC photos — sneakers,
             streetwear, and daily drops.
           </p>
           <Link
