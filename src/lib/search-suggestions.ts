@@ -3,7 +3,7 @@ import { getBrandsFromProducts, extractBrand } from "./brands";
 import { getCategories, getAllProducts, getTrendingProducts } from "./products";
 import { BEST_OF_PAGES, BEST_OF_SLUGS } from "./best-of-pages";
 import { GUIDE_PAGES } from "./guides";
-import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "./share-collections";
+import { HIDDEN_COLLECTION_SLUGS, SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "./share-collections";
 import { SEO_LANDING_SLUGS, SEO_LANDING_PAGES } from "./seo-landing-pages";
 import { getPublishedSeoLandingSlugs } from "./seo-landing-engine";
 import { POPULAR_SEARCHES } from "./constants";
@@ -216,6 +216,7 @@ function buildIndex(): SearchSuggestion[] {
   }
 
   for (const slug of SHARE_COLLECTION_SLUGS) {
+    if (HIDDEN_COLLECTION_SLUGS.has(slug)) continue;
     const page = SHARE_COLLECTIONS[slug];
     items.push({
       label: page.h1,
