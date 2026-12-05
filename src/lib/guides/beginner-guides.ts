@@ -408,7 +408,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
       {
         heading: "Pick an entry point",
         paragraphs: [
-          "Trending and recently added are good when you want what people are clicking now. Category and brand pages help when you already know the lane — shoes, jackets, a specific label.",
+          "Trending and recently added are good when you want the newest and trending spreadsheet picks. Category and brand pages help when you already know the lane — shoes, jackets, a specific label.",
         ],
         links: [
           { href: "/trending", label: "Trending" },

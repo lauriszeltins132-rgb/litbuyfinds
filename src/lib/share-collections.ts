@@ -1,5 +1,6 @@
 import type { SeoListConfig } from "./top-lists";
 import { TOP_LISTS } from "./top-lists";
+import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
 import { COLLECTION_SEO_BODIES } from "./collection-seo-bodies";
 import { getEditorsPicks } from "./discovery";
 import { getEngagementPicks } from "./engagement-picks";
@@ -220,7 +221,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "litbuy-spreadsheet-alternative": wrap("litbuy-spreadsheet-alternative", {
     title: "Best LitBuy Spreadsheet Alternative",
     metaDescription:
-      "LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse 10,000+ finds with photos, filters, and QC links.",
+      `LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse ${PUBLIC_CATALOG_COUNT} finds with photos, filters, and QC links.`,
     badge: "Collection",
     h1: "LitBuy spreadsheet alternative",
     intro:
@@ -393,11 +394,11 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "trending-this-week": wrap("trending-this-week", {
     title: "Trending LitBuy Finds This Week",
     metaDescription:
-      "Trending LitBuy finds this week — hottest sneakers, jackets, and streetwear with verified links.",
+      "Trending LitBuy finds this week — sneakers, jackets, and streetwear from the spreadsheet's Trending tab, with verified links.",
     badge: "Collection",
     h1: "Trending this week",
     intro:
-      "What is gaining momentum right now — ranked from trending imports and engagement signals.",
+      "What is gaining momentum — picked from the spreadsheet's Trending tab and sorted by listing quality.",
     getProducts: () => filterFeaturedEligible(priced(getTrendingProducts())).slice(0, 72),
     relatedLinks: [
       { href: "/trending", label: "Trending page" },

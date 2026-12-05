@@ -46,14 +46,14 @@ export const COLLECTION_SEO_BODIES: Record<string, string[]> = {
     "Combine with Trending This Week for hot items, or brand collections like Nike and Jordan for focused hauls.",
   ],
   "trending-this-week": [
-    "Trending This Week reflects what LitBuy Finds visitors are clicking and saving over the last seven days — a live signal on top of daily spreadsheet sync. Use it when you want momentum picks without reading every Discord thread.",
+    "Trending This Week shows finds from the spreadsheet's Trending tab, refreshed by the daily sync. Use it when you want momentum picks without reading every Discord thread.",
     "Trending rotates as new finds land and old batches sell out. Check Latest Finds for brand-new rows and Editor's Picks for QC-heavy standouts.",
-    "Share this page when friends ask what is hot right now — it updates as engagement shifts.",
+    "Share this page when friends ask what is trending — it updates as the spreadsheet's Trending tab changes.",
   ],
   "most-saved-finds": [
-    "Most Saved Finds aggregates high-engagement products — clicks, saves, and return visits — across the catalog. It is a community favorites list without relying on a single influencer spreadsheet.",
+    "Most Saved Finds collects standout products from across the catalog, sorted by QC availability, photo quality and price. It does not rely on a single influencer spreadsheet.",
     "Saved items often correlate with good photos and fair prices, but always confirm live agent pricing before checkout. Shipping coupons on LitBuy can change the true total.",
-    "Pair with Trending This Week and Most Popular Finds Now on the homepage rails.",
+    "Pair with Trending This Week and Most Popular Finds.",
   ],
   "best-under-50": [
     "Budget hauls start here: finds under $50 that still look worth shipping — tees, accessories, lighter sneakers, and fillers for weight. Low ticket items are ideal for testing a new agent workflow.",

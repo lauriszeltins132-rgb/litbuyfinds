@@ -343,13 +343,13 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
   "most-popular-finds-now": {
     slug: "most-popular-finds-now",
     path: "/most-popular-finds-now",
-    title: "Most Popular Finds Right Now",
+    title: "Most Popular Finds: Daily QC Picks",
     metaDescription:
-      "Most popular LitBuy finds right now — top clicked and viewed products across the catalog.",
+      "Most popular LitBuy finds — a daily rotation sorted by QC availability, photo quality and price.",
     badge: "Popular now",
-    h1: "Most popular finds right now",
+    h1: "Most popular finds",
     intro:
-      "Driven by real browse and buy clicks when available, with trending catalog picks as a fallback.",
+      "Sorted by QC availability, photo quality and price, and rotated daily.",
     getProducts: () => sortByQuality(filterFeaturedEligible(priced(getPopularToday(96)))),
     relatedLinks: [
       { href: "/trending", label: "Trending" },

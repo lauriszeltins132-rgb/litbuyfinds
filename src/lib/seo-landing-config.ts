@@ -139,7 +139,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
       "Best Jordan finds on LitBuy — retros, collabs, and grails with photos, QC links, and verified agent buy buttons.",
     h1: "Best Jordan finds",
     intro:
-      "Jordan retros and collabs are among the most clicked lanes on the site. Browse editor-ranked Jordan picks here, then open the full Nike or Jordan brand pages when you want every listing.",
+      "Jordan retros and collabs are a core sneaker lane in the catalog. Browse editor-ranked Jordan picks here, then open the full Nike or Jordan brand pages when you want every listing.",
     badge: "Best finds",
     keywords: ["best jordan finds", "jordan litbuy", "air jordan finds"],
     updateFrequency: "weekly",
@@ -636,10 +636,10 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     freshnessDisplay: "dailyFinds",
     title: "Trending LitBuy Finds Today",
     description:
-      "Trending finds today on LitBuy Finds — daily rotated picks from engagement signals and catalog quality filters.",
+      "Trending finds today on LitBuy Finds — daily rotated picks chosen by catalog quality filters.",
     h1: "Trending today",
     intro:
-      "Today's trending grid combines engagement signals with strict image and pricing filters. The selection stays stable through the UTC day, then rotates tomorrow.",
+      "Today's trending grid applies strict image, QC and pricing filters. The selection stays stable through the UTC day, then rotates tomorrow.",
     badge: "Trending",
     keywords: ["trending litbuy finds", "popular today"],
     updateFrequency: "daily",

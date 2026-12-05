@@ -95,7 +95,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     badge: "This week",
     h1: "Best finds this week",
     intro:
-      "Trending picks from the last seven days across sneakers, outerwear, and streetwear — ranked from catalog and engagement signals.",
+      "Trending picks across sneakers, outerwear, and streetwear — taken from the spreadsheet's Trending tab.",
     getProducts: () =>
       filterFeaturedEligible(priced(getTrendingProducts())).slice(0, 96),
     relatedBrandSlugs: ["nike", "jordan", "stone-island", "supreme"],

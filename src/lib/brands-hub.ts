@@ -191,7 +191,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
   {
     heading: "Popular LitBuy brand searches",
     paragraphs: [
-      "Sneaker brands dominate daily traffic: Nike Dunks and Air Jordan retros are the most clicked lanes. Outerwear spikes seasonally with Moncler, Canada Goose, and Stone Island. Designer accessories — Louis Vuitton bags, Gucci belts, Chrome Hearts jewelry — attract high-intent buyers who rely on QC references.",
+      "Sneakers are one of the largest lanes in the catalog, led by Nike Dunks and Air Jordan retros. Outerwear spikes seasonally with Moncler, Canada Goose, and Stone Island. Designer accessories — Louis Vuitton bags, Gucci belts, Chrome Hearts jewelry — attract high-intent buyers who rely on QC references.",
       "Streetwear labels like Stussy and Corteiz have grown quickly as UK and US buyers search for Alcatraz graphics, logo hoodies, and cargo silhouettes. Use the grouped sections above to browse by category, or scroll the full A–Z directory below for every indexed brand.",
     ],
   },

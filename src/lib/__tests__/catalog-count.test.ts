@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PUBLIC_CATALOG_COUNT } from "@/lib/catalog-count-public";
+import { getAllProducts } from "@/lib/products";
+import { spreadsheetMobileExtras } from "@/lib/spreadsheet-mobile-order";
+
+test("public catalog count never overstates the distinct live items on the site", () => {
+  const key = (link: string | undefined, id: string) =>
+    link?.match(/\/(weidian|taobao|1688)\/(\d+)/i)?.slice(1, 3).join("/").toLowerCase() ?? link ?? id;
+  const live = new Set([...getAllProducts(), ...spreadsheetMobileExtras()].map((p) => key(p.affiliate_link, p.id))).size;
+  const shown = Number(PUBLIC_CATALOG_COUNT.replace(/[^\d]/g, ""));
+  assert.match(PUBLIC_CATALOG_COUNT, /^\d{1,3}(,\d{3})*\+$/);
+  assert.ok(shown > 0 && shown <= live, `${PUBLIC_CATALOG_COUNT} vs ${live} live items`);
+  assert.ok(live - shown < 200, `${PUBLIC_CATALOG_COUNT} is stale against ${live} live items`);
+});
