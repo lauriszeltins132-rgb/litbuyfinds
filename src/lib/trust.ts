@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SITE_NAME, SOCIAL_LINKS } from "./constants";
+import { CONTACT_EMAIL, PUBLIC_CATALOG_COUNT, SITE_NAME, SOCIAL_LINKS } from "./constants";
 import { SITE_URL } from "./site";
 
 export const CONTENT_TEAM_NAME = "LitBuy Finds Team";
@@ -14,7 +14,7 @@ export const WEBSITE_SCHEMA_ID = `${SITE_URL}/#website`;
 
 export const TRUST_FOOTER_SIGNALS = [
   "Updated regularly",
-  "3,000+ product listings",
+  `${PUBLIC_CATALOG_COUNT} product listings`,
   "Guides and buying resources",
   "Community support via Discord and Telegram",
 ] as const;

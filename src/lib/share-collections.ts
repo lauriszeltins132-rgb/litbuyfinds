@@ -1,5 +1,6 @@
 import type { SeoListConfig } from "./top-lists";
 import { TOP_LISTS } from "./top-lists";
+import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
 import { COLLECTION_SEO_BODIES } from "./collection-seo-bodies";
 import { getEditorsPicks } from "./discovery";
 import { getEngagementPicks } from "./engagement-picks";
@@ -220,7 +221,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "litbuy-spreadsheet-alternative": wrap("litbuy-spreadsheet-alternative", {
     title: "Best LitBuy Spreadsheet Alternative",
     metaDescription:
-      "LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse 3,000+ finds with photos, filters, and QC links.",
+      `LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse ${PUBLIC_CATALOG_COUNT} finds with photos, filters, and QC links.`,
     badge: "Collection",
     h1: "LitBuy spreadsheet alternative",
     intro:

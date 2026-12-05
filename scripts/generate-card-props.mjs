@@ -285,9 +285,23 @@ function main() {
 
   const navPath = path.join(dataDir, "site-navigation.json");
   const nav = JSON.parse(fs.readFileSync(navPath, "utf8"));
+  // Distinct live items for the public catalog count: deleted listings and duplicate rows of one item are not extra finds.
+  const unavailable = new Set(
+    JSON.parse(fs.readFileSync(path.join(dataDir, "unavailable-listings.json"), "utf8")).ids
+  );
+  const mobile = JSON.parse(
+    fs.readFileSync(path.join(dataDir, "spreadsheet-mobile-priority.json"), "utf8")
+  ).products;
+  const listingKey = (p) =>
+    p.affiliate_link?.match(/\/(weidian|taobao|1688)\/(\d+)/i)?.slice(1, 3).join("/").toLowerCase() ??
+    p.affiliate_link ?? p.id;
+  const liveItems = new Set(
+    [...catalog.filter((p) => !unavailable.has(p.id)), ...mobile].map(listingKey)
+  ).size;
   nav.catalogStats = {
     withQc,
     total: catalog.length,
+    liveItems,
   };
   fs.writeFileSync(navPath, JSON.stringify(nav));
 
