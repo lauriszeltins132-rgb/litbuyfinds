@@ -115,8 +115,8 @@ export function getDiscoveryBrowseRails(options: {
     if (trending.length >= 4) {
       result.push({
         id: "trending",
-        title: "Trending now",
-        subtitle: "Popular picks buyers are clicking today",
+        title: "Daily picks",
+        subtitle: "A daily rotation of catalog picks",
         href: "/trending-today",
         products: trending,
         showTrendingScore: true,

@@ -39,7 +39,7 @@ const PAGE_SIZE = CATALOG_PAGE_SIZE;
 
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured order" },
-  { value: "popular", label: "Most popular" },
+  { value: "popular", label: "Top picks" },
   { value: "newest", label: "Newest" },
   { value: "qc", label: "QC linked first" },
   { value: "price-asc", label: "Price: low to high" },

@@ -28,7 +28,7 @@ export default function TrendingPage() {
       currentPath="/trending"
       badge="Trending now"
       h1="Trending This Week"
-      intro="What buyers are browsing right now — photos, QC references, and buy links."
+      intro="Picks from the Trending Now list — photos, QC references, and buy links."
       products={products}
       basePath="/trending"
       railTitle="Trending picks"

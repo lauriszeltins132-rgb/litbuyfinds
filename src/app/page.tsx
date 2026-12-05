@@ -65,7 +65,7 @@ export default async function HomePage() {
 
       <DiscoveryRail
         title={getDailyFindsTitle()}
-        subtitle="Most viewed and clicked in the last 24 hours"
+        subtitle="A daily rotation of catalog picks with photos and prices"
         href="/trending-today"
         products={rails.popularToday}
         showTrendingScore
