@@ -3,7 +3,8 @@ import { CATEGORY_ALIAS_SLUGS } from "@/lib/category-aliases";
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { getBrandsFromProducts } from "@/lib/brands";
 import { getCategories, getAllProducts, isNoindexListing } from "@/lib/products";
-import { getAllProductSlugs } from "@/lib/slugs";
+import { getAllProductSlugs, getProductBySlug, getProductSlug } from "@/lib/slugs";
+import { spreadsheetMobileExtras } from "@/lib/spreadsheet-mobile-order";
 import { GUIDE_SLUGS, GUIDES_HUB, GUIDE_PAGES } from "@/lib/guides";
 import { SEO_LIST_SLUGS, SEO_LIST_ROUTES } from "@/lib/seo-list-routes";
 import { STATIC_PAGES } from "@/lib/static-pages";
@@ -315,6 +316,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of productSlugs) {
     // Deleted-at-seller listings are noindex (unless they still get search traffic): keep them out.
     if (isNoindexListing(slug.split("-").pop() ?? "")) continue;
+    routes.push({
+      url: `${SITE_URL}/find/${slug}`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    });
+  }
+
+  // Mobile-tab products that have no catalog row get their own pages; list those whose slug is canonical.
+  // A photo shared by several Mobile products is the seller's shop banner, not the item: keep those out.
+  const mobileProducts = spreadsheetMobileExtras();
+  const imageUses = new Map<string, number>();
+  for (const product of mobileProducts) imageUses.set(product.image, (imageUses.get(product.image) ?? 0) + 1);
+  for (const product of mobileProducts) {
+    const slug = getProductSlug(product);
+    if (getProductBySlug(slug) !== product || imageUses.get(product.image) !== 1) continue;
     routes.push({
       url: `${SITE_URL}/find/${slug}`,
       changeFrequency: "weekly",
