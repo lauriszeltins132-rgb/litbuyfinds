@@ -23,7 +23,7 @@ export const HERO_SUBHEADLINE =
 
 export const HERO_TAGLINE = HERO_SUBHEADLINE;
 
-export const SITE_TAGLINE = "QC-approved fashion, sneakers & designer finds";
+export const SITE_TAGLINE = "Fashion, sneakers & designer finds with QC references";
 
 export const POPULAR_SEARCHES = [
   "Nike",

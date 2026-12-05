@@ -3,7 +3,7 @@ import { CATEGORY_ALIAS_SLUGS } from "@/lib/category-aliases";
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { getBrandsFromProducts } from "@/lib/brands";
 import { getCategories, getAllProducts, isNoindexListing } from "@/lib/products";
-import { getAllProductSlugs, getProductBySlug, getProductSlug } from "@/lib/slugs";
+import { getAllProductSlugs, getCanonicalProduct, getProductBySlug, getProductSlug } from "@/lib/slugs";
 import { spreadsheetMobileExtras } from "@/lib/spreadsheet-mobile-order";
 import { GUIDE_SLUGS, GUIDES_HUB, GUIDE_PAGES } from "@/lib/guides";
 import { SEO_LIST_SLUGS, SEO_LIST_ROUTES } from "@/lib/seo-list-routes";
@@ -316,6 +316,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of productSlugs) {
     // Deleted-at-seller listings are noindex (unless they still get search traffic): keep them out.
     if (isNoindexListing(slug.split("-").pop() ?? "")) continue;
+    // Pages whose canonical is another row of the same listing: list only the canonical URL.
+    const product = getProductBySlug(slug);
+    if (product && getCanonicalProduct(product)) continue;
     routes.push({
       url: `${SITE_URL}/find/${slug}`,
       changeFrequency: "weekly",

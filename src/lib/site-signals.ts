@@ -1,4 +1,5 @@
 import { getActualCatalogCount } from "./catalog-count";
+import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
 import { formatDatasetAge, formatSyncedTimestamp, getDatasetSyncedIso } from "./catalog-meta";
 
 export type LiveSiteSignals = {
@@ -14,7 +15,8 @@ export function getLiveSiteSignals(): LiveSiteSignals {
 
   return {
     totalIndexed,
-    totalIndexedLabel: totalIndexed.toLocaleString(),
+    // Same live distinct count as every other public claim (rows double-count items).
+    totalIndexedLabel: PUBLIC_CATALOG_COUNT,
     updatedAgo: formatDatasetAge(),
     lastSyncLabel: formatSyncedTimestamp(),
     lastSyncIso: getDatasetSyncedIso(),

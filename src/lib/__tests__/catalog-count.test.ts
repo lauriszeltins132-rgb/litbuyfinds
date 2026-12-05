@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import siteNavigation from "@/data/site-navigation.json";
-import { PUBLIC_CATALOG_COUNT } from "@/lib/catalog-count-public";
+import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "@/lib/catalog-count-public";
+import { getFindsAuthorityStats } from "@/lib/finds-authority";
+import { getLiveSiteSignals } from "@/lib/site-signals";
 import { getAllProducts } from "@/lib/products";
 import { spreadsheetMobileExtras } from "@/lib/spreadsheet-mobile-order";
 
@@ -21,6 +23,14 @@ test("public QC count is distinct live listings with a QC link, never overstated
   const rows = [...getAllProducts(), ...spreadsheetMobileExtras()].filter((p) => p.qc_link);
   const live = new Set(rows.map((p) => key(p.affiliate_link, p.id))).size;
   const shown = Math.floor(siteNavigation.catalogStats.withQc / 10) * 10;
+  assert.equal(PUBLIC_QC_COUNT, `${shown.toLocaleString("en-US")}+`);
   assert.ok(shown > 0 && shown <= live, `${shown}+ vs ${live} live QC listings`);
   assert.ok(live - shown < 50, `${shown}+ is stale against ${live} live QC listings`);
+});
+
+test("every public count label uses the same live figures", () => {
+  const stats = getFindsAuthorityStats();
+  assert.equal(stats.totalFindsLabel, PUBLIC_CATALOG_COUNT);
+  assert.equal(stats.qcFindsLabel, PUBLIC_QC_COUNT);
+  assert.equal(getLiveSiteSignals().totalIndexedLabel, PUBLIC_CATALOG_COUNT);
 });

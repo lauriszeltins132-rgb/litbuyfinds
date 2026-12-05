@@ -928,7 +928,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         heading: "Rep find database hub",
         paragraphs: [
-          `Best rep finds highlights editor-ranked products from the ${FINDS_STATS.totalFindsLabel}-item LitBuy Finds database. Every listing links to a full product page with brand and category connections — use Latest Finds for new spreadsheet imports and the LitBuy Spreadsheet guide for bulk reference.`,
+          `Best rep finds highlights editor-ranked products from the LitBuy Finds database of ${FINDS_STATS.totalFindsLabel} finds. Every listing links to a full product page with brand and category connections — use Latest Finds for new spreadsheet imports and the LitBuy Spreadsheet guide for bulk reference.`,
         ],
         links: [
           { href: "/rep-finds", label: "Rep finds hub" },
@@ -983,7 +983,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       "Rep finds on LitBuy Finds — a searchable discovery database of sneakers, streetwear, designer, and cheap rep finds with QC photos, spreadsheet sync, and verified agent links.",
     h1: "Rep finds",
     intro:
-      `Rep finds are Weidian and Taobao products discovered through shopping agents — indexed here as a searchable database of ${FINDS_STATS.totalFindsLabel}+ listings (${FINDS_STATS.qcFindsLabel} with QC photos). Browse categories and brands, open Best rep finds for ranked picks, and connect to the LitBuy Spreadsheet for catalog context.`,
+      `Rep finds are Weidian and Taobao products discovered through shopping agents — indexed here as a searchable database of ${FINDS_STATS.totalFindsLabel} listings (${FINDS_STATS.qcFindsLabel} with QC photos). Browse categories and brands, open Best rep finds for ranked picks, and connect to the LitBuy Spreadsheet for catalog context.`,
     badge: "Rep finds database",
     keywords: [
       "rep finds",
@@ -1314,7 +1314,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       "Latest LitBuy finds updated weekly — new rep sneakers, clothing, streetwear, and QC-linked products from the LitBuy spreadsheet catalog with verified agent buy buttons.",
     h1: "Latest LitBuy finds",
     intro:
-      `Latest LitBuy finds are the newest rows in the LitBuy Finds product database — ${FINDS_STATS.totalFindsLabel}+ LitBuy finds (${FINDS_STATS.qcFindsLabel} with QC photos) updated from the LitBuy Spreadsheet. Browse new LitBuy rep finds with photos, prices, QC references, and trusted agent links after each sync.`,
+      `Latest LitBuy finds are the newest rows in the LitBuy Finds product database — ${FINDS_STATS.totalFindsLabel} LitBuy finds (${FINDS_STATS.qcFindsLabel} with QC photos) updated from the LitBuy Spreadsheet. Browse new LitBuy rep finds with photos, prices, QC references, and trusted agent links after each sync.`,
     badge: "Discovery hub",
     keywords: [
       "litbuy finds",
@@ -1420,7 +1420,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
       {
         question: "How often are LitBuy finds updated?",
-        answer: `The catalog syncs daily. This page and the ${FINDS_STATS.totalFindsLabel}-product database refresh after each import — check the homepage sync timestamp for the exact time.`,
+        answer: `The catalog syncs daily. This page and the product database (${FINDS_STATS.totalFindsLabel} finds) refresh after each import — check the homepage sync timestamp for the exact time.`,
       },
       {
         question: "Are these the same as LitBuy spreadsheet rows?",

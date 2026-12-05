@@ -170,7 +170,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
   {
     heading: "The LitBuy brand directory",
     paragraphs: [
-      "LitBuy Finds (litbuyfinds.io) is the main QC-approved discovery catalog for LitBuy shoppers. The homepage search and filters cover the full indexed catalog — sneakers, streetwear, designer pieces, and accessories with photos, pricing, QC references where available, and verified agent buy links.",
+      "LitBuy Finds (litbuyfinds.io) is the main LitBuy discovery catalog, with QC references on many listings. The homepage search and filters cover the full indexed catalog — sneakers, streetwear, designer pieces, and accessories with photos, pricing, QC references where available, and verified agent buy links.",
       "This brand directory is a supporting view of the same catalog, organized by label. Open Nike, Moncler, Chrome Hearts, Stussy, Balenciaga, Stone Island, or hundreds of other brand pages — each updated when listings sync from Weidian, Taobao, and curated spreadsheet imports.",
     ],
   },

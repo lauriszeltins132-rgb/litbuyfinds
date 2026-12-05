@@ -173,7 +173,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     agentName: "OopBuy",
     title: "OopBuy Finds | Searchable Catalog & QC Photos",
     metaDescription:
-      "Discover QC-curated sneakers, jackets and streetwear finds. LitBuy recommended — or choose OopBuy before you buy. Use the OopBuy spreadsheet guide for sheet-style browsing.",
+      "Discover sneakers, jackets and streetwear finds, many with QC photos. LitBuy recommended — or choose OopBuy before you buy. Use the OopBuy spreadsheet guide for sheet-style browsing.",
     badge: "OopBuy finds",
     h1: "OopBuy finds",
     intro:
@@ -238,7 +238,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     agentName: "GTBuy",
     title: "GTBuy Finds | Searchable Catalog & QC Photos",
     metaDescription:
-      "Explore QC-curated finds with LitBuy recommended, or choose GTBuy before you buy. Use the GTBuy spreadsheet guide for new-row discovery.",
+      "Explore finds with QC photos where available, with LitBuy recommended, or choose GTBuy before you buy. Use the GTBuy spreadsheet guide for new-row discovery.",
     badge: "GTBuy finds",
     h1: "GTBuy finds",
     intro:

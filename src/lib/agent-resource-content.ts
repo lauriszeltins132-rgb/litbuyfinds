@@ -308,7 +308,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
       ? "BoonBuy Spreadsheet 2026 | Finds, QC Photos & Product Links"
       : `${name} Spreadsheet | Finds, QC Photos & Searchable Catalog`,
     description: isBoonBuy
-      ? `Browse the BoonBuy spreadsheet on LitBuy Finds — ${stats!.totalFindsLabel}+ searchable finds (${stats!.qcFindsLabel} with QC photos), real categories, latest sync (${stats!.lastSyncLabel}), and BoonBuy checkout with invite JOINUP.`
+      ? `Browse the BoonBuy spreadsheet on LitBuy Finds — ${stats!.totalFindsLabel} searchable finds (${stats!.qcFindsLabel} with QC photos), real categories, latest sync (${stats!.lastSyncLabel}), and BoonBuy checkout with invite JOINUP.`
       : `${name} spreadsheet guide — searchable ${name} finds with QC photos, category browsing, and ${name} checkout. A cleaner alternative to raw ${name} spreadsheet rows.`,
     h1: isBoonBuy ? "BoonBuy Spreadsheet – Product Finds & QC Photos" : `${name} spreadsheet`,
     intro: isBoonBuy

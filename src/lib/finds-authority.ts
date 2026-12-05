@@ -3,6 +3,7 @@ import { filterBrowsableProducts } from "./catalog-filters";
 import { formatSyncedTimestamp } from "./catalog-meta";
 import { getBrandsFromProducts } from "./brands";
 import { passesCardDisplayGate } from "./product-image-presentation";
+import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "./catalog-count-public";
 import type { Product } from "./types";
 
 export type FindsAuthorityStats = {
@@ -30,9 +31,10 @@ function computeFindsAuthorityStats(): FindsAuthorityStats {
 
   return {
     totalFinds: catalog.length,
-    totalFindsLabel: catalog.length.toLocaleString(),
+    // Public labels use the live distinct counts; the row counts above stay for page logic.
+    totalFindsLabel: PUBLIC_CATALOG_COUNT,
     qcFinds: withQc,
-    qcFindsLabel: withQc.toLocaleString(),
+    qcFindsLabel: PUBLIC_QC_COUNT,
     brandCount: getBrandsFromProducts(catalog).length,
     categoryCount: categorySlugs.size,
     newTodayCount,

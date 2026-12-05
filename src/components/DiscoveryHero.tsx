@@ -66,7 +66,7 @@ export default function DiscoveryHero({ compact = false }: DiscoveryHeroProps) {
         {!compact ? (
           <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-muted/80 sm:text-sm">
             {HERO_ENTITY_LINE} Discover LitBuy finds organized by category — our catalog has{" "}
-            {stats.totalFindsLabel}+ products with {stats.qcFindsLabel} QC-linked listings,
+            {stats.totalFindsLabel} available finds, {stats.qcFindsLabel} with QC references,
             updated weekly from the LitBuy spreadsheet.
           </p>
         ) : null}
