@@ -797,7 +797,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         heading: "How we pick best LitBuy finds",
         paragraphs: [
-          "Products are ranked using engagement signals, premium brand weighting, QC availability, and image quality. Popular Today and editor picks feed into this best LitBuy finds page.",
+          "Products are ranked using premium brand weighting, QC availability, and image quality. Daily Finds and editor picks feed into this best LitBuy finds page.",
           "This is a ranked slice of the same database behind Latest Finds and the LitBuy Spreadsheet — not a separate blog list.",
         ],
         links: [
@@ -1281,11 +1281,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/trending-litbuy-finds",
     title: "Trending LitBuy Finds",
     metaDescription:
-      "Trending LitBuy finds today — hottest sneakers, jackets, hoodies, and streetwear with verified links, updated daily.",
+      "Trending LitBuy finds today — sneakers, jackets, hoodies, and streetwear with verified links, updated daily.",
     badge: "Trending",
     h1: "Trending LitBuy finds",
     intro:
-      "What is hot right now across the LitBuy Finds catalog — ranked from trending sheet imports, engagement signals, and daily catalog sync.",
+      "What is trending across the LitBuy Finds catalog — ranked from trending sheet imports and the daily catalog sync.",
     sections: [
       {
         heading: "How trending works",
