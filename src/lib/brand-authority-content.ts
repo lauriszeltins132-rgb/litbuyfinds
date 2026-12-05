@@ -335,7 +335,7 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
     buyingTips: ["Check GG pattern spacing and buckle engraving."],
     sections: sections(
       "Gucci",
-      "Gucci belts and bags are among the most clicked designer finds — QC references are critical.",
+      "Gucci belts and bags are popular designer finds — QC references are critical.",
       [
         {
           heading: "Gucci on LitBuy",

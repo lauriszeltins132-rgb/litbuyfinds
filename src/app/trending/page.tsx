@@ -27,7 +27,7 @@ export default function TrendingPage() {
       ]}
       currentPath="/trending"
       badge="Trending now"
-      h1="Trending This Week"
+      h1="Trending Finds"
       intro="Picks from the Trending Now list — photos, QC references, and buy links."
       products={products}
       basePath="/trending"

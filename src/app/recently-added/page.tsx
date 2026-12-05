@@ -15,7 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Recently Added LitBuy Finds",
   description:
-    "See the newest LitBuy finds added today, this week, and this month. Fresh sneakers, streetwear, and accessories from the latest catalog sync.",
+    "See the newest LitBuy finds from the latest catalog sync — today's rotation, the newest imports and recent additions. Fresh sneakers, streetwear, and accessories from the latest catalog sync.",
   path: "/recently-added",
 });
 

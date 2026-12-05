@@ -492,6 +492,6 @@ export function getTrendingPublicProducts(category?: string, limit = 8) {
     products = products.filter((p) => p.category_slug === category);
   }
   return products.slice(0, limit).map((p) =>
-    toPublicProduct(p, "Trending in catalog engagement signals")
+    toPublicProduct(p, "Trending in the catalog")
   );
 }

@@ -83,7 +83,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         heading: "How we rank best sneaker finds",
         paragraphs: [
-          "Sneakers are sorted for listing quality — processed product images, exact USD prices, QC link availability, and engagement signals from the catalog. Nike Dunks, Jordan retros, and Adidas campus styles dominate clicks, but budget runners under $50 also appear when photos hold up.",
+          "Sneakers are sorted for listing quality — processed product images, exact USD prices, and QC link availability. Nike Dunks, Jordan retros, and Adidas campus styles make up much of the lane, but budget runners under $50 also appear when photos hold up.",
           "This is different from the full sneaker category page, which shows a broader filter of every shoe listing. Use both: browse the category for depth, use this page for a ranked starting point.",
         ],
         links: [
@@ -121,7 +121,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "How often does this page update?",
         answer:
-          "The product grid refreshes weekly as the catalog syncs and engagement signals shift. Check Latest Finds for brand-new imports.",
+          "The product grid refreshes weekly as the catalog syncs. Check Latest Finds for brand-new imports.",
       },
       {
         question: "Do I need QC for sneakers?",
