@@ -295,18 +295,19 @@ function main() {
   const listingKey = (p) =>
     p.affiliate_link?.match(/\/(weidian|taobao|1688)\/(\d+)/i)?.slice(1, 3).join("/").toLowerCase() ??
     p.affiliate_link ?? p.id;
-  const liveItems = new Set(
-    [...catalog.filter((p) => !unavailable.has(p.id)), ...mobile].map(listingKey)
-  ).size;
+  const liveRows = [...catalog.filter((p) => !unavailable.has(p.id)), ...mobile];
+  const liveItems = new Set(liveRows.map(listingKey)).size;
+  // QC references shown publicly: distinct live listings with a QC link (deleted listings and duplicate rows excluded).
+  const liveQcItems = new Set(liveRows.filter((p) => p.qc_link).map(listingKey)).size;
   nav.catalogStats = {
-    withQc,
+    withQc: liveQcItems,
     total: catalog.length,
     liveItems,
   };
   fs.writeFileSync(navPath, JSON.stringify(nav));
 
   console.log(
-    `Card props → ${Object.keys(cardProps).length} products (original URLs), QC count → ${withQc}`
+    `Card props → ${Object.keys(cardProps).length} products (original URLs), QC rows → ${withQc}, live QC listings → ${liveQcItems}`
   );
 }
 
