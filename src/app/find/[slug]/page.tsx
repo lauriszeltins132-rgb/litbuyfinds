@@ -17,7 +17,14 @@ import {
   getProductSeoDescription,
   getProductSeoTitle,
 } from "@/lib/product-details";
-import { getAllProductSlugs, getProductBySlug, getProductSlug, slugify } from "@/lib/slugs";
+import {
+  getAllProductSlugs,
+  getCanonicalProduct,
+  getProductBySlug,
+  getProductHref,
+  getProductSlug,
+  slugify,
+} from "@/lib/slugs";
 import {
   getLatestProducts,
   getTrendingProducts,
@@ -82,10 +89,13 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return {};
 
+  const canonicalTarget = getCanonicalProduct(product);
   const metadata = buildPageMetadata({
     title: getProductSeoTitle(product),
     description: getProductSeoDescription(product),
     path: `/find/${getProductSlug(product)}`,
+    // Another row of the same seller listing is canonical (duplicate canonical pilot).
+    canonicalPath: canonicalTarget ? getProductHref(canonicalTarget) : undefined,
     image: product.image || undefined,
   });
   // Listing deleted at the seller: keep the page for visitors and links, but out of the index
@@ -123,6 +133,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryFindsHref = getCategoryFindsPagePath(product.category_slug);
   const facts = getProductFacts(product, categoryHref);
   const unavailable = isUnavailableListing(product.id);
+  const canonicalTarget = getCanonicalProduct(product);
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -133,7 +144,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <ProductJsonLd product={product} slug={slug} unavailable={unavailable} />
+      <ProductJsonLd
+        product={product}
+        slug={canonicalTarget ? getProductSlug(canonicalTarget) : slug}
+        unavailable={unavailable}
+      />
       <SchemaScript
         data={buildBreadcrumbSchema(breadcrumbItems, `/find/${slug}`)}
       />

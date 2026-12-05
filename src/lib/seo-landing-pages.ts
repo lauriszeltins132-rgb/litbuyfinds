@@ -366,7 +366,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     badge: "LitBuy Finds database",
     h1: "LitBuy finds",
     intro:
-      `LitBuy Finds is the searchable product database for LitBuy finds, LitBuy rep finds, and LitBuy QC finds — ${SPREADSHEET_STATS.totalFindsLabel}+ indexed products (${SPREADSHEET_STATS.qcFindsLabel} with QC photos). Browse categories and brands, filter by price, and open spreadsheet-synced listings with verified agent links. People also search litbuy find or lit buy finds for the same catalog.`,
+      `LitBuy Finds is the searchable product database for LitBuy finds, LitBuy rep finds, and LitBuy QC finds — ${SPREADSHEET_STATS.totalFindsLabel} indexed products (${SPREADSHEET_STATS.qcFindsLabel} with QC photos). Browse categories and brands, filter by price, and open spreadsheet-synced listings with verified agent links. People also search litbuy find or lit buy finds for the same catalog.`,
     sections: [
       {
         heading: "A product database — not a blog",

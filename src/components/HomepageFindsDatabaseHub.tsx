@@ -16,7 +16,7 @@ export default function HomepageFindsDatabaseHub() {
   { href: "/hoodie-finds", label: "Hoodie finds", detail: "Streetwear hoodies & crews" },
   { href: "/jacket-finds", label: "Jacket finds", detail: "Puffers, Moncler, outerwear" },
   { href: "/best-rep-finds", label: "Best rep finds", detail: "Editor-ranked QC picks" },
-  { href: "/litbuy-qc", label: "QC finds database", detail: `${stats.qcFindsLabel} QC-linked finds` },
+  { href: "/litbuy-qc", label: "QC finds database", detail: `${stats.qcFindsLabel} with QC references` },
   { href: "/brands", label: "Brand finds", detail: `${stats.brandCount} brand hubs` },
   { href: "/categories", label: "Categories", detail: `${stats.categoryCount} product lanes` },
   { href: "/finds", label: "Finds hub", detail: "Full catalog search" },
@@ -36,8 +36,8 @@ export default function HomepageFindsDatabaseHub() {
             LitBuy Finds — rep products, QC photos & spreadsheet discovery
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-            LitBuyFinds is a product discovery platform featuring {stats.totalFindsLabel} indexed
-            finds with {stats.qcFindsLabel} QC-linked listings, spreadsheet-style browsing, verified
+            LitBuyFinds is a product discovery platform featuring {stats.totalFindsLabel} available
+            finds, {stats.qcFindsLabel} with QC references, spreadsheet-style browsing, verified
             agent links, and daily catalog updates. Search sneakers, clothing, streetwear, and brand
             finds — not just coupons or community links.
           </p>
@@ -46,11 +46,11 @@ export default function HomepageFindsDatabaseHub() {
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           <div className="rounded-xl border border-border/70 bg-surface/20 px-3 py-2.5">
             <p className="text-lg font-black text-foreground">{stats.totalFindsLabel}</p>
-            <p className="text-[11px] font-semibold text-muted">Indexed finds</p>
+            <p className="text-[11px] font-semibold text-muted">Available finds</p>
           </div>
           <div className="rounded-xl border border-border/70 bg-surface/20 px-3 py-2.5">
             <p className="text-lg font-black text-accent">{stats.qcFindsLabel}</p>
-            <p className="text-[11px] font-semibold text-muted">QC-linked listings</p>
+            <p className="text-[11px] font-semibold text-muted">With QC references</p>
           </div>
           <div className="rounded-xl border border-border/70 bg-surface/20 px-3 py-2.5">
             <p className="text-lg font-black text-foreground">{stats.brandCount}</p>

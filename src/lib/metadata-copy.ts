@@ -1,4 +1,4 @@
-import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
+import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "./catalog-count-public";
 import { getFindsAuthorityStats } from "./finds-authority";
 
 export const META_SCALE = PUBLIC_CATALOG_COUNT;
@@ -53,7 +53,7 @@ export function getHomepageMetadataCopy() {
       72
     ),
     description: truncateMetaDescription(
-      `Browse ${stats.totalFindsLabel} LitBuy finds and rep products — spreadsheet-synced catalog with ${stats.qcFindsLabel} QC photos, trusted agent links, category discovery, and weekly updates.`
+      `Browse ${stats.totalFindsLabel} LitBuy finds and rep products — spreadsheet-synced catalog, ${stats.qcFindsLabel} with QC references, trusted agent links, category discovery and weekly updates.`
     ),
   };
 }
@@ -75,10 +75,10 @@ export const BRANDS_HUB_SCHEMA_NAME = "LitBuy Brand Directory";
 export function getCategoriesHubMetadataCopy() {
   return {
     title: truncateMetaTitle(
-      `${META_SCALE} QC-Approved Finds | Shoes, Jackets, Bags & Streetwear`
+      `${META_SCALE} Finds, ${PUBLIC_QC_COUNT} with QC | Shoes, Jackets & Streetwear`
     ),
     description: truncateMetaDescription(
-      `${META_SCALE} categorized QC finds — sneakers, hoodies, jackets, bags and accessories. ${META_VALUE_STACK}. ${META_AGENTS}.`
+      `${META_SCALE} categorized finds, ${PUBLIC_QC_COUNT} with QC references — sneakers, hoodies, jackets, bags and accessories. ${META_VALUE_STACK}. ${META_AGENTS}.`
     ),
   };
 }
@@ -89,7 +89,7 @@ export function getTrendingMetadataCopy() {
       "Trending QC Finds Today | Hot Picks, Coupons & Agent Links"
     ),
     description: truncateMetaDescription(
-      `Today's rotation of QC-checked finds with ${META_VALUE_STACK}. Multi-agent checkout via ${META_AGENTS}.`
+      `Today's rotation of trending finds with ${META_VALUE_STACK}. Multi-agent checkout via ${META_AGENTS}.`
     ),
   };
 }
@@ -112,7 +112,7 @@ export function getSpreadsheetMetadataCopy() {
       `LitBuy Spreadsheet 2026: Finds, QC Photos & Product Links`
     ),
     description: truncateMetaDescription(
-      `Browse the LitBuy Spreadsheet — ${stats.totalFindsLabel}+ searchable product finds with QC photos where available, real categories, latest sync (${stats.lastSyncLabel}), and a direct Google Sheet link.`
+      `Browse the LitBuy Spreadsheet — ${stats.totalFindsLabel} searchable product finds with QC photos where available, real categories, latest sync (${stats.lastSyncLabel}), and a direct Google Sheet link.`
     ),
   };
 }
@@ -135,7 +135,7 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 export function buildCategoryMetaTitle(name: string, slug: string): string {
   const suffix =
     CATEGORY_TITLE_SUFFIX[slug] ?? "QC Photos & Verified Links";
-  return truncateMetaTitle(`QC-Approved ${name} Finds | ${suffix}`);
+  return truncateMetaTitle(`${name} Finds & QC Photos | ${suffix}`);
 }
 
 export function buildCategoryMetaDescription(

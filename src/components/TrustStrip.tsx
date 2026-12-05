@@ -1,8 +1,7 @@
-import { PUBLIC_CATALOG_COUNT } from "@/lib/catalog-count-public";
-import siteNavigation from "@/data/site-navigation.json";
+import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "@/lib/catalog-count-public";
 
 const SIGNALS = [
-  { key: "finds", label: "QC-curated finds" },
+  { key: "finds", label: "Available finds" },
   { key: "qc", label: "with QC references" },
   { key: "updates", label: "Daily catalog sync" },
   { key: "community", label: "Active Discord & Telegram" },
@@ -14,12 +13,9 @@ type TrustStripProps = {
 };
 
 export default function TrustStrip({ compact = false }: TrustStripProps) {
-  const withQc = siteNavigation.catalogStats?.withQc ?? 0;
-
   const values: Record<string, string> = {
     finds: PUBLIC_CATALOG_COUNT,
-    // Floored to the ten so the "+" never overstates the app's stricter display gate.
-    qc: `${(Math.floor(withQc / 10) * 10).toLocaleString("en-US")}+`,
+    qc: PUBLIC_QC_COUNT,
     updates: "Daily",
     community: "Active",
     litbuy: "Verified",
@@ -34,7 +30,7 @@ export default function TrustStrip({ compact = false }: TrustStripProps) {
               Why trust LitBuy Finds
             </p>
             <h2 className="mt-2 text-xl font-black sm:text-2xl">
-              Verified links, QC-approved products, daily updates
+              Verified links, QC references, daily updates
             </h2>
           </div>
         ) : null}

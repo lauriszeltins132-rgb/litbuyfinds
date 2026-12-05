@@ -6,3 +6,7 @@ import siteNavigation from "@/data/site-navigation.json";
  */
 const liveItems = siteNavigation.catalogStats?.liveItems ?? 0;
 export const PUBLIC_CATALOG_COUNT = `${(Math.floor(liveItems / 100) * 100).toLocaleString("en-US")}+`;
+
+/** Distinct live listings with a QC link, floored to the ten (same build-time source). */
+const liveQcItems = siteNavigation.catalogStats?.withQc ?? 0;
+export const PUBLIC_QC_COUNT = `${(Math.floor(liveQcItems / 10) * 10).toLocaleString("en-US")}+`;

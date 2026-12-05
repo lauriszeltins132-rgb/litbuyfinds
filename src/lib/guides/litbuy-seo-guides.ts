@@ -63,7 +63,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
   }),
 
   "litbuy-finds": buildGuide("litbuy-finds", "beginner", {
-    title: "LitBuy Finds – Curated Catalog for QC-Approved Products",
+    title: "LitBuy Finds – Curated Catalog with QC Photos",
     metaDescription:
       `What LitBuy Finds is, how to search ${PUBLIC_CATALOG_COUNT} curated finds, and how to open verified LitBuy links for sneakers, jackets, bags, and streetwear.`,
     badge: "LitBuy guide",
