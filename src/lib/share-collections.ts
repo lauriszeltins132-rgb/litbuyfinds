@@ -430,6 +430,12 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
 
 export const SHARE_COLLECTION_SLUGS = Object.keys(SHARE_COLLECTIONS);
 
+/**
+ * Collections that claim visitor activity the site can't back with data yet ("most saved").
+ * The URL keeps working, but the page is noindex, out of the sitemap, the hub and link lists.
+ */
+export const HIDDEN_COLLECTION_SLUGS = new Set(["most-saved-finds"]);
+
 export function getShareCollection(slug: string): SeoListConfig | undefined {
   return SHARE_COLLECTIONS[slug];
 }

@@ -169,20 +169,11 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
 
       {rails.popularWeek.length > 0 ? (
         <DiscoveryRail
-          title="Popular this week"
-          subtitle="Trending picks right now"
+          title="Trending picks"
+          subtitle="From the Trending Now list"
           href="/best-finds-this-week"
           products={rails.popularWeek}
           showTrendingScore
-        />
-      ) : null}
-
-      {rails.mostSaved.length > 0 ? (
-        <DiscoveryRail
-          title="Most engaged"
-          subtitle="High click and save activity"
-          href="/most-popular-finds-now"
-          products={rails.mostSaved}
         />
       ) : null}
 

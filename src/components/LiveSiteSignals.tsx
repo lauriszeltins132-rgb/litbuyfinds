@@ -13,11 +13,6 @@ export default function LiveSiteSignals() {
           </span>
           Updated {signals.updatedAgo}
         </span>
-        {signals.newTodayCount > 0 ? (
-          <span className="text-muted">
-            {signals.newTodayCount.toLocaleString()} new finds added today
-          </span>
-        ) : null}
         <span className="text-muted">
           {signals.totalIndexedLabel} finds indexed
         </span>

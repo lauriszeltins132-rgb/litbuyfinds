@@ -23,7 +23,6 @@ const SHARE_COLLECTION_LINKS = [
   "best-jackets",
   "best-qc-approved-finds",
   "trending-this-week",
-  "most-saved-finds",
 ].map((slug) => {
   const page = SHARE_COLLECTIONS[slug];
   return { href: page.path, label: page.h1 };
