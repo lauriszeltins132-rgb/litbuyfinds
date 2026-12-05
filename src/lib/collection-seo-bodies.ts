@@ -53,7 +53,7 @@ export const COLLECTION_SEO_BODIES: Record<string, string[]> = {
   "most-saved-finds": [
     "Most Saved Finds aggregates high-engagement products — clicks, saves, and return visits — across the catalog. It is a community favorites list without relying on a single influencer spreadsheet.",
     "Saved items often correlate with good photos and fair prices, but always confirm live agent pricing before checkout. Shipping coupons on LitBuy can change the true total.",
-    "Pair with Trending This Week and Most Popular Finds Now on the homepage rails.",
+    "Pair with Trending This Week and Most Popular Finds.",
   ],
   "best-under-50": [
     "Budget hauls start here: finds under $50 that still look worth shipping — tees, accessories, lighter sneakers, and fillers for weight. Low ticket items are ideal for testing a new agent workflow.",

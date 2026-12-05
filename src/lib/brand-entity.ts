@@ -75,7 +75,7 @@ export const HOMEPAGE_ENTITY_FAQS = [
   {
     question: "What are the best LitBuy finds right now?",
     answer:
-      "Trending Today and Editor's Picks on the homepage highlight what buyers are clicking now. For brand-specific hauls, open collections like Best Nike Finds, Best Jordan Finds, or Best QC Approved Finds — each page is updated as the catalog syncs.",
+      "The Daily Finds rail on the homepage rotates catalog picks every day, and Editor's Picks highlights QC-linked standouts. For brand-specific hauls, open collections like Best Nike Finds, Best Jordan Finds, or Best QC Approved Finds — each page is updated as the catalog syncs.",
   },
   {
     question: "Does LitBuy Finds support multiple agents?",

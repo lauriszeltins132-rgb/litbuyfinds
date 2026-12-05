@@ -220,7 +220,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "litbuy-spreadsheet-alternative": wrap("litbuy-spreadsheet-alternative", {
     title: "Best LitBuy Spreadsheet Alternative",
     metaDescription:
-      "LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse 10,000+ finds with photos, filters, and QC links.",
+      "LitBuy Finds is a searchable alternative to raw LitBuy spreadsheets — browse 3,000+ finds with photos, filters, and QC links.",
     badge: "Collection",
     h1: "LitBuy spreadsheet alternative",
     intro:
