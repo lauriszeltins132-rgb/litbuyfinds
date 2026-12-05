@@ -18,7 +18,8 @@ export default function TrustStrip({ compact = false }: TrustStripProps) {
 
   const values: Record<string, string> = {
     finds: PUBLIC_CATALOG_COUNT,
-    qc: `${withQc.toLocaleString()}+`,
+    // Floored to the ten so the "+" never overstates the app's stricter display gate.
+    qc: `${(Math.floor(withQc / 10) * 10).toLocaleString("en-US")}+`,
     updates: "Daily",
     community: "Active",
     litbuy: "Verified",
