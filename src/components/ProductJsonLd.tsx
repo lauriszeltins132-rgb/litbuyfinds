@@ -36,13 +36,14 @@ export default function ProductJsonLd({ product, slug, unavailable = false }: Pr
           },
         }
       : {}),
-    offers: !unavailable && hasExactPrice(product.price)
+    // Deleted at the seller: still a valid Product (some of these pages stay indexed), but marked discontinued.
+    offers: hasExactPrice(product.price)
       ? {
           "@type": "Offer",
           price: product.price,
           priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: product.affiliate_link || url,
+          availability: unavailable ? "https://schema.org/Discontinued" : "https://schema.org/InStock",
+          url: unavailable ? url : product.affiliate_link || url,
         }
       : undefined,
   };

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORY_ALIAS_SLUGS } from "@/lib/category-aliases";
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { getBrandsFromProducts } from "@/lib/brands";
-import { getCategories, getAllProducts, isUnavailableListing } from "@/lib/products";
+import { getCategories, getAllProducts, isNoindexListing } from "@/lib/products";
 import { getAllProductSlugs } from "@/lib/slugs";
 import { GUIDE_SLUGS, GUIDES_HUB, GUIDE_PAGES } from "@/lib/guides";
 import { SEO_LIST_SLUGS, SEO_LIST_ROUTES } from "@/lib/seo-list-routes";
@@ -308,8 +308,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const slug of productSlugs) {
-    // Deleted-at-seller listings are noindex: keep them out of the sitemap.
-    if (isUnavailableListing(slug.split("-").pop() ?? "")) continue;
+    // Deleted-at-seller listings are noindex (unless they still get search traffic): keep them out.
+    if (isNoindexListing(slug.split("-").pop() ?? "")) continue;
     routes.push({
       url: `${SITE_URL}/find/${slug}`,
       changeFrequency: "weekly",

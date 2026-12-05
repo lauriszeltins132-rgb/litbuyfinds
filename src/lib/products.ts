@@ -39,6 +39,7 @@ const catalogProducts = normalizedProducts.filter((product) => {
  * `listedProducts`, so the next healthy product takes the slot and counts stay the same.
  */
 const UNAVAILABLE_LISTING_IDS = new Set<string>(unavailableListings.ids);
+const KEEP_INDEXED_IDS = new Set<string>(unavailableListings.keepIndexed);
 const listedProducts = catalogProducts.filter(
   (product) => !UNAVAILABLE_LISTING_IDS.has(product.id)
 );
@@ -59,6 +60,11 @@ export function getAllProducts(): Product[] {
 
 export function isUnavailableListing(id: string): boolean {
   return UNAVAILABLE_LISTING_IDS.has(id);
+}
+
+/** Unavailable listings are noindex and out of the sitemap, except those that still get search traffic. */
+export function isNoindexListing(id: string): boolean {
+  return UNAVAILABLE_LISTING_IDS.has(id) && !KEEP_INDEXED_IDS.has(id);
 }
 
 /**
