@@ -14,7 +14,7 @@ export default function LitBuyMicroCta({ location }: LitBuyMicroCtaProps) {
       >
         LitBuy
       </RegisterLink>
-      <span className="text-muted/55"> · QC &amp; tracking included</span>
+      <span className="text-muted/55"> · warehouse QC &amp; order tracking</span>
     </p>
   );
 }

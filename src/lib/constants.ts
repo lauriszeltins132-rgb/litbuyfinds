@@ -65,7 +65,7 @@ export const MOBILE_POPUP_SUBTEXT =
 
 export const MOBILE_POPUP_BENEFITS = [
   "Up to 40% off shipping",
-  "Unlock QC photos",
+  "Warehouse QC photos of your order",
   "Open verified product links",
   "Track all orders",
   "Save favorite finds",
@@ -74,7 +74,7 @@ export const MOBILE_POPUP_BENEFITS = [
 export const MOBILE_POPUP_URGENCY =
   "Most LitBuy users save money on shipping with a free account.";
 export const REGISTER_SAVE_CTA_LABEL = "Register & Save Finds";
-export const REGISTER_QC_CTA_LABEL = "Register & Unlock QC Photos";
+export const REGISTER_QC_CTA_LABEL = "Register for Warehouse QC";
 export const REGISTER_EXIT_CTA_LABEL = "Create Free LitBuy Account";
 export const BROWSE_FINDS_CTA_LABEL = "Browse Finds";
 
