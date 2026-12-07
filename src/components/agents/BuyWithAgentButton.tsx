@@ -11,7 +11,7 @@ import { useAgentModal } from "@/context/AgentModalContext";
 import { trackProductContext } from "@/lib/analytics-events";
 import AgentLogo from "./AgentLogo";
 
-type BuyLocation = "product_card" | "product_page" | "product_modal" | "daily_drop";
+type BuyLocation = "product_card" | "product_page" | "product_sticky" | "product_modal" | "daily_drop";
 
 type BuyWithAgentButtonProps = {
   product: Product;
@@ -59,6 +59,7 @@ export default function BuyWithAgentButton({
         product,
         redirectOnSelect: true,
         title: "Choose your preferred agent",
+        location,
       });
       return;
     }
@@ -87,6 +88,7 @@ export default function BuyWithAgentButton({
           openAgentModal({
             product,
             redirectOnSelect: true,
+            location,
           })
         }
         className={`${baseClass} ${className}`}

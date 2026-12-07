@@ -10,6 +10,9 @@
  */
 export const START_KEY = "a:start";
 
+/** First UTC day with click locations and first-tap counts (T1/T2); earlier days were never tracked. */
+export const DETAIL_START_KEY = "a:start:detail";
+
 /** Placements written by our own QA requests, not visitors. */
 const TEST_PLACEMENT = /^(redis_check|qa|qa-check|qa_check)( ·|$)/;
 
@@ -30,6 +33,11 @@ export type DurableDay = {
   registerClicks: number;
   couponClicks: number;
   sessions: number;
+  /** Status of click locations and first-tap counts on this day; "no-data" means not tracked yet. */
+  clickDetail: DayStatus;
+  /** First buy/QC taps per product per tab session (browser-session de-duplication, not unique visitors); null when not tracked. */
+  buyFirst: number | null;
+  qcFirst: number | null;
   /** Raw counts per event name (aggregates), for checking volume and Redis cost. */
   events: Record<string, number>;
 };
@@ -38,8 +46,21 @@ export type DurableSummary = {
   configured: true;
   /** First tracked UTC day, or null before any event reached Redis. */
   trackingSince: string | null;
+  /** First day with click locations and first-tap counts, or null before any. */
+  clickDetailSince: string | null;
   days: DurableDay[];
-  topProducts: { id: string; name: string; brand: string; buyClicks: number; qcClicks: number }[];
+  /** buyFirst/qcFirst: first tap per product per tab session, summed over tracked days only. */
+  topProducts: {
+    id: string;
+    name: string;
+    brand: string;
+    buyClicks: number;
+    qcClicks: number;
+    buyFirst: number;
+    qcFirst: number;
+  }[];
+  /** Buy and QC clicks by where they happened, over tracked days only (see clickDetailSince). */
+  clickLocations: { location: string; buy: number; qc: number }[];
   placements: { location: string; impressions: number; clicks: number; ctr: number }[];
 };
 
@@ -76,7 +97,13 @@ export function firstDayWithData(days: string[], results: unknown[]): string | n
   return i === -1 ? null : days[i];
 }
 
-const PER_DAY = ["ev", "buy", "qc", "place:clicks", "place:impr", "sid"] as const;
+const PER_DAY = ["ev", "buy", "qc", "place:clicks", "place:impr", "sid", "loc", "buy1", "qc1"] as const;
+
+/** First day in the window with any click location: the T1/T2 activation day when unset. */
+export function firstDayWithDetail(days: string[], results: unknown[]): string | null {
+  const i = days.findIndex((_, d) => Object.keys(toHash(results[d * PER_DAY.length + 6])).length > 0);
+  return i === -1 ? null : days[i];
+}
 
 /** Redis commands for the last `days.length` days, in a fixed order. */
 export function summaryCommands(days: string[]): string[][] {
@@ -93,12 +120,16 @@ export function buildSummary(
   results: unknown[],
   names: Record<string, string | null>,
   today: string,
-  start: string | null
+  start: string | null,
+  detailStart: string | null = null
 ): DurableSummary {
   const buy: Hash = {};
   const qc: Hash = {};
   const clicks: Hash = {};
   const impressions: Hash = {};
+  const loc: Hash = {};
+  const buyFirst: Hash = {};
+  const qcFirst: Hash = {};
   const dayRows = days.map((date, i) => {
     const at = (j: number) => results[i * PER_DAY.length + j];
     const ev = toHash(at(0));
@@ -106,6 +137,16 @@ export function buildSummary(
     add(qc, toHash(at(2)));
     add(clicks, toHash(at(3)));
     add(impressions, toHash(at(4)));
+    const clickDetail = dayStatus(date, today, detailStart);
+    const tracked = clickDetail !== "no-data";
+    const dayBuyFirst = toHash(at(7));
+    const dayQcFirst = toHash(at(8));
+    if (tracked) {
+      add(loc, toHash(at(6)));
+      add(buyFirst, dayBuyFirst);
+      add(qcFirst, dayQcFirst);
+    }
+    const sum = (h: Hash) => Object.values(h).reduce((a, b) => a + b, 0);
     return {
       date,
       status: dayStatus(date, today, start),
@@ -115,6 +156,9 @@ export function buildSummary(
       registerClicks: ev.register_click ?? 0,
       couponClicks: COUPON_EVENTS.reduce((sum, e) => sum + (ev[e] ?? 0), 0),
       sessions: Number(at(5)) || 0,
+      clickDetail,
+      buyFirst: tracked ? sum(dayBuyFirst) : null,
+      qcFirst: tracked ? sum(dayQcFirst) : null,
       events: ev,
     };
   });
@@ -123,7 +167,15 @@ export function buildSummary(
   const topProducts = productIds
     .map((id) => {
       const [name, brand] = (names[id] ?? "").split("|");
-      return { id, name: name || id, brand: brand ?? "", buyClicks: buy[id] ?? 0, qcClicks: qc[id] ?? 0 };
+      return {
+        id,
+        name: name || id,
+        brand: brand ?? "",
+        buyClicks: buy[id] ?? 0,
+        qcClicks: qc[id] ?? 0,
+        buyFirst: buyFirst[id] ?? 0,
+        qcFirst: qcFirst[id] ?? 0,
+      };
     })
     .sort((a, b) => b.buyClicks + b.qcClicks - (a.buyClicks + a.qcClicks) || a.id.localeCompare(b.id))
     .slice(0, 10);
@@ -138,7 +190,27 @@ export function buildSummary(
     .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
     .slice(0, 12);
 
-  return { configured: true, trackingSince: start, days: dayRows, topProducts, placements };
+  const byLocation: Record<string, { location: string; buy: number; qc: number }> = {};
+  for (const [key, count] of Object.entries(loc)) {
+    const [kind, ...rest] = key.split(":");
+    const location = rest.join(":");
+    const row = (byLocation[location] ??= { location, buy: 0, qc: 0 });
+    if (kind === "buy") row.buy += count;
+    else if (kind === "qc") row.qc += count;
+  }
+  const clickLocations = Object.values(byLocation).sort(
+    (a, b) => b.buy + b.qc - (a.buy + a.qc) || a.location.localeCompare(b.location)
+  );
+
+  return {
+    configured: true,
+    trackingSince: start,
+    clickDetailSince: detailStart,
+    days: dayRows,
+    topProducts,
+    clickLocations,
+    placements,
+  };
 }
 
 async function pipeline(url: string, token: string, commands: string[][]): Promise<unknown[]> {
@@ -161,17 +233,26 @@ export async function readDurableSummary(): Promise<DurableSummary | { configure
   if (!url || !token) return { configured: false };
   const days = lastDays(7);
   const today = days[days.length - 1];
-  const [stored, ...results] = await pipeline(url, token, [["GET", START_KEY], ...summaryCommands(days)]);
+  const [stored, storedDetail, ...results] = await pipeline(url, token, [
+    ["GET", START_KEY],
+    ["GET", DETAIL_START_KEY],
+    ...summaryCommands(days),
+  ]);
   let start = typeof stored === "string" ? stored : null;
   if (!start) {
     // First read after activation: remember the first day with events. NX keeps the earliest.
     start = firstDayWithData(days, results);
     if (start) await pipeline(url, token, [["SET", START_KEY, start, "NX"]]);
   }
-  const draft = buildSummary(days, results, {}, today, start);
+  let detailStart = typeof storedDetail === "string" ? storedDetail : null;
+  if (!detailStart) {
+    detailStart = firstDayWithDetail(days, results);
+    if (detailStart) await pipeline(url, token, [["SET", DETAIL_START_KEY, detailStart, "NX"]]);
+  }
+  const draft = buildSummary(days, results, {}, today, start, detailStart);
   const ids = draft.topProducts.map((p) => p.id);
   const nameRows = ids.length ? await pipeline(url, token, [["HMGET", "a:prod", ...ids]]) : [];
   const values = Array.isArray(nameRows[0]) ? (nameRows[0] as (string | null)[]) : [];
   const names = Object.fromEntries(ids.map((id, i) => [id, values[i] ?? null]));
-  return buildSummary(days, results, names, today, start);
+  return buildSummary(days, results, names, today, start, detailStart);
 }

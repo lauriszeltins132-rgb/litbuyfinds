@@ -39,7 +39,7 @@ export default function ProductMobileStickyBuy({
         </div>
         <BuyWithAgentButton
           product={product}
-          location="product_page"
+          location="product_sticky"
           compact
           className="shrink-0 px-5 py-2.5"
         />
