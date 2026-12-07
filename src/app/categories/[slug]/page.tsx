@@ -161,6 +161,7 @@ export default async function CategoryLandingPage({ params }: CategoryPageProps)
           categories={allCategories}
           brands={brands}
           basePath={resolved.href}
+          compactMobileFilters
         />
       </Suspense>
 

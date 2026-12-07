@@ -28,6 +28,8 @@ export type CategoryInfo = {
   name: string;
   slug: string;
   count: number;
+  /** Rows still listed (seller-removed listings excluded): what a catalog grid shows. */
+  listedCount?: number;
   href: string;
   group: "featured" | "category";
 };

@@ -9,6 +9,7 @@ import type { CategoryInfo, Product } from "@/lib/types";
 import { buildPageHref } from "@/lib/catalog-url";
 import { CATALOG_PAGE_SIZE } from "@/lib/catalog-page-size";
 import { filterProducts } from "@/lib/filters";
+import { productMatchesBrand } from "@/lib/brands";
 import {
   mergeSpreadsheetMobileProducts,
   orderSpreadsheetMobileFirst,
@@ -23,7 +24,13 @@ import {
   CATALOG_SEARCH_EVENT,
   type CatalogSearchDetail,
 } from "@/lib/catalog-search-sync";
-import { scrollToCatalogResults } from "@/lib/scroll-to-catalog";
+import {
+  rememberCatalogScroll,
+  restoreCatalogScroll,
+  scrollToCatalogResults,
+  takeRememberedCatalogScroll,
+  type RememberedCatalogScroll,
+} from "@/lib/scroll-to-catalog";
 import { extractWeidianItemId } from "@/lib/weidian-link";
 import { useWishlist } from "@/context/WishlistContext";
 import ControlButton from "@/components/ui/ControlButton";
@@ -61,6 +68,8 @@ type CatalogPanelProps = {
   inlineCategories?: boolean;
   /** Show a Cards | Sheet toggle (spreadsheet hub only). Cards stays the default. */
   enableSheetView?: boolean;
+  /** On mobile, put every filter in one Filter & Sort bottom sheet (always on with the sheet view). */
+  compactMobileFilters?: boolean;
 };
 
 type CatalogView = "cards" | "sheet";
@@ -198,7 +207,10 @@ export default function CatalogPanel({
   catalogSource,
   inlineCategories = false,
   enableSheetView = false,
+  compactMobileFilters: compactMobileFiltersProp = false,
 }: CatalogPanelProps) {
+  // Frozen pages (homepage, /litbuy-spreadsheet) keep the previous chip counts, counter and scroll behaviour.
+  const keepLegacy = basePath === "/" || basePath === "/litbuy-spreadsheet";
   const [view, setView] = useCatalogView(enableSheetView);
   const router = useRouter();
   const pathname = usePathname();
@@ -257,8 +269,8 @@ export default function CatalogPanel({
   const [minInput, setMinInput] = useState(minPrice);
   const [maxInput, setMaxInput] = useState(maxPrice);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  /** Spreadsheet hub only: on mobile all filters live in one Filter & Sort bottom sheet. */
-  const compactMobileFilters = enableSheetView;
+  /** On mobile all filters live in one Filter & Sort bottom sheet. */
+  const compactMobileFilters = enableSheetView || compactMobileFiltersProp;
   const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
@@ -313,8 +325,18 @@ export default function CatalogPanel({
   }, []);
 
   // Landed on catalog with ?q= / ?brand= (e.g. header search from another page).
+  /** Scroll position saved when a product was opened from this exact URL. */
+  const restoreScrollRef = useRef<RememberedCatalogScroll | null>(null);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (!keepLegacy) {
+      const remembered = takeRememberedCatalogScroll();
+      if (remembered !== null) {
+        restoreScrollRef.current = remembered;
+        return;
+      }
+    }
     const sp = new URLSearchParams(window.location.search);
     if (sp.get("q") || sp.get("brand")) {
       requestScrollToResults();
@@ -420,6 +442,13 @@ export default function CatalogPanel({
     scrollToCatalogResults();
   }, [scrollRequestId, catalogLoading, isPending, filterKey, paginated]);
 
+  useEffect(() => {
+    const top = restoreScrollRef.current;
+    if (top === null || catalogLoading || isPending || paginated.length === 0) return;
+    restoreScrollRef.current = null;
+    requestAnimationFrame(() => restoreCatalogScroll(top));
+  }, [catalogLoading, isPending, paginated]);
+
   function goToPage(nextPage: number) {
     const clamped = Math.max(1, Math.min(nextPage, totalPages));
     if (clamped === currentPage) return;
@@ -489,6 +518,33 @@ export default function CatalogPanel({
   }
 
   const topBrands = brands.slice(0, 18);
+
+  /**
+   * What each brand chip would show after a tap, given the other active filters (brand chips clear
+   * the search, so it is ignored). Category chips open another page that starts unfiltered, so they
+   * show that page's listed total. null = nothing narrows the brands, keep the totals.
+   */
+  const brandFacetCounts = useMemo(() => {
+    const narrowed = minPrice || maxPrice || qcOnly || savedOnly;
+    if (keepLegacy || inlineCategories || !narrowed) return null;
+    const base = filterProducts(products, {
+      search: "",
+      category: "",
+      brand: "",
+      minPrice,
+      maxPrice,
+      sort: "featured",
+      qcOnly,
+      savedOnly,
+      savedIds,
+    });
+    return new Map(
+      topBrands.map((item) => [
+        item.slug,
+        base.filter((product) => productMatchesBrand(product, item.slug)).length,
+      ])
+    );
+  }, [keepLegacy, inlineCategories, minPrice, maxPrice, qcOnly, savedOnly, savedIds, products, topBrands]);
   const onCategoryPage =
     pathname.startsWith("/category/") || pathname.startsWith("/categories/");
   const onFeaturedPage = pathname === "/trending" || pathname === "/latest";
@@ -509,7 +565,9 @@ export default function CatalogPanel({
         allHref={
           inlineCategories
             ? buildUrl(basePath, params, { category: "" })
-            : "/"
+            : keepLegacy
+              ? "/"
+              : "/categories"
         }
         allActive={
           inlineCategories
@@ -517,9 +575,11 @@ export default function CatalogPanel({
             : pathname === "/" && !onCategoryPage && !onFeaturedPage
         }
         onNavigate={navigate}
+        separateGroups={!keepLegacy}
         items={categories.map((item) => ({
           label: item.name,
-          count: item.count,
+          count: keepLegacy || inlineCategories ? item.count : (item.listedCount ?? item.count),
+          group: item.group,
           href: inlineCategories
             ? buildUrl(basePath, params, { category: item.slug })
             : item.href,
@@ -536,7 +596,7 @@ export default function CatalogPanel({
         onNavigate={navigate}
         items={topBrands.map((item) => ({
           label: item.name,
-          count: item.count,
+          count: brandFacetCounts ? (brandFacetCounts.get(item.slug) ?? 0) : item.count,
           href: buildUrl(basePath, params, { brand: item.slug, q: "" }),
           active: brand === item.slug,
         }))}
@@ -738,23 +798,69 @@ export default function CatalogPanel({
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="text-sm text-muted">
-            Showing{" "}
-            <span className="font-semibold text-foreground">
-              {paginated.length.toLocaleString()}
-            </span>{" "}
-            of{" "}
-            <span className="font-semibold text-foreground">
-              {filtered.length.toLocaleString()}
-            </span>{" "}
-            finds
-          </p>
+          {keepLegacy ? (
+            <p className="text-sm text-muted">
+              Showing{" "}
+              <span className="font-semibold text-foreground">
+                {paginated.length.toLocaleString()}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold text-foreground">
+                {filtered.length.toLocaleString()}
+              </span>{" "}
+              finds
+            </p>
+          ) : (
+            <p className="text-sm text-muted" aria-live="polite">
+              {filtered.length > 0 ? (
+                <>
+                  Showing{" "}
+                  <span className="font-semibold text-foreground">
+                    {((currentPage - 1) * PAGE_SIZE + 1).toLocaleString()}–
+                    {((currentPage - 1) * PAGE_SIZE + paginated.length).toLocaleString()}
+                  </span>{" "}
+                  of{" "}
+                  <span className="font-semibold text-foreground">
+                    {filtered.length.toLocaleString()}
+                  </span>{" "}
+                  finds
+                  {totalPages > 1 ? ` · Page ${currentPage} of ${totalPages}` : null}
+                </>
+              ) : (
+                "No finds match these filters"
+              )}
+              {activeFilterCount > 0 || search ? (
+                <>
+                  {" · "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMinInput("");
+                      setMaxInput("");
+                      navigate(basePath);
+                    }}
+                    className="font-bold text-accent hover:underline"
+                  >
+                    Clear filters
+                  </button>
+                </>
+              ) : null}
+            </p>
+          )}
           {enableSheetView ? (
             <ViewToggle view={view} onChange={setView} />
           ) : null}
         </div>
 
-        <div id="catalog-product-grid" className="catalog-product-grid mt-6 scroll-mt-24">
+        <div
+          id="catalog-product-grid"
+          className="catalog-product-grid mt-6 scroll-mt-24"
+          onClickCapture={(event) => {
+            if (keepLegacy) return;
+            const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/find/"]');
+            if (link) rememberCatalogScroll(link);
+          }}
+        >
           {catalogLoading ? (
             <ProductGridSkeleton count={8} />
           ) : isPending ? (
