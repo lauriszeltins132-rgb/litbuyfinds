@@ -109,57 +109,33 @@ export default function BuyWithAgentButton({
   );
 }
 
-export function BuyingAgentPanel({
-  product,
-  className = "",
-}: {
-  product: Product;
-  className?: string;
-}) {
+/** One line under the Buy button: which agent the link opens, and a way to change it. */
+export function AgentChoiceLine({ product }: { product: Product }) {
   const { agentId } = usePreferences();
   const { openAgentModal } = useAgentModal();
   const agent = getAgentById(agentId);
 
   return (
-    <div
-      className={`rounded-2xl border border-border bg-surface/40 px-4 py-3 ${className}`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <AgentLogo agentId={agentId} size="md" />
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
-              Buying agent
-            </p>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm font-bold text-foreground">
-              {agent.name}
-              {agent.recommended ? (
-                <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">
-                  Recommended
-                </span>
-              ) : null}
-            </p>
-            <p className="mt-1 text-xs text-muted">
-              LitBuy recommended — or choose OopBuy, Kakobuy, HipoBuy, ACBuy, or
-              MuleBuy.
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() =>
-            openAgentModal({
-              product,
-              redirectOnSelect: false,
-              title: "Change your preferred agent",
-            })
-          }
-          className="rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground hover:border-accent/40 hover:text-accent"
-        >
-          Change
-        </button>
-      </div>
-    </div>
+    <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
+      <AgentLogo agentId={agentId} size="xs" />
+      <span>
+        via <span className="font-bold text-foreground">{agent.name}</span>
+        {agent.recommended ? " · Recommended" : null}
+      </span>
+      <button
+        type="button"
+        onClick={() =>
+          openAgentModal({
+            product,
+            redirectOnSelect: false,
+            title: "Change your preferred agent",
+          })
+        }
+        className="inline-flex min-h-10 items-center px-1 font-bold text-accent underline-offset-2 hover:underline"
+      >
+        Change agent
+      </button>
+    </p>
   );
 }
 

@@ -26,7 +26,7 @@ import HowToBuySteps from "./HowToBuySteps";
 import ProductImage from "./ProductImage";
 import ProductAiActions from "./ai/ProductAiActions";
 import BuyWithAgentButton, {
-  BuyingAgentPanel,
+  AgentChoiceLine,
 } from "./agents/BuyWithAgentButton";
 import { safeHref } from "@/lib/security/url-policy";
 
@@ -76,7 +76,8 @@ export default function ProductDetailView({
       ([entry]) => {
         setShowStickyBuy(!entry.isIntersecting);
       },
-      { rootMargin: "0px", threshold: 0 }
+      // The Buy row counts as visible only once 60px of it is on screen, not a sliver.
+      { rootMargin: "0px 0px -60px 0px", threshold: 0 }
     );
 
     observer.observe(node);
@@ -155,8 +156,7 @@ export default function ProductDetailView({
   const purchaseActions = unavailable ? unavailableNotice : (
     <div className="product-purchase-actions flex flex-col gap-3">
       <ProductPurchaseSignals facts={facts} source={source.toUpperCase()} />
-      <BuyingAgentPanel product={product} />
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div ref={buySentinelRef} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {product.affiliate_link ? (
           <BuyWithAgentButton product={product} location="product_page" />
         ) : null}
@@ -169,6 +169,7 @@ export default function ProductDetailView({
           />
         ) : null}
       </div>
+      {product.affiliate_link ? <AgentChoiceLine product={product} /> : null}
     </div>
   );
 
@@ -245,7 +246,7 @@ export default function ProductDetailView({
 
               <div className="mt-4">{priceBlock}</div>
 
-              <div ref={buySentinelRef} className="mt-5">
+              <div className="mt-5">
                 {purchaseActions}
               </div>
 
