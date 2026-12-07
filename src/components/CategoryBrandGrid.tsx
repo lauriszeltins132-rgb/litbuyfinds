@@ -34,8 +34,8 @@ export default function CategoryBrandGrid({
                   {item.name}
                 </h2>
                 <p className="mt-1 text-sm text-muted">
-                  {item.count.toLocaleString()}{" "}
-                  {item.count === 1 ? "find" : "finds"}
+                  {(item.listedCount ?? item.count).toLocaleString()}{" "}
+                  {(item.listedCount ?? item.count) === 1 ? "find" : "finds"}
                 </p>
               </div>
               <span className="text-accent">→</span>
