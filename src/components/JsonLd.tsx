@@ -10,7 +10,7 @@ import {
   SITE_ENTITY_DESCRIPTION,
 } from "@/lib/brand-entity";
 import { getCategories } from "@/lib/products";
-import { getActualCatalogCount } from "@/lib/catalog-count";
+import { PUBLIC_LIVE_ITEMS } from "@/lib/catalog-count-public";
 import {
   CONTENT_TEAM_DESCRIPTION,
   CONTENT_TEAM_NAME,
@@ -82,7 +82,7 @@ export default function JsonLd() {
     {
       "@type": "ItemList",
       name: `${SITE_NAME} catalog`,
-      numberOfItems: getActualCatalogCount(),
+      numberOfItems: PUBLIC_LIVE_ITEMS,
       itemListElement: categories.slice(0, 12).map((category, index) => ({
         "@type": "ListItem",
         position: index + 1,
