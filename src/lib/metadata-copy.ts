@@ -143,7 +143,7 @@ export function buildCategoryMetaDescription(
   count: number
 ): string {
   return truncateMetaDescription(
-    `${count.toLocaleString()} rep ${name.toLowerCase()} finds in the LitBuy database — ${META_DISCOVERY_STACK}. Browse QC-linked listings with ${META_AGENTS}.`
+    `${count.toLocaleString()} rep ${name.toLowerCase()} finds in the LitBuy database — ${META_DISCOVERY_STACK}.`
   );
 }
 
