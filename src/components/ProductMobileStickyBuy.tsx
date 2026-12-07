@@ -2,6 +2,7 @@
 
 import type { Product } from "@/lib/types";
 import { formatProductPrice } from "@/lib/pricing";
+import { getAgentById } from "@/lib/agents";
 import { usePreferences } from "@/context/PreferencesContext";
 import BuyWithAgentButton from "@/components/agents/BuyWithAgentButton";
 
@@ -16,7 +17,8 @@ export default function ProductMobileStickyBuy({
   visible,
   displayName,
 }: ProductMobileStickyBuyProps) {
-  const { currency } = usePreferences();
+  const { currency, agentId } = usePreferences();
+  const agent = getAgentById(agentId);
 
   if (!product.affiliate_link) return null;
 
@@ -32,6 +34,7 @@ export default function ProductMobileStickyBuy({
           <p className="truncate text-xs font-bold text-foreground">{displayName}</p>
           <p className="text-sm font-black text-accent">
             {formatProductPrice(product.price, currency)}
+            <span className="ml-1.5 text-[11px] font-bold text-muted">via {agent.name}</span>
           </p>
         </div>
         <BuyWithAgentButton

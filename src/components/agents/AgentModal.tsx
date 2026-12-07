@@ -47,12 +47,11 @@ export default function AgentModal({
   function handleSelect(nextAgentId: AgentId) {
     setAgentId(nextAgentId);
 
-    if (product) {
+    // Only an opened product link is a buy click; changing the preferred agent is not.
+    const url = product && redirectOnSelect ? buildAgentProductUrl(product, nextAgentId) : null;
+    if (product && url) {
       trackProductContext("buy_click", product, "agent_modal");
-      const url = buildAgentProductUrl(product, nextAgentId);
-      if (redirectOnSelect && url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     onClose();
