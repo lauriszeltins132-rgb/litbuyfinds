@@ -147,13 +147,16 @@ export function getCategories(): CategoryInfo[] {
 
   for (const product of catalogProducts) {
     const existing = map.get(product.category_slug);
+    const listed = UNAVAILABLE_LISTING_IDS.has(product.id) ? 0 : 1;
     if (existing) {
       existing.count += 1;
+      existing.listedCount = (existing.listedCount ?? 0) + listed;
     } else {
       map.set(product.category_slug, {
         name: product.category,
         slug: product.category_slug,
         count: 1,
+        listedCount: listed,
         href:
           product.group === "featured"
             ? product.category_slug === "trending-now"

@@ -26,8 +26,10 @@ import {
 } from "@/lib/catalog-search-sync";
 import {
   rememberCatalogScroll,
+  restoreCatalogScroll,
   scrollToCatalogResults,
   takeRememberedCatalogScroll,
+  type RememberedCatalogScroll,
 } from "@/lib/scroll-to-catalog";
 import { extractWeidianItemId } from "@/lib/weidian-link";
 import { useWishlist } from "@/context/WishlistContext";
@@ -207,8 +209,8 @@ export default function CatalogPanel({
   enableSheetView = false,
   compactMobileFilters: compactMobileFiltersProp = false,
 }: CatalogPanelProps) {
-  // The homepage (frozen) keeps the previous chip counts, counter and scroll behaviour.
-  const isHomepage = basePath === "/";
+  // Frozen pages (homepage, /litbuy-spreadsheet) keep the previous chip counts, counter and scroll behaviour.
+  const keepLegacy = basePath === "/" || basePath === "/litbuy-spreadsheet";
   const [view, setView] = useCatalogView(enableSheetView);
   const router = useRouter();
   const pathname = usePathname();
@@ -324,11 +326,11 @@ export default function CatalogPanel({
 
   // Landed on catalog with ?q= / ?brand= (e.g. header search from another page).
   /** Scroll position saved when a product was opened from this exact URL. */
-  const restoreScrollRef = useRef<number | null>(null);
+  const restoreScrollRef = useRef<RememberedCatalogScroll | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!isHomepage) {
+    if (!keepLegacy) {
       const remembered = takeRememberedCatalogScroll();
       if (remembered !== null) {
         restoreScrollRef.current = remembered;
@@ -444,10 +446,7 @@ export default function CatalogPanel({
     const top = restoreScrollRef.current;
     if (top === null || catalogLoading || isPending || paginated.length === 0) return;
     restoreScrollRef.current = null;
-    const restore = () => window.scrollTo({ top, behavior: "instant" });
-    requestAnimationFrame(restore);
-    // The router may still scroll after its own transition; repeat once.
-    window.setTimeout(restore, 150);
+    requestAnimationFrame(() => restoreCatalogScroll(top));
   }, [catalogLoading, isPending, paginated]);
 
   function goToPage(nextPage: number) {
@@ -521,16 +520,16 @@ export default function CatalogPanel({
   const topBrands = brands.slice(0, 18);
 
   /**
-   * What each chip would show after a tap, given the other active filters. Brand chips clear the
-   * search, so their counts ignore it. Category chips that open another category page keep the
-   * page totals (that page starts unfiltered). null = no filter narrows them, keep the totals.
+   * What each brand chip would show after a tap, given the other active filters (brand chips clear
+   * the search, so it is ignored). Category chips open another page that starts unfiltered, so they
+   * show that page's listed total. null = nothing narrows the brands, keep the totals.
    */
   const brandFacetCounts = useMemo(() => {
-    const narrowed = (inlineCategories && category) || minPrice || maxPrice || qcOnly || savedOnly;
-    if (isHomepage || !narrowed) return null;
+    const narrowed = minPrice || maxPrice || qcOnly || savedOnly;
+    if (keepLegacy || inlineCategories || !narrowed) return null;
     const base = filterProducts(products, {
       search: "",
-      category: inlineCategories ? category : "",
+      category: "",
       brand: "",
       minPrice,
       maxPrice,
@@ -545,28 +544,7 @@ export default function CatalogPanel({
         base.filter((product) => productMatchesBrand(product, item.slug)).length,
       ])
     );
-  }, [isHomepage, inlineCategories, category, minPrice, maxPrice, qcOnly, savedOnly, savedIds, products, topBrands]);
-
-  const categoryFacetCounts = useMemo(() => {
-    const narrowed = search || brand || minPrice || maxPrice || qcOnly || savedOnly;
-    if (isHomepage || !inlineCategories || !narrowed) return null;
-    const base = filterProducts(products, {
-      search,
-      category: "",
-      brand,
-      minPrice,
-      maxPrice,
-      sort: "featured",
-      qcOnly,
-      savedOnly,
-      savedIds,
-    });
-    const counts = new Map<string, number>();
-    for (const product of base) {
-      counts.set(product.category_slug, (counts.get(product.category_slug) ?? 0) + 1);
-    }
-    return counts;
-  }, [isHomepage, inlineCategories, search, brand, minPrice, maxPrice, qcOnly, savedOnly, savedIds, products]);
+  }, [keepLegacy, inlineCategories, minPrice, maxPrice, qcOnly, savedOnly, savedIds, products, topBrands]);
   const onCategoryPage =
     pathname.startsWith("/category/") || pathname.startsWith("/categories/");
   const onFeaturedPage = pathname === "/trending" || pathname === "/latest";
@@ -587,7 +565,7 @@ export default function CatalogPanel({
         allHref={
           inlineCategories
             ? buildUrl(basePath, params, { category: "" })
-            : isHomepage
+            : keepLegacy
               ? "/"
               : "/categories"
         }
@@ -597,10 +575,10 @@ export default function CatalogPanel({
             : pathname === "/" && !onCategoryPage && !onFeaturedPage
         }
         onNavigate={navigate}
-        separateGroups={!isHomepage}
+        separateGroups={!keepLegacy}
         items={categories.map((item) => ({
           label: item.name,
-          count: categoryFacetCounts ? (categoryFacetCounts.get(item.slug) ?? 0) : item.count,
+          count: keepLegacy || inlineCategories ? item.count : (item.listedCount ?? item.count),
           group: item.group,
           href: inlineCategories
             ? buildUrl(basePath, params, { category: item.slug })
@@ -820,7 +798,7 @@ export default function CatalogPanel({
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          {isHomepage ? (
+          {keepLegacy ? (
             <p className="text-sm text-muted">
               Showing{" "}
               <span className="font-semibold text-foreground">
@@ -878,8 +856,9 @@ export default function CatalogPanel({
           id="catalog-product-grid"
           className="catalog-product-grid mt-6 scroll-mt-24"
           onClickCapture={(event) => {
-            if (isHomepage) return;
-            if ((event.target as HTMLElement).closest('a[href^="/find/"]')) rememberCatalogScroll();
+            if (keepLegacy) return;
+            const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/find/"]');
+            if (link) rememberCatalogScroll(link);
           }}
         >
           {catalogLoading ? (
