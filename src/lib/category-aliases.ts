@@ -79,7 +79,8 @@ export function resolveCategorySlug(slug: string): ResolvedCategory | null {
     slug,
     canonicalSlug: slug,
     name: category.name,
-    count: category.count,
+    // Listed products only, matching the grid (aliases already count listed products).
+    count: category.listedCount ?? category.count,
     products: getProductsByCategorySlug(slug),
     href: `/categories/${slug}`,
   };
