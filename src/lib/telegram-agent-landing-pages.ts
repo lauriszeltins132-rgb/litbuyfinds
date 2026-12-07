@@ -8,6 +8,7 @@ import {
   buildAgentTelegramSections,
 } from "./agent-resource-content";
 import { SOCIAL_LINKS } from "./constants";
+import { getAgentById } from "./agents";
 
 export type TelegramAgentLandingConfig = {
   slug: string;
@@ -19,6 +20,8 @@ export type TelegramAgentLandingConfig = {
   intro: string;
   ctaLabel: string;
   telegramUrl: string;
+  signupUrl?: string;
+  signupLabel?: string;
   keywords: string[];
   sections: StaticPageSection[];
   faqs: { question: string; answer: string }[];
@@ -74,6 +77,13 @@ function buildResourceAgentConfig(
     intro: buildAgentTelegramIntro(agent),
     ctaLabel: `Join ${agent.name} Telegram`,
     telegramUrl: SOCIAL_LINKS.telegram,
+    // Only BoonBuy has our referral code among resource agents.
+    ...(agent.slug === "boonbuy"
+      ? {
+          signupUrl: getAgentById("boonbuy").signupUrl,
+          signupLabel: "Register on BoonBuy (invite code JOINUP)",
+        }
+      : {}),
     keywords: meta.keywords,
     sections: buildAgentTelegramSections(agent),
     faqs: buildAgentTelegramFaqs(agent),

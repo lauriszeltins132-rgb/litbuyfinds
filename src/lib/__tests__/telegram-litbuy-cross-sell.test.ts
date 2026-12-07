@@ -24,3 +24,13 @@ test("cross-sell links point to the converter and the LitBuy sign-up page", () =
     ["/guides/how-to-use-litbuy-agent-links", "/litbuy-coupons"]
   );
 });
+
+test("only /telegram-boonbuy gets the JOINUP sign-up CTA", () => {
+  assert.match(
+    getTelegramAgentLandingPage("telegram-boonbuy")!.signupUrl!,
+    /boonbuy\.com\/register\?inviteCode=JOINUP$/
+  );
+  for (const slug of ["telegram-litbuy", "telegram-kakobuy", "telegram-usfans"]) {
+    assert.equal(getTelegramAgentLandingPage(slug)!.signupUrl, undefined, slug);
+  }
+});

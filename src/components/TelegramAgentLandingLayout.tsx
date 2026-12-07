@@ -68,6 +68,18 @@ export default function TelegramAgentLandingLayout({
               >
                 {config.ctaLabel}
               </a>
+              {config.signupUrl ? (
+                <p className="mt-4">
+                  <a
+                    href={config.signupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-sm font-black text-background transition-transform hover:scale-[1.02] hover:bg-accent-hover"
+                  >
+                    {config.signupLabel}
+                  </a>
+                </p>
+              ) : null}
             </div>
           </section>
 

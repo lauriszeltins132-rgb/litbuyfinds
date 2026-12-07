@@ -6,5 +6,11 @@
   { "source": "/best-boonbuy-coupons", "destination": "/boonbuy-coupon-code", "permanent": true },
   { "source": "/boonbuy-coupons-2026", "destination": "/boonbuy-coupon-code", "permanent": true },
   { "source": "/boonbuy-spreadsheet-2026", "destination": "/boonbuy-spreadsheet", "permanent": true },
-  { "source": "/best-boonbuy-spreadsheet", "destination": "/boonbuy-spreadsheet", "permanent": true }
+  { "source": "/best-boonbuy-spreadsheet", "destination": "/boonbuy-spreadsheet", "permanent": true },
+  { "source": "/usfans-coupons", "destination": "/usfans-spreadsheet", "permanent": true },
+  { "source": "/best-usfans-coupons", "destination": "/usfans-spreadsheet", "permanent": true },
+  { "source": "/usfans-coupons-2026", "destination": "/usfans-spreadsheet", "permanent": true },
+  { "source": "/gtbuy-coupons", "destination": "/gtbuy-spreadsheet", "permanent": true },
+  { "source": "/best-gtbuy-coupons", "destination": "/gtbuy-spreadsheet", "permanent": true },
+  { "source": "/gtbuy-coupons-2026", "destination": "/gtbuy-spreadsheet", "permanent": true }
 ]
