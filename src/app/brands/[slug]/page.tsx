@@ -108,28 +108,32 @@ export default async function BrandLandingPage({ params }: BrandPageProps) {
         </div>
       </section>
 
-      <BrandStats brandName={brand.name} rails={rails} />
-
-      <BrandProductRails brandSlug={slug} brandName={brand.name} rails={rails} />
-
-      <section className="px-4 pb-2 sm:px-6">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-xl font-black">Browse all {brand.name} finds</h2>
-          <p className="mt-1 text-sm text-muted">
-            Filter by category and price in the full catalog below.
-          </p>
+      {/* Phones show the grid first; HTML order (rails, links) stays for crawlers. */}
+      <div className="flex flex-col">
+        <div className="order-last sm:order-none">
+          <BrandStats brandName={brand.name} rails={rails} />
+          <BrandProductRails brandSlug={slug} brandName={brand.name} rails={rails} />
         </div>
-      </section>
 
-      <Suspense fallback={<div className="py-24 text-center text-muted">Loading...</div>}>
-        <CatalogPanel
-          products={products}
-          categories={getCategories()}
-          brands={getBrandsFromProducts(allProducts)}
-          basePath={pagePath}
-          compactMobileFilters
-        />
-      </Suspense>
+        <section className="px-4 pb-2 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-xl font-black">Browse all {brand.name} finds</h2>
+            <p className="mt-1 text-sm text-muted">
+              Filter by category and price in the full catalog below.
+            </p>
+          </div>
+        </section>
+
+        <Suspense fallback={<div className="py-24 text-center text-muted">Loading...</div>}>
+          <CatalogPanel
+            products={products}
+            categories={getCategories()}
+            brands={getBrandsFromProducts(allProducts)}
+            basePath={pagePath}
+            compactMobileFilters
+          />
+        </Suspense>
+      </div>
 
       <CrawlIndex basePath={pagePath} name={brand.name} products={products} />
 
