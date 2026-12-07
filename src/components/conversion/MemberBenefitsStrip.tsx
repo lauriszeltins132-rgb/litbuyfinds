@@ -3,7 +3,7 @@ import GuestVsMemberTable from "@/components/conversion/GuestVsMemberTable";
 import { REGISTER_MODAL_CTA_LABEL } from "@/lib/constants";
 
 const BENEFITS = [
-  { title: "Unlock QC Photos", body: "Review warehouse photos before you ship." },
+  { title: "Warehouse QC Photos", body: "See photos of your own order before it ships." },
   { title: "Unlock Verified Links", body: "Buy through tested LitBuy product pages." },
   { title: "Track Orders", body: "Follow your haul from buy to delivery." },
   { title: "Save Hauls", body: "Keep finds and orders in one account." },
@@ -28,7 +28,7 @@ export default function MemberBenefitsStrip({
             LitBuy member benefits
           </p>
           <h3 className="mt-1 text-lg font-black text-foreground sm:text-xl">
-            Unlock QC photos, verified links &amp; order tracking
+            Warehouse QC photos, verified links &amp; order tracking
           </h3>
         </div>
         <RegisterLink

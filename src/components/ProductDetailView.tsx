@@ -163,7 +163,6 @@ export default function ProductDetailView({
         {qcHref ? (
           <QcAccessGate
             qcLink={qcHref}
-            productName={facts.displayName}
             onTrackQc={() =>
               trackProductContext("qc_click", product, "product_page")
             }

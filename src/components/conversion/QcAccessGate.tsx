@@ -7,13 +7,11 @@ import { safeHref } from "@/lib/security/url-policy";
 
 type QcAccessGateProps = {
   qcLink: string;
-  productName: string;
   onTrackQc: () => void;
 };
 
 export default function QcAccessGate({
   qcLink,
-  productName,
   onTrackQc,
 }: QcAccessGateProps) {
   const [open, setOpen] = useState(false);
@@ -53,10 +51,10 @@ export default function QcAccessGate({
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
               QC access
             </p>
-            <h3 className="mt-2 text-lg font-black">Register to unlock full QC references</h3>
+            <h3 className="mt-2 text-lg font-black">QC photos for this find</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              LitBuy members get warehouse QC photos, order tracking, and verified
-              buy links for {productName}.
+              This listing&apos;s QC link opens below. With a free LitBuy account you also get
+              warehouse QC photos of your own order, order tracking and verified buy links.
             </p>
             <div className="mt-4 space-y-2">
               <RegisterLink
@@ -71,7 +69,7 @@ export default function QcAccessGate({
                 onClick={continueToQc}
                 className="inline-flex w-full items-center justify-center rounded-full border border-border px-4 py-3 text-sm font-bold text-foreground hover:border-accent/40"
               >
-                Continue to QC preview
+                Open QC photos
               </button>
             </div>
           </div>
