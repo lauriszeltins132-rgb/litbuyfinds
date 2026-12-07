@@ -38,6 +38,8 @@ export type ConversionPayload = {
   destination?: string;
   /** Anonymous per-tab session id (coupon funnel only). */
   sessionId?: string;
+  /** First buy/QC tap on this product in this tab session (de-duplicated signal). */
+  first?: boolean;
 };
 
 function cleanPayload(payload: ConversionPayload) {
@@ -86,7 +88,19 @@ export function trackProductContext(
     productName: product.product_name,
     brand: extractBrand(product.product_name) ?? undefined,
     category: product.category,
+    first: firstTapThisSession(`${event}-${product.id}`) || undefined,
   });
+}
+
+/** True the first time a key is seen in this tab session; false when storage is unavailable. */
+function firstTapThisSession(key: string): boolean {
+  try {
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, "1");
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function trackRegisterClick(location: string) {

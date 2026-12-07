@@ -15,6 +15,8 @@ type AgentModalOptions = {
   /** Redirect to the agent purchase URL after selection (default: true when product set) */
   redirectOnSelect?: boolean;
   title?: string;
+  /** Where the Buy tap that opened the picker happened, for the buy_click placement. */
+  location?: string;
 };
 
 type AgentModalContextValue = {
@@ -58,6 +60,7 @@ export function AgentModalProvider({
           options.redirectOnSelect ?? Boolean(options.product)
         }
         title={options.title}
+        location={options.location}
       />
     </AgentModalContext.Provider>
   );

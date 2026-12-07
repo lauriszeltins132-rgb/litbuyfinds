@@ -98,6 +98,7 @@ export async function POST(request: Request) {
     "variant",
     "destination",
     "sessionId",
+    "first",
     "ts",
   ]);
   for (const key of Object.keys(record)) {
@@ -123,7 +124,9 @@ export async function POST(request: Request) {
     // Runs after the response is sent; a Redis failure never affects the visitor.
     // broken_image is debug-only: kept in memory, not worth Redis commands.
     if (clean.event !== "broken_image") {
-      after(() => persistEvent({ ...clean, sessionId: clip(record.sessionId, 64) }));
+      after(() =>
+        persistEvent({ ...clean, sessionId: clip(record.sessionId, 64), first: record.first === true })
+      );
     }
     return Response.json({ ok: true });
   } catch {

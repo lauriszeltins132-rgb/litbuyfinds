@@ -18,6 +18,7 @@ type AgentModalProps = {
   product?: Product;
   redirectOnSelect?: boolean;
   title?: string;
+  location?: string;
 };
 
 export default function AgentModal({
@@ -26,6 +27,7 @@ export default function AgentModal({
   product,
   redirectOnSelect = false,
   title = "Choose your preferred agent",
+  location = "agent_modal",
 }: AgentModalProps) {
   const { agentId, setAgentId } = usePreferences();
 
@@ -50,7 +52,7 @@ export default function AgentModal({
     // Only an opened product link is a buy click; changing the preferred agent is not.
     const url = product && redirectOnSelect ? buildAgentProductUrl(product, nextAgentId) : null;
     if (product && url) {
-      trackProductContext("buy_click", product, "agent_modal");
+      trackProductContext("buy_click", product, location);
       window.open(url, "_blank", "noopener,noreferrer");
     }
 

@@ -5,9 +5,20 @@ import { couponPlacement, type EventBody } from "./analytics-store";
  * in-memory store. Write-only for now: nothing on the site reads these keys yet, so
  * product ordering and /stats are unchanged. Without the env vars this is a no-op.
  */
-export type DurableEventBody = EventBody & { sessionId?: string };
+export type DurableEventBody = EventBody & { sessionId?: string; first?: boolean };
 
 const DAY_TTL_SECONDS = 400 * 24 * 60 * 60;
+
+/** Buy/QC click locations the site sends; anything else is stored as "other" (bounded hash). */
+const CLICK_LOCATIONS = new Set([
+  "product_page",
+  "product_sticky",
+  "product_card",
+  "product_modal",
+  "daily_drop",
+  "agent_modal",
+  "spreadsheet_sheet",
+]);
 
 const TOTAL_FIELD: Partial<Record<EventBody["event"], string>> = {
   page_view: "pageViews",
@@ -57,11 +68,17 @@ export function eventToCommands(body: DurableEventBody, now = new Date()): strin
   daily("HINCRBY", d("ev"), body.event, "1");
 
   if ((body.event === "buy_click" || body.event === "qc_click") && body.productId) {
-    daily("HINCRBY", d(body.event === "buy_click" ? "buy" : "qc"), body.productId, "1");
+    const kind = body.event === "buy_click" ? "buy" : "qc";
+    daily("HINCRBY", d(kind), body.productId, "1");
     if (body.productName) {
       commands.push(["HSETNX", "a:prod", body.productId, `${body.productName}|${body.brand ?? ""}`]);
     }
     if (body.brand) daily("HINCRBY", d("brand"), body.brand, "1");
+    // Where the click happened (product page, sticky bar, card, spreadsheet, agent picker).
+    const where = body.location && CLICK_LOCATIONS.has(body.location) ? body.location : "other";
+    daily("HINCRBY", d("loc"), `${kind}:${where}`, "1");
+    // First tap on this product in the visitor's tab session: the de-duplicated signal.
+    if (body.first) daily("HINCRBY", d(`${kind}1`), body.productId, "1");
   }
 
   const placement = placementFor(body);

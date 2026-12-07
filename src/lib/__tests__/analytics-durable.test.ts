@@ -5,9 +5,9 @@ import { eventToCommands } from "../analytics-durable";
 const now = new Date("2026-12-02T10:00:00Z");
 const TTL = String(400 * 24 * 60 * 60);
 
-test("buy_click: total, daily event, product, brand, expiry", () => {
+test("buy_click: total, daily event, product, brand, location, expiry", () => {
   const cmds = eventToCommands(
-    { event: "buy_click", productId: "3786", productName: "Nike Tee", brand: "Nike", location: "card" },
+    { event: "buy_click", productId: "3786", productName: "Nike Tee", brand: "Nike", location: "product_card" },
     now
   );
   assert.deepEqual(cmds, [
@@ -16,10 +16,24 @@ test("buy_click: total, daily event, product, brand, expiry", () => {
     ["HINCRBY", "a:d:2026-12-02:buy", "3786", "1"],
     ["HSETNX", "a:prod", "3786", "Nike Tee|Nike"],
     ["HINCRBY", "a:d:2026-12-02:brand", "Nike", "1"],
+    ["HINCRBY", "a:d:2026-12-02:loc", "buy:product_card", "1"],
     ["EXPIRE", "a:d:2026-12-02:ev", TTL],
     ["EXPIRE", "a:d:2026-12-02:buy", TTL],
     ["EXPIRE", "a:d:2026-12-02:brand", TTL],
+    ["EXPIRE", "a:d:2026-12-02:loc", TTL],
   ]);
+});
+
+test("first QC tap in a session is also counted in the de-duplicated hash; repeats are not", () => {
+  const first = eventToCommands({ event: "qc_click", productId: "980", location: "product_page", first: true }, now);
+  assert.deepEqual(first.filter((c) => c[0] === "HINCRBY").slice(1), [
+    ["HINCRBY", "a:d:2026-12-02:ev", "qc_click", "1"],
+    ["HINCRBY", "a:d:2026-12-02:qc", "980", "1"],
+    ["HINCRBY", "a:d:2026-12-02:loc", "qc:product_page", "1"],
+    ["HINCRBY", "a:d:2026-12-02:qc1", "980", "1"],
+  ]);
+  const repeat = eventToCommands({ event: "qc_click", productId: "980", location: "product_page" }, now);
+  assert.ok(!repeat.some((c) => c[1] === "a:d:2026-12-02:qc1"));
 });
 
 test("coupon click: same placement key as the in-memory store, plus unique session", () => {
@@ -40,4 +54,13 @@ test("events without totals or placements only bump the daily event count", () =
     ["HINCRBY", "a:d:2026-12-02:ev", "search_submit", "1"],
     ["EXPIRE", "a:d:2026-12-02:ev", TTL],
   ]);
+});
+
+test("unknown or missing click locations collapse into one bounded 'other' field", () => {
+  const loc = (location?: string) =>
+    eventToCommands({ event: "buy_click", productId: "980", location }, now).find((c) => c[1] === "a:d:2026-12-02:loc");
+  assert.deepEqual(loc("product_sticky"), ["HINCRBY", "a:d:2026-12-02:loc", "buy:product_sticky", "1"]);
+  assert.deepEqual(loc("x".repeat(80)), ["HINCRBY", "a:d:2026-12-02:loc", "buy:other", "1"]);
+  assert.deepEqual(loc("product_page:evil"), ["HINCRBY", "a:d:2026-12-02:loc", "buy:other", "1"]);
+  assert.deepEqual(loc(undefined), ["HINCRBY", "a:d:2026-12-02:loc", "buy:other", "1"]);
 });
