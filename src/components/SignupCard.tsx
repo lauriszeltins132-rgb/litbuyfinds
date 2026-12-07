@@ -73,7 +73,7 @@ export default function SignupCard({
               Why LitBuy
             </p>
             <h2 className="mt-2 text-xl font-black sm:text-2xl">
-              Unlock QC, tracking &amp; verified links
+              Warehouse QC, tracking &amp; verified links
             </h2>
             <div className="mt-4">{benefitList}</div>
           </div>
