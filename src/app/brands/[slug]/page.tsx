@@ -127,6 +127,7 @@ export default async function BrandLandingPage({ params }: BrandPageProps) {
           categories={getCategories()}
           brands={getBrandsFromProducts(allProducts)}
           basePath={pagePath}
+          compactMobileFilters
         />
       </Suspense>
 
