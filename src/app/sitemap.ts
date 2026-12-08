@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { CATEGORY_ALIAS_SLUGS } from "@/lib/category-aliases";
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { getBrandsFromProducts } from "@/lib/brands";
 import { getCategories, getAllProducts, isNoindexListing } from "@/lib/products";
@@ -286,14 +285,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       });
     }
-  }
-
-  for (const slug of CATEGORY_ALIAS_SLUGS) {
-    routes.push({
-      url: `${SITE_URL}/categories/${slug}`,
-      changeFrequency: "weekly",
-      priority: 0.82,
-    });
   }
 
   for (const brand of brands) {
