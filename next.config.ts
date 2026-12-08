@@ -71,7 +71,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/guides/litbuy-spreadsheet-guide",
-        destination: "/guides/litbuy-spreadsheet",
+        destination: "/litbuy-spreadsheet",
         permanent: true,
       },
       {

@@ -61,6 +61,7 @@ const SITEMAP_EXCLUDED_GUIDE_SLUGS = new Set([
   "what-are-qc-photos",
   "how-to-save-money-on-shipping",
   "litbuy-spreadsheet",
+  "litbuy-spreadsheet-guide",
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
