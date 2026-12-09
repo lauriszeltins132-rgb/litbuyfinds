@@ -15,6 +15,8 @@ import {
   LITBUY_OFFER_CHECK,
   getLitbuyCheckLine,
   getLitbuyCouponRows,
+  getLitbuyFixedCouponTotal,
+  getLitbuyQualifyBands,
   getLitbuyCouponsFaqs,
   getLitbuyCouponsLastUpdated,
   getLitbuyCouponsTrustSignals,
@@ -28,6 +30,8 @@ import {
 export default function LitbuyCouponsPage() {
   const verifiedDate = getLitbuyCouponsLastUpdated();
   const checkLine = getLitbuyCheckLine();
+  const packTotal = getLitbuyFixedCouponTotal();
+  const qualifyBands = getLitbuyQualifyBands();
   const check = LITBUY_OFFER_CHECK;
   const couponRows = getLitbuyCouponRows();
   const faqs = getLitbuyCouponsFaqs();
@@ -243,8 +247,19 @@ export default function LitbuyCouponsPage() {
               We do not list a blanket free-shipping coupon, and there is no
               verified offer that makes every parcel free. The current new-user
               offer we can confirm is up to 40% off eligible international
-              shipping, plus a welcome coupon pack of up to{" "}
-              {LITBUY_COUPONS_OFFER.welcomePack} on eligible new accounts.
+              shipping. There is also a welcome coupon pack of up to{" "}
+              {LITBUY_COUPONS_OFFER.welcomePack} on eligible new accounts, which we
+              haven&apos;t fully verified.
+              {check.pack.length > 0 ? (
+                <>
+                  {" "}
+                  See the{" "}
+                  <a href="#coupon-pack" className="font-semibold text-accent hover:underline">
+                    breakdown below
+                  </a>
+                  .
+                </>
+              ) : null}
             </p>
             <p className="mt-3 text-base leading-relaxed text-muted">
               What you pay to ship still depends on the parcel and the shipping
@@ -284,9 +299,9 @@ export default function LitbuyCouponsPage() {
               plus{" "}
               <strong className="text-foreground">40% off international shipping</strong>.{" "}
               {verifiedDate
-                ? check.accountConfirmedNewWithSmks
-                  ? `This is the referral offer we last verified on ${verifiedDate}, not a third-party code generator.`
-                  : `This is the referral offer whose coupon wallet we last checked on ${verifiedDate}, not a third-party code generator.`
+                ? `This is the referral offer whose coupon wallet we last checked on ${verifiedDate}, not a third-party code generator.${
+                    check.pack.length > 0 ? " The breakdown below shows what we confirmed." : ""
+                  }`
                 : "This is our referral offer, not a third-party code generator."}
             </p>
             <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/5 p-5">
@@ -317,15 +332,15 @@ export default function LitbuyCouponsPage() {
 
           {/* Verified coupon breakdown — renders only from a recorded check */}
           {verifiedDate && check.pack.length > 0 ? (
-            <section className="mt-12">
+            <section id="coupon-pack" className="mt-12">
               <h2 className="text-xl font-black text-foreground">
-                What&apos;s inside the LitBuy new-user coupon pack
+                What&apos;s inside the new-user coupon pack
               </h2>
               {check.packIntro ? (
                 <p className="mt-3 text-base leading-relaxed text-muted">{check.packIntro}</p>
               ) : null}
               <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
-                <table className="w-full min-w-[480px] text-left text-sm">
+                <table className="w-full min-w-[560px] text-left text-sm">
                   <caption className="px-4 pt-3 text-left text-xs font-bold uppercase tracking-wide text-muted">
                     Coupons in the wallet ({verifiedDate}
                     {check.currency ? `, ${check.currency}` : ""})
@@ -336,6 +351,7 @@ export default function LitbuyCouponsPage() {
                       <th className="px-4 py-3 font-bold text-foreground">Qty</th>
                       <th className="px-4 py-3 font-bold text-foreground">Minimum shipping fee</th>
                       <th className="px-4 py-3 font-bold text-foreground">Valid until (UTC+8)</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Date visible in screenshot</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -345,14 +361,16 @@ export default function LitbuyCouponsPage() {
                         <td className="px-4 py-3 text-muted">{row.qty}</td>
                         <td className="px-4 py-3 text-muted">{row.minimum}</td>
                         <td className="px-4 py-3 text-muted">{row.validity}</td>
+                        <td className="px-4 py-3 text-muted">{row.dateVisible}</td>
                       </tr>
                     ))}
-                    {check.packTotal ? (
+                    {packTotal ? (
                       <tr className="bg-surface/40 font-bold text-foreground">
                         <td className="px-4 py-3">Fixed coupons seen</td>
-                        <td className="px-4 py-3">{check.packTotal.qty}</td>
+                        <td className="px-4 py-3">{packTotal.qty}</td>
                         <td className="px-4 py-3" />
-                        <td className="px-4 py-3">Total {check.packTotal.total}</td>
+                        <td className="px-4 py-3">Total {packTotal.total}</td>
+                        <td className="px-4 py-3" />
                       </tr>
                     ) : null}
                   </tbody>
@@ -361,24 +379,37 @@ export default function LitbuyCouponsPage() {
               {check.packFootnotes.length > 0 ? (
                 <ul className="mt-3 space-y-1 text-xs leading-relaxed text-muted">
                   {check.packFootnotes.map((note) => (
-                    <li key={note}>{note}</li>
+                    <li key={note.text}>
+                      {note.lead ? <strong className="text-foreground">{note.lead} </strong> : null}
+                      {note.text}
+                    </li>
                   ))}
                 </ul>
               ) : null}
               {check.walletImages.length > 0 ? (
                 <figure className="mt-5">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <p className="text-xs font-semibold text-muted sm:hidden" aria-hidden>
+                    Swipe to see all {check.walletImages.length} screenshots →
+                  </p>
+                  <div className="-mx-4 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
                     {check.walletImages.map((img, i) => (
-                      // eslint-disable-next-line @next/next/no-img-element -- static proof screenshots with fixed size
-                      <img
+                      <a
                         key={img.src}
-                        src={img.src}
-                        width={img.width}
-                        height={img.height}
-                        loading="lazy"
-                        alt={`LitBuy wallet, shipping coupons, screenshot ${i + 1} of ${check.walletImages.length}, ${verifiedDate}`}
-                        className="h-auto w-full rounded-2xl border border-border"
-                      />
+                        href={img.src}
+                        aria-label={`Open screenshot ${i + 1} of ${check.walletImages.length} at full size`}
+                        className="w-[72vw] max-w-[280px] shrink-0 snap-start sm:w-auto"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static proof screenshots with fixed size */}
+                        <img
+                          src={img.src}
+                          width={img.width}
+                          height={img.height}
+                          loading="lazy"
+                          decoding="async"
+                          alt={img.alt}
+                          className="h-auto w-full rounded-2xl border border-border"
+                        />
+                      </a>
                     ))}
                   </div>
                   {check.galleryCaption ? (
@@ -386,30 +417,36 @@ export default function LitbuyCouponsPage() {
                   ) : null}
                 </figure>
               ) : null}
-              {check.qualify.length > 0 ? (
-                <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
-                  <table className="w-full min-w-[480px] text-left text-sm">
-                    <caption className="px-4 pt-3 text-left text-xs font-bold uppercase tracking-wide text-muted">
-                      Which coupons your parcel qualifies for
-                    </caption>
-                    <thead>
-                      <tr className="border-b border-border bg-surface/40">
-                        <th className="px-4 py-3 font-bold text-foreground">Your shipping fee</th>
-                        <th className="px-4 py-3 font-bold text-foreground">Fixed coupons whose minimum you meet</th>
-                        <th className="px-4 py-3 font-bold text-foreground">Largest of them</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {check.qualify.map((row) => (
-                        <tr key={row.fee} className="border-b border-border/60 last:border-0">
-                          <td className="px-4 py-3 text-foreground">{row.fee}</td>
-                          <td className="px-4 py-3 text-muted">{row.coupons}</td>
-                          <td className="px-4 py-3 text-muted">{row.largest}</td>
+              {qualifyBands.length > 0 ? (
+                <>
+                  <h3 className="mt-8 text-base font-black text-foreground">
+                    Which fixed coupon your shipping fee qualifies for
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    A coupon qualifies when your shipping fee is at least its minimum. All fixed
+                    coupons with a lower minimum qualify too.
+                  </p>
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-border">
+                    <table className="w-full min-w-[480px] text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-border bg-surface/40">
+                          <th className="px-4 py-3 font-bold text-foreground">Your shipping fee</th>
+                          <th className="px-4 py-3 font-bold text-foreground">Highest fixed coupon you qualify for</th>
+                          <th className="px-4 py-3 font-bold text-foreground">40% of this fee, before any cap (rounded to the cent)</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {qualifyBands.map((row) => (
+                          <tr key={row.fee} className="border-b border-border/60 last:border-0">
+                            <td className="px-4 py-3 text-foreground">{row.fee}</td>
+                            <td className="px-4 py-3 text-muted">{row.highest}</td>
+                            <td className="px-4 py-3 text-muted">{row.fortyPercent}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               ) : null}
               {check.qualifyNote ? (
                 <p className="mt-3 text-sm leading-relaxed text-muted">{check.qualifyNote}</p>
@@ -499,7 +536,7 @@ export default function LitbuyCouponsPage() {
           {/* Redemption instructions */}
           <section className="mt-12">
             <h2 className="text-xl font-black text-foreground">
-              Using your LitBuy coupon at checkout
+              Using a coupon at checkout
             </h2>
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
               <li>
@@ -533,7 +570,7 @@ export default function LitbuyCouponsPage() {
           {/* Troubleshooting */}
           <section className="mt-12">
             <h2 className="text-xl font-black text-foreground">
-              Why isn&apos;t my LitBuy coupon showing?
+              Why isn&apos;t my coupon showing?
             </h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
               {check.existingAccountRule ? (
