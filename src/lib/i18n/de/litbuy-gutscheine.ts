@@ -96,10 +96,10 @@ export const DE_OFFER_CARD = {
   copy: "Kopieren",
   copied: "Kopiert!",
   copiedAnnouncement: `Code ${CODE} kopiert`,
-  claim: `${PCT_COUPON} sichern →`,
+  claim: `${PCT} Versandrabatt sichern →`,
   stickyText: `${PCT} auf den Versand`,
-  stickyClaim: `${PCT_COUPON} sichern`,
-  underCta: ["Kostenlos registrieren.", "Der Code ist über den Link schon eingetragen."] as const,
+  stickyClaim: `${PCT} Versandrabatt sichern`,
+  underCta: "Der Code ist über den Link schon eingetragen.",
   other:
     FIXED && COUNT
       ? {
@@ -148,7 +148,7 @@ export const DE_PACK = {
 // NO-500 BLOCK START: the only place the 500-dollar figure may appear in src (no-500-claims.test.ts).
 export const DE_NO_500 = {
   heading: "Warum wir nicht von „500 $ Gutscheinen“ sprechen",
-  body: `Viele deutsche Seiten werben mit einem Gutscheinpaket über 500 $. LitBuys eigenes Neukunden-Angebot nennt ${COUNT} Versandgutscheine inklusive ${PCT} auf den Versand, aber keinen Gesamtwert. In unserem Test-Konto waren die sichtbaren festen Gutscheine zusammen ${FIXED_TOTAL} wert, und jeder davon gilt erst ab einem Mindestbetrag für den Versand. Für ein normales Paket zählt fast immer der ${PCT_COUPON}.`,
+  body: `Im Netz findest du Angaben zu einem Gutscheinpaket über 500 $. LitBuys eigenes Neukunden-Angebot nennt ${COUNT} Versandgutscheine inklusive ${PCT} auf den Versand, aber keinen Gesamtwert. In unserem Test-Konto waren die sichtbaren festen Gutscheine zusammen ${FIXED_TOTAL} wert, und jeder davon gilt erst ab einem Mindestbetrag für den Versand. Welcher Gutschein bei deinem Paket mehr spart, zeigt die Tabelle im nächsten Abschnitt.`,
   faq: {
     question: "Bekomme ich wirklich Gutscheine über 500 $?",
     answer: `Eine Summe von 500 $ haben wir auf LitBuys Seite nicht gefunden. Die ${FIXED_QTY} sichtbaren festen Gutscheine in unserem Konto ergaben ${FIXED_TOTAL}, dazu kamen der ${PCT_COUPON}${OTHER ? " und ein weiterer Gutschein" : ""}.`,

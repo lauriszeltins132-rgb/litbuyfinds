@@ -40,11 +40,7 @@ const OFFER_COPY: CouponOfferCopy = {
   claim: card.claim,
   stickyText: card.stickyText,
   stickyClaim: card.stickyClaim,
-  underCta: (
-    <>
-      {card.underCta[0]} <strong className="text-foreground">{card.underCta[1]}</strong>
-    </>
-  ),
+  underCta: <strong className="text-foreground">{card.underCta}</strong>,
   other: card.other ? (
     <>
       <strong className="text-foreground">{card.other.lead}</strong> {card.other.text}{" "}

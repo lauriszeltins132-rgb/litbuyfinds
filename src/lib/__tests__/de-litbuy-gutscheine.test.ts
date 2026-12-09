@@ -6,6 +6,8 @@ import {
   DE_FAQS,
   DE_GUTSCHEINE_METADATA,
   DE_GUTSCHEINE_PATH,
+  DE_NO_500,
+  DE_OFFER_CARD,
   DE_PACK,
   DE_WALLET_ALTS,
 } from "../i18n/de/litbuy-gutscheine";
@@ -90,4 +92,12 @@ test("sitemap lists the German page once, dated by the offer check, without href
   assert.equal(entries.length, 1);
   assert.equal(entries[0].lastModified, LITBUY_OFFER_CHECK.verifiedIso);
   assert.equal("alternates" in entries[0], false);
+});
+
+test("no unverified claims: no 'better' verdict while the 40 % cap is unknown, no 'free' sign-up, no competitor generalisation", () => {
+  const text = JSON.stringify([DE_NO_500, DE_OFFER_CARD]);
+  assert.ok(!/fast immer|meistens besser|lohnt sich immer/i.test(text));
+  assert.ok(!/kostenlos|gratis/i.test(text));
+  assert.ok(!/Viele deutsche Seiten/.test(text));
+  assert.equal(DE_OFFER_CARD.claim, "40\u00a0% Versandrabatt sichern →");
 });
