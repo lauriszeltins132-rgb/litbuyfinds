@@ -17,8 +17,8 @@ const CLAIM_LABEL = `Claim Your ${SHIPPING_PERCENT} Coupon`;
 const FIXED = getLitbuyFixedCouponTotal();
 const COUNT = LITBUY_OFFER_CHECK.walletCount;
 
-/** Bottom dock plus the LitBuy AI button. A claim control in this band is covered. */
-const MOBILE_OBSTRUCTION_PX = 176;
+/** Bottom dock only: the LitBuy AI button is hidden while the hero claim button is on screen. */
+const MOBILE_OBSTRUCTION_PX = 96;
 
 function claimButtonIsUsable(node: HTMLElement, viewportHeight: number) {
   const rect = node.getBoundingClientRect();
@@ -115,7 +115,7 @@ export default function CouponPageOffer() {
               onClick={(event) =>
                 trackCouponFunnel("coupon_sticky_signup_click", "coupon_sticky", event.currentTarget.href)
               }
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-accent px-3.5 py-2 text-[11px] font-black text-background"
+              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap min-h-11 rounded-full bg-accent px-3.5 py-2 text-[11px] font-black text-background"
             >
               {CLAIM_LABEL}
             </RegisterLink>

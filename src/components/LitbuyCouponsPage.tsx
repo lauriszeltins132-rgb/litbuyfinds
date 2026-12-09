@@ -89,9 +89,10 @@ export default function LitbuyCouponsPage() {
                   href="#proof"
                   aria-label="See the original wallet screenshots"
                   className="mt-5 hidden overflow-hidden rounded-2xl border border-border lg:block"
-                  style={{ aspectRatio: `${proofThumb.width} / ${Math.round(proofThumb.height / 2)}` }}
+                  // crop at y=780 (natural px): the "Shipping Coupon(17)" tab, the $1.76 row and the 40% row all fit
+                  style={{ aspectRatio: `${proofThumb.width} / 780` }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static proof thumbnail, top half shown */}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static proof thumbnail, top crop shown */}
                   <img
                     src={proofThumb.src}
                     width={proofThumb.width}
