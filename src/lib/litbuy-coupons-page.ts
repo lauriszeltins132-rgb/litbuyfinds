@@ -49,8 +49,13 @@ export type LitbuyOfferCheck = {
   packIntro: string | null;
   /** Coupon count on the wallet tab ("Shipping Coupon(17)"), confirmed by the owner. */
   walletCount: number | null;
-  /** Numeric source of truth for the fixed coupons seen: Table A's total and Table B come from it. */
-  fixedCoupons: ReadonlyArray<{ value: number; minimum: number; qty: number }>;
+  /**
+   * Numeric source of truth for the fixed coupons seen: Table A's total and Table B come from it.
+   * validUntil: the expiry dates visible in the screenshots (YYYY-MM-DD), empty when cut off.
+   */
+  fixedCoupons: ReadonlyArray<{ value: number; minimum: number; qty: number; validUntil: readonly string[] }>;
+  /** The percentage shipping coupon, numerically (locale pages format it themselves). */
+  percentCoupon: { percent: number; minimum: number; validUntil: string; validDays: number } | null;
   /** Table A rows, copied exactly from the record. */
   pack: ReadonlyArray<{ coupon: string; qty: string; minimum: string; validity: string; dateVisible: string }>;
   packFootnotes: ReadonlyArray<{ lead?: string; text: string }>;
@@ -91,15 +96,16 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
     "This is what the LitBuy coupon wallet showed on December 9, 2026: 17 shipping coupons and 0 product coupons. The coupons cut the international shipping fee, not item prices. Each fixed coupon needs a minimum shipping fee. Below are the 16 coupons individually visible in our screenshots, plus one more that isn't.",
   walletCount: 17,
   fixedCoupons: [
-    { value: 106.02, minimum: 883.33, qty: 2 },
-    { value: 42.4, minimum: 353.23, qty: 2 },
-    { value: 21.2, minimum: 176.53, qty: 2 },
-    { value: 16.96, minimum: 141.19, qty: 2 },
-    { value: 10.6, minimum: 88.18, qty: 2 },
-    { value: 4.24, minimum: 35.17, qty: 2 },
-    { value: 3.53, minimum: 0, qty: 1 },
-    { value: 1.76, minimum: 0, qty: 2 },
+    { value: 106.02, minimum: 883.33, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 42.4, minimum: 353.23, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 21.2, minimum: 176.53, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 16.96, minimum: 141.19, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 10.6, minimum: 88.18, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 4.24, minimum: 35.17, qty: 2, validUntil: ["2026-12-31"] },
+    { value: 3.53, minimum: 0, qty: 1, validUntil: [] },
+    { value: 1.76, minimum: 0, qty: 2, validUntil: ["2026-12-31", "2027-12-31"] },
   ],
+  percentCoupon: { percent: 40, minimum: 0, validUntil: "2027-01-08", validDays: 30 },
   pack: [
     { coupon: "40% off shipping", qty: "1", minimum: "$0", validity: "Jan 8, 2027 (30 days after issue)", dateVisible: "1 of 1" },
     { coupon: "$106.02 off", qty: "2", minimum: "$883.33", validity: "Dec 31, 2026", dateVisible: "1 of 2 (other cut off)" },
@@ -192,7 +198,7 @@ export function getLitbuyCheckLine(): string | null {
     : `Coupon wallet checked: ${date}${suffix}.`;
 }
 
-const cents = (usd: number) => Math.round(usd * 100);
+export const cents = (usd: number) => Math.round(usd * 100);
 const usd = (c: number) => `$${(c / 100).toFixed(2)}`;
 
 /** Count and total of the fixed coupons seen, from the numeric pack. */
@@ -206,17 +212,27 @@ export function getLitbuyFixedCouponTotal(): { qty: number; total: string } | nu
 }
 
 export type LitbuyQualifyBand = { fee: string; highest: string; fortyPercent: string };
+/** Table B in integer cents; hi null = "or more". Locale pages format these themselves. */
+export type LitbuyQualifyBandCents = { lo: number; hi: number | null; highest: number; fortyLo: number; fortyHi: number | null };
 
 /**
  * Table B, computed in integer cents: one band per distinct fixed-coupon minimum, split where
  * 40% of the fee (before any cap) first exceeds that band's highest fixed coupon.
  */
 export function getLitbuyQualifyBands(): LitbuyQualifyBand[] {
+  return getLitbuyQualifyBandsCents().map((b) => ({
+    fee: b.hi === null ? `${usd(b.lo)} or more` : `${usd(b.lo)} – ${usd(b.hi)}`,
+    highest: usd(b.highest),
+    fortyPercent: b.fortyHi === null ? `${usd(b.fortyLo)} or more` : `${usd(b.fortyLo)} – ${usd(b.fortyHi)}`,
+  }));
+}
+
+export function getLitbuyQualifyBandsCents(): LitbuyQualifyBandCents[] {
   const fixed = LITBUY_OFFER_CHECK.fixedCoupons.map((c) => ({ v: cents(c.value), m: cents(c.minimum) }));
   if (fixed.length === 0) return [];
   const forty = (f: number) => Math.round((f * 4) / 10); // f*4 is even, so no .5 ties
   const starts = [...new Set(fixed.map((c) => Math.max(c.m, 1)))].sort((a, b) => a - b);
-  const bands: LitbuyQualifyBand[] = [];
+  const bands: LitbuyQualifyBandCents[] = [];
   starts.forEach((lo, i) => {
     const hi = i + 1 < starts.length ? starts[i + 1] - 1 : null;
     const highest = Math.max(...fixed.filter((c) => c.m <= lo).map((c) => c.v));
@@ -224,11 +240,7 @@ export function getLitbuyQualifyBands(): LitbuyQualifyBand[] {
     const ranges: [number, number | null][] =
       cross >= lo && (hi === null || cross < hi) ? [[lo, cross], [cross + 1, hi]] : [[lo, hi]];
     for (const [a, b] of ranges) {
-      bands.push({
-        fee: b === null ? `${usd(a)} or more` : `${usd(a)} – ${usd(b)}`,
-        highest: usd(highest),
-        fortyPercent: b === null ? `${usd(forty(a))} or more` : `${usd(forty(a))} – ${usd(forty(b))}`,
-      });
+      bands.push({ lo: a, hi: b, highest, fortyLo: forty(a), fortyHi: b === null ? null : forty(b) });
     }
   });
   return bands;

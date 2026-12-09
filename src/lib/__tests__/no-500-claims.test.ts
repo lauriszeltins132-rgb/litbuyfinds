@@ -30,6 +30,22 @@ test("no $500 claim anywhere in src, except the kept /litbuy-coupons FAQ", () =>
   assert.deepEqual(hits, []);
 });
 
+test('German "500 $" appears only inside the explanatory block of the DE copy (owner phase 1, file 30)', () => {
+  const de = "lib/i18n/de/litbuy-gutscheine.ts";
+  const amount500 = /500\s*(\$|€|USD|Euro|Dollar)/i;
+  const outside = sourceFiles(SRC).flatMap((file) => {
+    const lines = readFileSync(file, "utf8").split("\n");
+    const isDe = file.slice(SRC.length) === de;
+    const start = isDe ? lines.findIndex((l) => l.includes("NO-500 BLOCK START")) : -1;
+    const end = isDe ? lines.findIndex((l) => l.includes("NO-500 BLOCK END")) : -1;
+    if (isDe) assert.ok(start >= 0 && end > start, "markers present");
+    return lines
+      .map((line, i) => ({ where: `${file.slice(SRC.length)}:${i + 1}`, line, i }))
+      .filter(({ line, i }) => amount500.test(line) && !(isDe && i > start && i < end));
+  });
+  assert.deepEqual(outside, []);
+});
+
 test("shared offer constant has no welcome-pack amount any more", () => {
   assert.equal("welcomePack" in LITBUY_COUPONS_OFFER, false);
   assert.equal(LITBUY_COUPONS_OFFER.newUserCouponCount, "17");

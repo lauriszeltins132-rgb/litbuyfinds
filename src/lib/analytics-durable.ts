@@ -5,7 +5,8 @@ import { couponPlacement, type EventBody } from "./analytics-store";
  * in-memory store. Write-only for now: nothing on the site reads these keys yet, so
  * product ordering and /stats are unchanged. Without the env vars this is a no-op.
  */
-export type DurableEventBody = EventBody & { sessionId?: string; first?: boolean };
+/** country: ISO 3166-1 alpha-2 from Vercel's x-vercel-ip-country, set server-side only (never from the body). */
+export type DurableEventBody = EventBody & { sessionId?: string; first?: boolean; country?: string };
 
 const DAY_TTL_SECONDS = 400 * 24 * 60 * 60;
 
@@ -84,6 +85,9 @@ export function eventToCommands(body: DurableEventBody, now = new Date()): strin
 
   const placement = placementFor(body);
   if (placement) daily("HINCRBY", d(`place:${placement.kind}`), placement.key, "1");
+
+  // Counts per country and event; no IP is stored. Bounded: ~250 countries × the event allow-list.
+  if (body.country && /^[A-Z]{2}$/.test(body.country)) daily("HINCRBY", d("country"), `${body.event}:${body.country}`, "1");
 
   if (body.sessionId) daily("PFADD", d("sid"), body.sessionId);
 

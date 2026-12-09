@@ -4,9 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useConversion } from "@/context/ConversionContext";
 import { canAutoOpenCoupon, useCoupon } from "@/context/CouponContext";
+import { LOCALE_PAGE_PATHS } from "@/lib/i18n/locales";
 
 /** Pages where the offer is already the page itself. */
-const SUPPRESSED_PATHS = new Set(["/litbuy-coupons"]);
+const SUPPRESSED_PATHS = new Set(["/litbuy-coupons", ...LOCALE_PAGE_PATHS]);
 
 /** "Started browsing finds": scrolled this many screens… */
 const BROWSE_SCROLL_SCREENS = 0.8;

@@ -128,7 +128,13 @@ export async function POST(request: Request) {
     // broken_image is debug-only: kept in memory, not worth Redis commands.
     if (clean.event !== "broken_image") {
       after(() =>
-        persistEvent({ ...clean, sessionId: clip(record.sessionId, 64), first: record.first === true })
+        persistEvent({
+          ...clean,
+          sessionId: clip(record.sessionId, 64),
+          first: record.first === true,
+          // Set by Vercel's edge, not by the client; the body allow-list stays closed.
+          country: request.headers.get("x-vercel-ip-country")?.toUpperCase() || undefined,
+        })
       );
     }
     return Response.json({ ok: true });

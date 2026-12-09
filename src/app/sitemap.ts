@@ -40,7 +40,9 @@ import { FINDS_HUB_PATH } from "@/lib/finds-hub";
 import {
   LITBUY_COUPON_REDIRECT_SLUGS,
   LITBUY_COUPONS_PATH,
+  LITBUY_OFFER_VERIFIED_ISO,
 } from "@/lib/litbuy-coupons-page";
+import { LOCALE_PAGE_PATHS } from "@/lib/i18n/locales";
 import { getDatasetSyncedIso } from "@/lib/catalog-meta";
 import { AUTHORITY_PAGE_SLUGS, getAuthorityPage } from "@/lib/litbuy-authority-pages";
 import { SITE_URL } from "@/lib/site";
@@ -91,6 +93,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
       lastModified: getDatasetSyncedIso(),
     },
+    // Locale pages: dated by the genuine offer check, never build time. No hreflang alternates in phase 1.
+    ...LOCALE_PAGE_PATHS.map((path) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+      ...(LITBUY_OFFER_VERIFIED_ISO ? { lastModified: LITBUY_OFFER_VERIFIED_ISO } : {}),
+    })),
   ];
 
   for (const slug of AUTHORITY_PAGE_SLUGS) {

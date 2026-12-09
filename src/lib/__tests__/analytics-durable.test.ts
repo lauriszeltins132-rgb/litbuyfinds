@@ -64,3 +64,13 @@ test("unknown or missing click locations collapse into one bounded 'other' field
   assert.deepEqual(loc("product_page:evil"), ["HINCRBY", "a:d:2026-12-02:loc", "buy:other", "1"]);
   assert.deepEqual(loc(undefined), ["HINCRBY", "a:d:2026-12-02:loc", "buy:other", "1"]);
 });
+
+test("country (server-side header) is counted per event; invalid or missing values are dropped", () => {
+  const de = eventToCommands({ event: "coupon_code_copy", location: "de_gutscheine_code_copy", country: "DE" }, now);
+  assert.ok(de.some((c) => c[0] === "HINCRBY" && c[1] === "a:d:2026-12-02:country" && c[2] === "coupon_code_copy:DE"));
+  assert.ok(de.some((c) => c[0] === "EXPIRE" && c[1] === "a:d:2026-12-02:country"));
+  for (const country of [undefined, "", "XX1", "de", "DEU", "D E"]) {
+    const cmds = eventToCommands({ event: "page_view", country }, now);
+    assert.ok(!cmds.some((c) => c[1] === "a:d:2026-12-02:country"), String(country));
+  }
+});

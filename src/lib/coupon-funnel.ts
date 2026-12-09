@@ -61,9 +61,9 @@ export function trackCouponFunnel(
  * re-attach) is ignored. Navigating away and back counts as a new view.
  */
 let lastPageViewAt = 0;
-export function trackCouponPageView() {
+export function trackCouponPageView(location = "litbuy_coupons") {
   const now = Date.now();
   if (now - lastPageViewAt < 1000) return;
   lastPageViewAt = now;
-  trackCouponFunnel("coupon_page_view", "litbuy_coupons");
+  trackCouponFunnel("coupon_page_view", location);
 }

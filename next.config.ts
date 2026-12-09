@@ -4,6 +4,7 @@ import findSlugRedirects from "./src/data/find-slug-redirects.json";
 // Secondary spreadsheet pages consolidated into /litbuy-spreadsheet (0 clicks / 0 impressions in
 // Search Console over 3 months): permanent redirects, also excluded from the sitemap.
 import consolidatedPageRedirects from "./src/data/consolidated-page-redirects.json";
+import { LOCALES } from "./src/lib/i18n/locales";
 
 /**
  * Production security headers.
@@ -237,6 +238,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Locale pages: Content-Language per locale section; English routes get no extra header.
+      ...Object.keys(LOCALES).map((code) => ({
+        source: `/${code}/:path*`,
+        headers: [{ key: "Content-Language", value: LOCALES[code as keyof typeof LOCALES].bcp47 }],
+      })),
       {
         source: "/logo.svg",
         headers: [
