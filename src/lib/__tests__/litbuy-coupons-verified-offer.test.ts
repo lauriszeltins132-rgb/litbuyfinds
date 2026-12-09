@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import LitbuyCouponsPage from "../../components/LitbuyCouponsPage";
 import {
   LITBUY_COUPONS_FAQS,
+  LITBUY_COUPONS_METADATA,
   LITBUY_OFFER_CHECK,
   getLitbuyCouponRows,
   getLitbuyCouponsFaqs,
@@ -50,7 +51,8 @@ const visibleText = () =>
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .replace(/ ([.,;:)])/g, "$1"); // tag stripping leaves a space before punctuation that HTML doesn't have
 
 test("owner rules: SMKS account confirmed, $500 still unverified", () => {
   const rows = getLitbuyCouponRows();
@@ -69,28 +71,47 @@ test("owner rules: SMKS account confirmed, $500 still unverified", () => {
   }
 });
 
-test("claim audit: every visible $500 is explanatory, never verified", () => {
+test("$500 only in the kept FAQ (file 24): LitBuy's official offer is 17 coupons incl. 40%", () => {
   const text = visibleText();
-  // a window around each $500 (tables have no sentences): ~10 words before, ~8 after
   const hits = [...text.matchAll(/\$500/g)].map((m) => text.slice(Math.max(0, m.index - 70), m.index + 54).trim());
   const allowed = [
-    /Often promoted as a "\$500 coupon pack"/, // hero explanatory line
-    /The full \$500 is not verified/, // Table A footnote
-    /Does LitBuy give \$500 in coupons when you register\?/, // FAQ question (protected)
-    /It's often promoted as a \$500 coupon pack/, // that FAQ's answer
-    /we can't confirm the full \$500/, // same answer
-    /There is also a welcome coupon pack of up to \$500 on eligible new accounts, which we haven/, // §12.3
-    /Up to \$500 in welcome coupons Check at checkout/, // comparison row (spec 21 §11.2), unverified status
-    /the full \$500 total/, // Table C "Not yet checked"
+    /Does LitBuy give \$500 in coupons when you register\?/, // existing FAQ question (kept)
+    /we didn't find a \$500 figure on LitBuy's site/, // its answer
   ];
-  for (const hit of hits) {
-    assert.ok(allowed.some((re) => re.test(hit)), `unexpected $500: "${hit}"`);
-    assert.equal(/\bverified\b(?! yet)/i.test(hit.replace(/not verified|haven't fully verified/gi, "")), false, hit);
-  }
-  // CTAs and the offer card never mention $500
+  for (const hit of hits) assert.ok(allowed.some((re) => re.test(hit)), `unexpected $500: "${hit}"`);
+  assert.ok(text.includes("Matches LitBuy's official new-user offer: 17 shipping coupons, including 40% off shipping."));
+  // 40% is one of the 17, never an 18th
+  for (const re of [/\+ ?17\b/, /plus 17\b/i, /40% off[^.]{0,40}\+ ?17/i]) assert.equal(re.test(text), false, String(re));
+  assert.ok(text.includes("1 of 17 shipping coupons"));
+  assert.ok(text.includes("17 shipping coupons (incl. the 40% coupon)"));
+  assert.ok(text.includes("All 17 coupons, including the 40% coupon,"));
   const ctas = [...html().matchAll(/<a[^>]*href="https:\/\/litbuy\.com[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
   assert.ok(ctas.length >= 4);
   for (const label of ctas) assert.equal(label.includes("$500"), false, label);
+});
+
+test("approved title and meta; H1 unchanged", () => {
+  assert.equal(LITBUY_COUPONS_METADATA.title, "Best LitBuy Coupon Codes (2026) | 40% Off Shipping");
+  assert.equal(
+    LITBUY_COUPONS_METADATA.description,
+    "We tested LitBuy coupon code SMKS on a new account: 17 shipping coupons, incl. 40% off shipping + $409.89 in fixed coupons. Original screenshots inside."
+  );
+  assert.equal(LITBUY_COUPONS_METADATA.description.length, 152);
+  assert.equal(LITBUY_COUPONS_METADATA.h1, "Best LitBuy Coupon Codes");
+});
+
+test("analytics: copy + proof events allow-listed; clicks carry stage, labels say registration-link", () => {
+  const route = readFileSync(new URL("../../app/api/analytics/event/route.ts", import.meta.url), "utf8");
+  for (const name of ['"coupon_proof_signup_click"', '"coupon_code_copy"', '"stage"']) assert.ok(route.includes(name), name);
+  const funnel = readFileSync(new URL("../coupon-funnel.ts", import.meta.url), "utf8");
+  assert.match(funnel, /stage: event\.endsWith\("_signup_click"\) \? "registration_link_click"/);
+  for (const f of ["../../components/StatsDashboard.tsx", "../../components/DurableStats.tsx"]) {
+    const src = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.equal(/label: "(Signup|Sign-ups?|Registrations?|Register)[ "]/.test(src), false, f);
+  }
+  // copy is an intent signal: counted per day, never as a registration-link click
+  const cmds = eventToCommands({ event: "coupon_code_copy", location: "coupon_hero_code" }, new Date("2026-12-09T10:00:00Z"));
+  assert.equal(cmds.some((c) => String(c[1]).includes("place:clicks")), false);
 });
 
 test("new proof CTA reports coupon_proof_signup_click as a coupon click", () => {

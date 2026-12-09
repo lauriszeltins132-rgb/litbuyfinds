@@ -16,7 +16,7 @@ const METRICS = [
   { key: "buyClicks", label: "Buy clicks" },
   { key: "qcClicks", label: "QC clicks" },
   { key: "couponClicks", label: "Coupon clicks" },
-  { key: "registerClicks", label: "Signup clicks" },
+  { key: "registerClicks", label: "Registration-link clicks" },
   { key: "sessions", label: "Coupon sessions" },
 ] as const;
 

@@ -34,6 +34,7 @@ const ALLOWED_EVENTS = new Set<ConversionEvent>([
   "coupon_sticky_signup_click",
   "coupon_mid_signup_click",
   "coupon_proof_signup_click",
+  "coupon_code_copy",
 ]);
 
 const MAX_STRING = 160;
@@ -100,6 +101,7 @@ export async function POST(request: Request) {
     "destination",
     "sessionId",
     "first",
+    "stage",
     "ts",
   ]);
   for (const key of Object.keys(record)) {

@@ -11,7 +11,9 @@ export type CouponFunnelEvent =
   | "coupon_hero_signup_click"
   | "coupon_sticky_signup_click"
   | "coupon_mid_signup_click"
-  | "coupon_proof_signup_click";
+  | "coupon_proof_signup_click"
+  /** Copy button on the invite code: an intent signal, not a click on the registration link. */
+  | "coupon_code_copy";
 
 const SESSION_KEY = "lbf-coupon-session";
 
@@ -48,6 +50,8 @@ export function trackCouponFunnel(
     variant: isMobileViewport() ? "mobile" : "desktop",
     destination,
     sessionId: getSessionId(),
+    // Clicks on the LitBuy register link only; completed registrations happen on litbuy.com.
+    stage: event.endsWith("_signup_click") ? "registration_link_click" : undefined,
   });
 }
 

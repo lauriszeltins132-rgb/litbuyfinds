@@ -15,10 +15,7 @@ const SHIPPING_PERCENT = LITBUY_COUPONS_OFFER.shippingDiscount.replace(/\s*OFF$/
 const CLAIM_LABEL = `Claim Your ${SHIPPING_PERCENT} Coupon`;
 /** Page-local card copy (file 23 §2), only from the recorded check. */
 const FIXED = getLitbuyFixedCouponTotal();
-const MORE_COUPONS =
-  FIXED && LITBUY_OFFER_CHECK.walletCount
-    ? `+ ${LITBUY_OFFER_CHECK.walletCount - 1} more shipping coupons, including ${FIXED.qty} fixed-value coupons worth ${FIXED.total} in total`
-    : null;
+const COUNT = LITBUY_OFFER_CHECK.walletCount;
 
 /** Bottom dock plus the LitBuy AI button. A claim control in this band is covered. */
 const MOBILE_OBSTRUCTION_PX = 176;
@@ -34,6 +31,18 @@ export default function CouponPageOffer() {
   const claimRef = useRef<HTMLAnchorElement>(null);
   const [sticky, setSticky] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(LITBUY_INVITE_CODE);
+      setCopied(true);
+      trackCouponFunnel("coupon_code_copy", "coupon_hero_code");
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the code stays visible to copy by hand.
+    }
+  };
 
   useEffect(() => {
     trackCouponPageView();
@@ -117,39 +126,83 @@ export default function CouponPageOffer() {
 
   return (
     <>
-      <div className="mt-3 rounded-2xl border border-accent/30 bg-panel px-3.5 py-2.5 shadow-[0_8px_24px_rgba(26,25,22,0.05)] sm:mt-5 sm:px-5 sm:py-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-          New-user offer with code {LITBUY_INVITE_CODE}
-        </p>
-        <p className="mt-0.5 text-[1.28rem] font-black uppercase leading-none tracking-tight text-foreground sm:mt-1 sm:text-3xl sm:leading-none">
-          {SHIPPING_PERCENT} off shipping
-        </p>
-        <p className="mt-1 text-[13px] font-semibold leading-snug text-foreground sm:mt-2 sm:text-sm">
-          No minimum shipping fee · valid 30 days
-        </p>
-        {MORE_COUPONS ? (
-          <p className="mt-0.5 text-[13px] leading-snug text-muted sm:text-sm">{MORE_COUPONS}</p>
-        ) : null}
-        <p className="mt-1.5 text-sm font-bold text-foreground sm:mt-3">
-          Invite code{" "}
-          <span className="rounded-md bg-accent/15 px-2 py-0.5 font-black tracking-wide text-accent">
-            {LITBUY_INVITE_CODE}
-          </span>
-        </p>
-        <RegisterLink
-          ref={claimRef}
-          location="litbuy_coupons_offer"
-          onClick={(event) =>
-            trackCouponFunnel("coupon_hero_signup_click", "coupon_hero", event.currentTarget.href)
-          }
-          className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-4 text-sm font-black text-background transition hover:bg-accent-hover sm:mt-3 sm:min-h-12"
-        >
-          {CLAIM_LABEL}
-        </RegisterLink>
-        <p className="mt-1.5 text-center text-[11px] text-muted sm:mt-2 sm:text-xs">
-          Opens LitBuy sign-up with code {LITBUY_INVITE_CODE}. Our test account got its
-          coupons on registration day.
-        </p>
+      <div className="relative mt-3 overflow-hidden rounded-2xl border border-accent/40 bg-panel shadow-[0_12px_32px_rgba(26,25,22,0.08)] sm:mt-5">
+        <div className="px-4 pb-3 pt-3 sm:px-6 sm:pt-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+            New-user offer with code {LITBUY_INVITE_CODE}
+          </p>
+          <p className="mt-1 flex items-baseline gap-2 leading-none">
+            <span className="text-[2.6rem] font-black tracking-tight text-accent tabular-nums sm:text-6xl">
+              {SHIPPING_PERCENT} OFF
+            </span>
+            <span className="text-lg font-black uppercase text-foreground sm:text-2xl">shipping</span>
+          </p>
+          {COUNT ? (
+            <p className="mt-1 text-[13px] font-semibold text-foreground sm:text-sm">
+              1 of {COUNT} shipping coupons in your new-account pack
+            </p>
+          ) : null}
+          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Coupon conditions">
+            {["No minimum", "Valid 30 days", "New accounts"].map((chip) => (
+              <li
+                key={chip}
+                className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-foreground"
+              >
+                {chip}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* perforated ticket edge */}
+        <div className="relative border-t-2 border-dashed border-accent/30" aria-hidden>
+          <span className="absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-accent/40 bg-background" />
+          <span className="absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full border border-accent/40 bg-background" />
+        </div>
+        <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-5">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/70 px-3 py-1.5">
+            <p className="text-sm text-muted">
+              Invite code{" "}
+              <span className="font-mono text-base font-black tracking-widest text-foreground">
+                {LITBUY_INVITE_CODE}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={copyCode}
+              className="min-h-9 rounded-full border border-accent/40 px-3 text-xs font-black text-accent transition hover:bg-accent/10"
+            >
+              {copied ? "Copied ✓" : "Copy"}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {copied ? `Code ${LITBUY_INVITE_CODE} copied` : ""}
+            </span>
+          </div>
+          <RegisterLink
+            ref={claimRef}
+            location="litbuy_coupons_offer"
+            onClick={(event) =>
+              trackCouponFunnel("coupon_hero_signup_click", "coupon_hero", event.currentTarget.href)
+            }
+            className="mt-2.5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-4 text-base font-black text-background transition hover:bg-accent-hover"
+          >
+            {CLAIM_LABEL}
+          </RegisterLink>
+          <p className="mt-1.5 text-center text-[11px] text-muted sm:text-xs">
+            <strong className="text-foreground">Code {LITBUY_INVITE_CODE} is filled in automatically</strong>{" "}
+            when you sign up through our button.
+          </p>
+          {FIXED && COUNT ? (
+            <p className="mt-3 border-t border-border pt-3 text-[13px] leading-snug text-muted sm:text-sm">
+              <strong className="text-foreground">The other {COUNT - 1}:</strong> {FIXED.qty}{" "}
+              fixed-value coupons worth <strong className="tabular-nums text-foreground">{FIXED.total}</strong>{" "}
+              (each unlocks at a minimum shipping fee, e.g. $4.24 off from $35.17, $42.40 off from
+              $353.23) + 1 more.{" "}
+              <a href="#coupon-pack" className="font-semibold text-accent hover:underline">
+                See all minimums →
+              </a>
+            </p>
+          ) : null}
+        </div>
       </div>
       {stickyBar}
     </>

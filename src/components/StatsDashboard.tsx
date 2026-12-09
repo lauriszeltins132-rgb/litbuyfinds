@@ -67,9 +67,9 @@ export default function StatsDashboard() {
   }
 
   const cards = [
-    { label: "Register CTR", value: `${summary.registerCtr}%` },
+    { label: "Registration-link CTR", value: `${summary.registerCtr}%` },
     { label: "Buy CTR", value: `${summary.buyCtr}%` },
-    { label: "Register clicks", value: summary.totals.registerClicks },
+    { label: "Registration-link clicks", value: summary.totals.registerClicks },
     { label: "Buy clicks", value: summary.totals.buyClicks },
     { label: "QC clicks", value: summary.totals.qcClicks },
     { label: "Discord clicks", value: summary.totals.discordClicks },
@@ -100,13 +100,13 @@ export default function StatsDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-border bg-surface/40 p-6 lg:col-span-2">
-          <h2 className="text-lg font-black">Signup placement performance</h2>
+          <h2 className="text-lg font-black">Registration-link placements</h2>
           <p className="mt-1 text-sm text-muted">
-            Register impressions and clicks by placement location
+            Registration-link impressions and clicks by placement (clicks, not completed registrations)
           </p>
           <ul className="mt-4 space-y-3">
             {(summary.topSignupPlacements ?? []).length === 0 ? (
-              <li className="text-sm text-muted">No signup events yet.</li>
+              <li className="text-sm text-muted">No registration-link events yet.</li>
             ) : (
               summary.topSignupPlacements!.map((row) => (
                 <li

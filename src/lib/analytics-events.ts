@@ -24,7 +24,8 @@ export type ConversionEvent =
   | "coupon_hero_signup_click"
   | "coupon_sticky_signup_click"
   | "coupon_mid_signup_click"
-  | "coupon_proof_signup_click";
+  | "coupon_proof_signup_click"
+  | "coupon_code_copy";
 
 export type ConversionPayload = {
   location?: string;
@@ -41,6 +42,8 @@ export type ConversionPayload = {
   sessionId?: string;
   /** First buy/QC tap on this product in this tab session (de-duplicated signal). */
   first?: boolean;
+  /** "registration_link_click": a click on the LitBuy register link. We never see completed registrations. */
+  stage?: "registration_link_click";
 };
 
 function cleanPayload(payload: ConversionPayload) {
@@ -105,7 +108,7 @@ function firstTapThisSession(key: string): boolean {
 }
 
 export function trackRegisterClick(location: string) {
-  trackConversion("register_click", { location });
+  trackConversion("register_click", { location, stage: "registration_link_click" });
 }
 
 export function trackRegisterImpression(location: string) {

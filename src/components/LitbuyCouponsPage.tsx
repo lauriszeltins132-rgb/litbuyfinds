@@ -72,11 +72,14 @@ export default function LitbuyCouponsPage() {
             <h1 className="mt-2 text-3xl font-black tracking-tight sm:mt-3 sm:text-4xl">
               {LITBUY_COUPONS_METADATA.h1}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-foreground sm:mt-5">
+            <p className="mt-2 text-[15px] leading-snug text-foreground sm:mt-5 sm:text-base sm:leading-relaxed">
               We tested LitBuy coupon code <strong>{LITBUY_INVITE_CODE}</strong> on a brand-new
-              account and received <strong>{packCount} shipping coupons</strong>, including{" "}
-              <strong>40% off international shipping</strong> with no minimum spend. Here&apos;s
-              exactly what landed in the wallet, with the original screenshots.
+              account: <strong>{packCount} shipping coupons</strong>, including{" "}
+              <strong>40% off shipping</strong>.
+              <span className="hidden sm:inline">
+                {" "}
+                Here&apos;s exactly what landed in the wallet, with the original screenshots.
+              </span>
             </p>
 
             <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:items-start lg:gap-5">
@@ -113,7 +116,7 @@ export default function LitbuyCouponsPage() {
             {packTotal && packCount ? (
               <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
                 {[
-                  { big: String(packCount), small: "shipping coupons in our test wallet" },
+                  { big: String(packCount), small: "shipping coupons (incl. the 40% coupon)" },
                   { big: packTotal.total, small: `in ${packTotal.qty} fixed-value coupons` },
                   { big: "30 days", small: "to use the 40% coupon" },
                 ].map((tile) => (
@@ -130,12 +133,14 @@ export default function LitbuyCouponsPage() {
               </div>
             ) : null}
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Often promoted as a &quot;{LITBUY_COUPONS_OFFER.welcomePack} coupon pack&quot;. Here&apos;s
-              what we could document →{" "}
+              Matches LitBuy&apos;s official new-user offer:{" "}
+              <strong className="text-foreground">
+                {packCount} shipping coupons, including 40% off shipping
+              </strong>
+              .{" "}
               <a href="#coupon-pack" className="font-semibold text-accent hover:underline">
-                see the full breakdown
+                See every coupon and minimum →
               </a>
-              . Offers can change; your wallet after sign-up shows your exact coupons.
             </p>
             <p className="mt-3 text-sm font-bold text-foreground">
               LitBuy coupon / invite code:{" "}
@@ -148,7 +153,7 @@ export default function LitbuyCouponsPage() {
                 <strong className="text-foreground">
                   Verified <time dateTime={check.verifiedIso}>{verifiedDate}</time>
                 </strong>{" "}
-                on a new LitBuy account registered with code {LITBUY_INVITE_CODE} ·{" "}
+                on a new {LITBUY_INVITE_CODE} account ·{" "}
                 <a href="#proof" className="font-semibold text-accent hover:underline">
                   See screenshots ↓
                 </a>
@@ -210,7 +215,7 @@ export default function LitbuyCouponsPage() {
                   },
                   {
                     title: "Ready in your wallet",
-                    body: `All ${packCount} coupons appeared in ${check.walletMenuPath ?? "your LitBuy coupon wallet"} on registration day. Nothing to hunt for later.`,
+                    body: `All ${packCount} coupons, including the 40% coupon, appeared in ${check.walletMenuPath ?? "your LitBuy coupon wallet"} on registration day. Nothing to hunt for later.`,
                   },
                 ].map((card) => (
                   <div key={card.title} className="rounded-2xl border border-accent/30 bg-accent/5 p-4">
@@ -362,9 +367,8 @@ export default function LitbuyCouponsPage() {
               We do not list a blanket free-shipping coupon, and there is no
               verified offer that makes every parcel free. The current new-user
               offer we can confirm is up to 40% off eligible international
-              shipping. There is also a welcome coupon pack of up to{" "}
-              {LITBUY_COUPONS_OFFER.welcomePack} on eligible new accounts, which we
-              haven&apos;t fully verified.
+              shipping. It is one of the {packCount} shipping coupons a new account
+              received in our test.
               {check.pack.length > 0 ? (
                 <>
                   {" "}
@@ -487,6 +491,10 @@ export default function LitbuyCouponsPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
+                <strong className="text-foreground">Minimum shipping fee</strong> = the coupon works
+                only when your parcel&apos;s shipping fee is at least this amount.
+              </p>
               {check.packFootnotes.length > 0 ? (
                 <ul className="mt-3 space-y-1 text-xs leading-relaxed text-muted">
                   {check.packFootnotes.map((note) => (
