@@ -6,6 +6,7 @@ import {
   LITBUY_COUPONS_PATH,
   LITBUY_INVITE_CODE,
   getLitbuyCouponRows,
+  LITBUY_OFFER_CHECK,
   getLitbuyCouponsLastUpdated,
 } from "./litbuy-coupons-page";
 
@@ -17,7 +18,10 @@ function asOfPrefix(): string {
 
 function verifiedSentence(): string {
   const date = getLitbuyCouponsLastUpdated();
-  return date ? `Last verified on a new LitBuy account: ${date}. ` : "";
+  if (!date) return "";
+  return LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks
+    ? `Last verified on a new LitBuy account: ${date}. `
+    : `LitBuy coupon wallet last checked: ${date}. `;
 }
 
 const PUBLISHED = "2026-08-20T00:00:00.000Z";
@@ -251,7 +255,13 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         heading: "Updated 2026 coupon information",
         paragraphs: [
           ...(getLitbuyCouponsLastUpdated()
-            ? [`Update timestamp: ${getLitbuyCouponsLastUpdated()} (date of our last check on a new LitBuy account).`]
+            ? [
+                `Update timestamp: ${getLitbuyCouponsLastUpdated()} (${
+                  LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks
+                    ? "date of our last check on a new LitBuy account"
+                    : "date of our last LitBuy coupon wallet check"
+                }).`,
+              ]
             : []),
           `For 2026, the working bundle we highlight is ${LITBUY_COUPONS_OFFER.subline} Live status for each row: ${codeRowsSummary()}.`,
           LITBUY_COUPONS_OFFER.disclaimer,

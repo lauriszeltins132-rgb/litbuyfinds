@@ -31,52 +31,118 @@ export const LITBUY_COUPONS_OFFER = {
 
 export type LitbuyCouponStatus = "Verified" | "Check at checkout" | "Not seen in our check";
 
-/** What one row looked like on the new-account check; null = not checked (renders "Check at checkout"). */
+/** What one row looked like on the check; null = not checked (renders "Check at checkout"). */
 type RowCheck = "Verified" | "Not seen in our check" | null;
 
 export type LitbuyOfferCheck = {
-  /** YYYY-MM-DD of the new-account check. */
+  /** YYYY-MM-DD of the check. */
   verifiedIso: string | null;
   country: string | null;
-  rows: { welcomePack: RowCheck; shippingDiscount: RowCheck; inviteCode: RowCheck; freeAccount: RowCheck };
-  /** Coupon wallet contents, copied exactly (currency as shown). */
-  pack: ReadonlyArray<{ coupon: string; minimum: string; validity: string }>;
-  /** Sentence about the percentage coupon (minimum and cap), exactly as observed. */
-  percentCouponNote: string | null;
-  /** true only if the check confirmed coupons apply to international shipping, not item prices. */
+  /** Wallet currency shown in the check; used when no country was recorded. */
+  currency: string | null;
+  /** Owner confirmed the account was new on that date and registered with invite code SMKS. */
+  accountConfirmedNewWithSmks: boolean;
+  /** inviteCode follows accountConfirmedNewWithSmks. */
+  rows: { welcomePack: RowCheck; shippingDiscount: RowCheck; freeAccount: RowCheck };
+  packIntro: string | null;
+  /** Table A rows, copied exactly from the record. */
+  pack: ReadonlyArray<{ coupon: string; qty: string; minimum: string; validity: string }>;
+  packTotal: { qty: string; total: string } | null;
+  packFootnotes: readonly string[];
+  /** Table B: derived only from the minimums in Table A. */
+  qualify: ReadonlyArray<{ fee: string; coupons: string; largest: string }>;
+  qualifyNote: string | null;
+  /** Table C trust box. */
+  checked: string | null;
+  notChecked: string | null;
+  /** true only if the check showed shipping coupons only. */
   shippingOnly: boolean | null;
+  shippingOnlyNote: string | null;
+  minimumNote: string | null;
+  expiryNote: string | null;
   emailVerificationRequired: boolean | null;
-  /** Menu path to the coupon wallet, e.g. "Account → My coupons". */
   walletMenuPath: string | null;
   onePerParcel: boolean | null;
   /** Exact rule seen for adding an invite code to an existing account. */
   existingAccountRule: string | null;
   /** Exact rule seen for using more than one coupon on a parcel. */
   multipleCouponsRule: string | null;
-  /** Validity as seen, e.g. "30 days from registration". */
-  validity: string | null;
-  walletImage: { src: string; width: number; height: number } | null;
+  packCashFaq: string | null;
+  validityFaq: string | null;
+  /** Appended to the existing "Do LitBuy coupons expire?" answer. */
+  validityShort: string | null;
+  walletImages: ReadonlyArray<{ src: string; width: number; height: number }>;
+  galleryCaption: string | null;
 };
 
 /**
- * Set by hand from ~/gsc-reports/litbuyfinds/2026-12-09/22-litbuy-offer-verification-record.md.
- * Never derived from catalog sync or build time. Every null hides the text that depends on it.
- * TODO(owner verification): fill from the record before merge; the merge-gate test fails until verifiedIso is set.
+ * Set by hand from ~/gsc-reports/litbuyfinds/2026-12-09/22-litbuy-offer-verification-record.md
+ * (Check 1) with copy from spec 21 §11. Never derived from catalog sync or build time.
+ * Every null hides the text that depends on it. Stale after 2026-12-31: re-check on a new account.
  */
 export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
-  verifiedIso: null,
+  verifiedIso: "2026-12-09",
   country: null,
-  rows: { welcomePack: null, shippingDiscount: null, inviteCode: null, freeAccount: null },
-  pack: [],
-  percentCouponNote: null,
-  shippingOnly: null,
+  currency: "USD",
+  accountConfirmedNewWithSmks: false,
+  rows: { welcomePack: null, shippingDiscount: "Verified", freeAccount: null },
+  packIntro:
+    "This is what the LitBuy coupon wallet showed on December 9, 2026: 17 shipping coupons and 0 product coupons. The coupons cut the international shipping fee, not item prices. Each fixed coupon needs a minimum shipping fee. Below are the 16 coupons in our screenshots; one more wasn't captured.",
+  pack: [
+    { coupon: "40% off shipping", qty: "1", minimum: "$0", validity: "Jan 8, 2027, 30 days after issue" },
+    { coupon: "$106.02 off", qty: "2", minimum: "$883.33", validity: "Dec 31, 2026*" },
+    { coupon: "$42.40 off", qty: "2", minimum: "$353.23", validity: "Dec 31, 2026" },
+    { coupon: "$21.20 off", qty: "2", minimum: "$176.53", validity: "Dec 31, 2026*" },
+    { coupon: "$16.96 off", qty: "2", minimum: "$141.19", validity: "Dec 31, 2026" },
+    { coupon: "$10.60 off", qty: "2", minimum: "$88.18", validity: "Dec 31, 2026*" },
+    { coupon: "$4.24 off", qty: "2", minimum: "$35.17", validity: "Dec 31, 2026" },
+    { coupon: "$3.53 off", qty: "1", minimum: "$0", validity: "not visible in our screenshot" },
+    { coupon: "$1.76 off", qty: "2", minimum: "$0", validity: "one until Dec 31, 2026, one until Dec 31, 2027" },
+    { coupon: "Not captured", qty: "1", minimum: "—", validity: "—" },
+  ],
+  packTotal: { qty: "15", total: "$409.89" },
+  packFootnotes: [
+    "* Expiry shown for one coupon of the pair; the second was cut off in our screenshot.",
+    "LitBuy advertises up to $500. We captured $409.89 in fixed coupons plus the 40% coupon, and we'll update this when we've confirmed the last coupon.",
+    "Dates are from our account created on December 9, 2026. Accounts created later may get different dates.",
+  ],
+  qualify: [
+    { fee: "under $35.17", coupons: "$3.53, $1.76", largest: "$3.53" },
+    { fee: "$35.17 – $88.17", coupons: "+ $4.24", largest: "$4.24" },
+    { fee: "$88.18 – $141.18", coupons: "+ $10.60", largest: "$10.60" },
+    { fee: "$141.19 – $176.52", coupons: "+ $16.96", largest: "$16.96" },
+    { fee: "$176.53 – $353.22", coupons: "+ $21.20", largest: "$21.20" },
+    { fee: "$353.23 – $883.32", coupons: "+ $42.40", largest: "$42.40" },
+    { fee: "$883.33 or more", coupons: "+ $106.02", largest: "$106.02" },
+  ],
+  qualifyNote:
+    "The 40% shipping coupon has no minimum, so it qualifies at any fee. Each fixed coupon is worth about 12% of its own minimum fee. For example, $10.60 on an $88.18 minimum. On paper, 40% is the larger discount at every fee in this table. The wallet didn't show a maximum discount for the 40% coupon, and we haven't tested one at checkout, so compare both totals on the payment screen before you pay. We haven't confirmed whether coupons can be combined on one parcel.",
+  checked:
+    "17 shipping coupons, 0 product coupons; the values, minimums and dates above; the 40% coupon (no minimum, 30 days); where coupons appear (Wallet → Coupon → Shipping Coupon).",
+  notChecked:
+    "the 17th coupon; the full $500 total; any cap on the 40% coupon; whether coupons combine on one parcel; eligibility for existing accounts or by region.",
+  shippingOnly: true,
+  shippingOnlyNote: "Our wallet held only shipping coupons (Product Coupon: 0).",
+  minimumNote: "Minimums in our check ranged from $0 to $883.33.",
+  expiryNote: "In our check most fixed coupons expired on Dec 31, 2026.",
   emailVerificationRequired: null,
-  walletMenuPath: null,
+  walletMenuPath: "Wallet → Coupon → Shipping Coupon",
   onePerParcel: null,
   existingAccountRule: null,
   multipleCouponsRule: null,
-  validity: null,
-  walletImage: null,
+  packCashFaq:
+    "No. In our December 9, 2026 check, the wallet held 17 shipping coupons and no product coupons. The 15 fixed coupons we captured total $409.89, and each needs a minimum shipping fee from $0 to $883.33. One more coupon wasn't captured, so we haven't confirmed the full $500.",
+  validityFaq:
+    "In our December 9, 2026 check, the 40% shipping coupon was valid for 30 days (until January 8, 2027). Most fixed coupons were valid until December 31, 2026, and one $1.76 coupon until December 31, 2027. Check the dates in your own wallet; accounts created later may differ.",
+  validityShort:
+    "In our December 9, 2026 check, the 40% shipping coupon was valid for 30 days (until January 8, 2027), and most fixed coupons until December 31, 2026.",
+  walletImages: [
+    { src: "/coupons/litbuy-wallet-2026-12-09-1.webp", width: 576, height: 1067 },
+    { src: "/coupons/litbuy-wallet-2026-12-09-2.webp", width: 574, height: 978 },
+    { src: "/coupons/litbuy-wallet-2026-12-09-3.webp", width: 590, height: 762 },
+    { src: "/coupons/litbuy-wallet-2026-12-09-4.webp", width: 570, height: 700 },
+  ],
+  galleryCaption: "Our LitBuy coupon wallet on December 9, 2026 (16 of 17 coupons shown).",
 };
 
 export const LITBUY_OFFER_VERIFIED_ISO = LITBUY_OFFER_CHECK.verifiedIso;
@@ -89,9 +155,20 @@ export type LitbuyCouponRow = {
   updated: string;
 };
 
-/** Date of the last genuine new-account offer check, or null if none is recorded. */
+/** Date of the last genuine offer check, or null if none is recorded. */
 export function getLitbuyCouponsLastUpdated(): string | null {
   return LITBUY_OFFER_CHECK.verifiedIso ? formatContentDate(LITBUY_OFFER_CHECK.verifiedIso) : null;
+}
+
+/** "Offer last verified … on a new account" only after the owner confirms it; otherwise a wallet check. */
+export function getLitbuyCheckLine(): string | null {
+  const date = getLitbuyCouponsLastUpdated();
+  if (!date) return null;
+  const where = LITBUY_OFFER_CHECK.country ?? (LITBUY_OFFER_CHECK.currency ? `${LITBUY_OFFER_CHECK.currency} wallet` : null);
+  const suffix = where ? ` (${where})` : "";
+  return LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks
+    ? `Offer last verified: ${date} on a new LitBuy account registered with code ${LITBUY_INVITE_CODE}${suffix}.`
+    : `Coupon wallet checked: ${date}${suffix}.`;
 }
 
 function rowStatus(check: RowCheck): LitbuyCouponStatus {
@@ -100,7 +177,7 @@ function rowStatus(check: RowCheck): LitbuyCouponStatus {
 
 export function getLitbuyCouponRows(): LitbuyCouponRow[] {
   const updated = getLitbuyCouponsLastUpdated() ?? "—";
-  const { rows } = LITBUY_OFFER_CHECK;
+  const { rows, accountConfirmedNewWithSmks } = LITBUY_OFFER_CHECK;
   return [
     {
       coupon: "LitBuy new-user coupon pack (registration)",
@@ -117,7 +194,7 @@ export function getLitbuyCouponRows(): LitbuyCouponRow[] {
     {
       coupon: "LitBuy referral / invite code (SMKS)",
       discount: "Bundles welcome coupons + shipping discount",
-      status: rowStatus(rows.inviteCode),
+      status: accountConfirmedNewWithSmks ? "Verified" : "Check at checkout",
       updated,
     },
     {
@@ -177,11 +254,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Do LitBuy coupons expire?",
     answer:
-      `LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If checkout does not show the expected $500 pack or shipping discount, check LitBuy's live promotions page.${
-      LITBUY_OFFER_CHECK.verifiedIso && LITBUY_OFFER_CHECK.validity
-        ? ` In our ${formatContentDate(LITBUY_OFFER_CHECK.verifiedIso)} check, coupons were valid for ${LITBUY_OFFER_CHECK.validity}.`
-        : ""
-    }`,
+      `LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If checkout does not show the expected $500 pack or shipping discount, check LitBuy's live promotions page.${LITBUY_OFFER_CHECK.validityShort ? ` ${LITBUY_OFFER_CHECK.validityShort}` : ""}`,
   },
   {
     question: "How are agent coupon updates tracked?",
@@ -222,13 +295,9 @@ export const LITBUY_COUPONS_FAQS = [
 /** §7 FAQs, each included only when the record supports its answer. */
 export function getLitbuyVerifiedFaqs(): { question: string; answer: string }[] {
   const c = LITBUY_OFFER_CHECK;
-  const date = c.verifiedIso ? formatContentDate(c.verifiedIso) : null;
   const faqs: { question: string; answer: string }[] = [];
-  if (date && c.pack.length > 0) {
-    faqs.push({
-      question: "Is the $500 LitBuy coupon pack cash?",
-      answer: `No. It's a set of shipping coupons. Each needs a minimum shipping spend and expires; see the pack table above, verified ${date}.`,
-    });
+  if (c.verifiedIso && c.packCashFaq) {
+    faqs.push({ question: "Is the $500 LitBuy coupon pack cash?", answer: c.packCashFaq });
   }
   if (c.existingAccountRule) {
     faqs.push({ question: "Can I add code SMKS to an existing LitBuy account?", answer: c.existingAccountRule });
@@ -236,11 +305,8 @@ export function getLitbuyVerifiedFaqs(): { question: string; answer: string }[] 
   if (c.multipleCouponsRule) {
     faqs.push({ question: "Can I use more than one LitBuy coupon on one parcel?", answer: c.multipleCouponsRule });
   }
-  if (date && c.validity) {
-    faqs.push({
-      question: "How long are LitBuy coupons valid?",
-      answer: `In our ${date} check: ${c.validity}. Check the expiry shown in your own coupon wallet.`,
-    });
+  if (c.verifiedIso && c.validityFaq) {
+    faqs.push({ question: "How long are LitBuy coupons valid?", answer: c.validityFaq });
   }
   return faqs;
 }
@@ -317,7 +383,13 @@ export const LITBUY_COUPONS_DISCOVERY_LINKS = [
 export function getLitbuyCouponsTrustSignals(): string[] {
   const date = getLitbuyCouponsLastUpdated();
   return [
-    ...(date ? [`Offer checked on a new LitBuy account on ${date}`] : []),
+    ...(date
+      ? [
+          LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks
+            ? `Offer checked on a new LitBuy account on ${date}`
+            : `Coupon wallet checked on ${date}`,
+        ]
+      : []),
     "Coupon table changed only after a new check",
     `Registration link carries invite code ${LITBUY_INVITE_CODE}`,
     'Rows we couldn\'t confirm are marked "Check at checkout"',

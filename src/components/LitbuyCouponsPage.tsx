@@ -13,6 +13,7 @@ import {
   LITBUY_COUPON_SIGNUP_URL,
   LITBUY_INVITE_CODE,
   LITBUY_OFFER_CHECK,
+  getLitbuyCheckLine,
   getLitbuyCouponRows,
   getLitbuyCouponsFaqs,
   getLitbuyCouponsLastUpdated,
@@ -26,6 +27,7 @@ import {
 
 export default function LitbuyCouponsPage() {
   const verifiedDate = getLitbuyCouponsLastUpdated();
+  const checkLine = getLitbuyCheckLine();
   const check = LITBUY_OFFER_CHECK;
   const couponRows = getLitbuyCouponRows();
   const faqs = getLitbuyCouponsFaqs();
@@ -104,11 +106,9 @@ export default function LitbuyCouponsPage() {
                 {LITBUY_INVITE_CODE}
               </span>
             </p>
-            {verifiedDate && check.verifiedIso ? (
+            {checkLine && check.verifiedIso ? (
               <p className="mt-3 text-sm text-muted">
-                Offer last verified:{" "}
-                <time dateTime={check.verifiedIso}>{verifiedDate}</time> on a new LitBuy
-                account{check.country ? ` (${check.country})` : ""}.
+                <time dateTime={check.verifiedIso}>{checkLine}</time>
               </p>
             ) : null}
             <div className="mt-8">
@@ -129,7 +129,11 @@ export default function LitbuyCouponsPage() {
             an independent site, not run by LitBuy.{" "}
             <strong className="text-foreground">{LITBUY_INVITE_CODE} is our referral code:</strong>{" "}
             if you register with it, LitBuy may reward us. It doesn&apos;t reduce your coupons.
-            {verifiedDate ? ` We last verified the offer on ${verifiedDate}.` : ""}
+            {verifiedDate
+              ? check.accountConfirmedNewWithSmks
+                ? ` We last verified the offer on ${verifiedDate}.`
+                : ` We last checked the coupon wallet on ${verifiedDate}.`
+              : ""}
           </p>
 
           {/* Trust signals */}
@@ -280,7 +284,9 @@ export default function LitbuyCouponsPage() {
               plus{" "}
               <strong className="text-foreground">40% off international shipping</strong>.{" "}
               {verifiedDate
-                ? `This is the referral offer we last verified on ${verifiedDate}, not a third-party code generator.`
+                ? check.accountConfirmedNewWithSmks
+                  ? `This is the referral offer we last verified on ${verifiedDate}, not a third-party code generator.`
+                  : `This is the referral offer whose coupon wallet we last checked on ${verifiedDate}, not a third-party code generator.`
                 : "This is our referral offer, not a third-party code generator."}
             </p>
             <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/5 p-5">
@@ -315,48 +321,113 @@ export default function LitbuyCouponsPage() {
               <h2 className="text-xl font-black text-foreground">
                 What&apos;s inside the LitBuy new-user coupon pack
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted">
-                The new-user offer is a set of shipping coupons added to a new LitBuy
-                account, not cash. On our {verifiedDate} check, the account received:
-              </p>
+              {check.packIntro ? (
+                <p className="mt-3 text-base leading-relaxed text-muted">{check.packIntro}</p>
+              ) : null}
               <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
-                <table className="w-full min-w-[420px] text-left text-sm">
+                <table className="w-full min-w-[480px] text-left text-sm">
+                  <caption className="px-4 pt-3 text-left text-xs font-bold uppercase tracking-wide text-muted">
+                    Coupons in the wallet ({verifiedDate}
+                    {check.currency ? `, ${check.currency}` : ""})
+                  </caption>
                   <thead>
                     <tr className="border-b border-border bg-surface/40">
                       <th className="px-4 py-3 font-bold text-foreground">Coupon</th>
-                      <th className="px-4 py-3 font-bold text-foreground">Minimum shipping spend</th>
-                      <th className="px-4 py-3 font-bold text-foreground">Valid for</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Qty</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Minimum shipping fee</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Valid until (UTC+8)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {check.pack.map((row) => (
                       <tr key={row.coupon} className="border-b border-border/60 last:border-0">
                         <td className="px-4 py-3 text-foreground">{row.coupon}</td>
+                        <td className="px-4 py-3 text-muted">{row.qty}</td>
                         <td className="px-4 py-3 text-muted">{row.minimum}</td>
                         <td className="px-4 py-3 text-muted">{row.validity}</td>
                       </tr>
                     ))}
+                    {check.packTotal ? (
+                      <tr className="bg-surface/40 font-bold text-foreground">
+                        <td className="px-4 py-3">Fixed coupons seen</td>
+                        <td className="px-4 py-3">{check.packTotal.qty}</td>
+                        <td className="px-4 py-3" />
+                        <td className="px-4 py-3">Total {check.packTotal.total}</td>
+                      </tr>
+                    ) : null}
                   </tbody>
                 </table>
               </div>
-              {check.percentCouponNote ? (
-                <p className="mt-3 text-sm leading-relaxed text-muted">{check.percentCouponNote}</p>
+              {check.packFootnotes.length > 0 ? (
+                <ul className="mt-3 space-y-1 text-xs leading-relaxed text-muted">
+                  {check.packFootnotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
               ) : null}
-              {check.shippingOnly ? (
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  These coupons reduce international shipping, not item prices.
-                </p>
+              {check.walletImages.length > 0 ? (
+                <figure className="mt-5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {check.walletImages.map((img, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element -- static proof screenshots with fixed size
+                      <img
+                        key={img.src}
+                        src={img.src}
+                        width={img.width}
+                        height={img.height}
+                        loading="lazy"
+                        alt={`LitBuy wallet, shipping coupons, screenshot ${i + 1} of ${check.walletImages.length}, ${verifiedDate}`}
+                        className="h-auto w-full rounded-2xl border border-border"
+                      />
+                    ))}
+                  </div>
+                  {check.galleryCaption ? (
+                    <figcaption className="mt-2 text-xs text-muted">{check.galleryCaption}</figcaption>
+                  ) : null}
+                </figure>
               ) : null}
-              {check.walletImage ? (
-                // eslint-disable-next-line @next/next/no-img-element -- static proof screenshot with fixed size
-                <img
-                  src={check.walletImage.src}
-                  width={check.walletImage.width}
-                  height={check.walletImage.height}
-                  loading="lazy"
-                  alt={`LitBuy new-account coupon wallet, checked ${verifiedDate}`}
-                  className="mt-4 h-auto w-full rounded-2xl border border-border"
-                />
+              {check.qualify.length > 0 ? (
+                <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
+                  <table className="w-full min-w-[480px] text-left text-sm">
+                    <caption className="px-4 pt-3 text-left text-xs font-bold uppercase tracking-wide text-muted">
+                      Which coupons your parcel qualifies for
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-border bg-surface/40">
+                        <th className="px-4 py-3 font-bold text-foreground">Your shipping fee</th>
+                        <th className="px-4 py-3 font-bold text-foreground">Fixed coupons whose minimum you meet</th>
+                        <th className="px-4 py-3 font-bold text-foreground">Largest of them</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {check.qualify.map((row) => (
+                        <tr key={row.fee} className="border-b border-border/60 last:border-0">
+                          <td className="px-4 py-3 text-foreground">{row.fee}</td>
+                          <td className="px-4 py-3 text-muted">{row.coupons}</td>
+                          <td className="px-4 py-3 text-muted">{row.largest}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {check.qualifyNote ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted">{check.qualifyNote}</p>
+              ) : null}
+              {check.checked || check.notChecked ? (
+                <div className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-5 text-sm leading-relaxed text-muted">
+                  <p className="font-black text-foreground">What we checked and what we didn&apos;t</p>
+                  {check.checked ? (
+                    <p className="mt-2">
+                      <strong className="text-foreground">Checked ({verifiedDate}):</strong> {check.checked}
+                    </p>
+                  ) : null}
+                  {check.notChecked ? (
+                    <p className="mt-2">
+                      <strong className="text-foreground">Not yet checked:</strong> {check.notChecked}
+                    </p>
+                  ) : null}
+                </div>
               ) : null}
             </section>
           ) : null}
@@ -439,7 +510,7 @@ export default function LitbuyCouponsPage() {
               {check.walletMenuPath ? (
                 <li>
                   Open <strong className="text-foreground">{check.walletMenuPath}</strong> to
-                  see your coupons and their expiry dates.
+                  see your coupons, their minimum shipping fees and expiry dates.
                 </li>
               ) : null}
               <li>
@@ -447,7 +518,9 @@ export default function LitbuyCouponsPage() {
                 international shipping payment.
               </li>
               <li>
-                Select a coupon in the coupon field.
+                {check.pack.some((row) => /\$\d/.test(row.minimum))
+                  ? "Select a coupon whose minimum shipping fee your parcel meets."
+                  : "Select a coupon in the coupon field."}
                 {check.onePerParcel ? " Only one coupon applies per parcel." : ""}
               </li>
               <li>
@@ -469,20 +542,21 @@ export default function LitbuyCouponsPage() {
                   new-user coupons go to new accounts, and an invite code can&apos;t be added later.
                 </li>
               ) : null}
-              {check.pack.some((row) => row.minimum.trim() !== "") ? (
+              {check.minimumNote ? (
                 <li>
                   <strong className="text-foreground">The parcel is below the coupon&apos;s minimum:</strong>{" "}
-                  each coupon in the pack has its own minimum shipping spend.
+                  each coupon in the pack has its own minimum shipping fee. {check.minimumNote}
                 </li>
               ) : null}
               <li>
                 <strong className="text-foreground">The coupon has expired:</strong> check the
-                expiry date in your coupon wallet.
+                expiry date in your coupon wallet.{check.expiryNote ? ` ${check.expiryNote}` : ""}
               </li>
               {check.shippingOnly ? (
                 <li>
                   <strong className="text-foreground">Wrong payment step:</strong> coupons apply
                   to the international shipping payment, not the item payment.
+                  {check.shippingOnlyNote ? ` ${check.shippingOnlyNote}` : ""}
                 </li>
               ) : null}
               {check.onePerParcel ? (
