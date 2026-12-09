@@ -18,11 +18,12 @@ export const LITBUY_COUPON_REDIRECT_SLUGS = [
 
 /** Primary registration offer shown on the canonical LitBuy coupon page */
 export const LITBUY_COUPONS_OFFER = {
-  welcomePack: "$500",
-  welcomePackLabel: "Welcome coupon pack",
+  /** LitBuy's official new-user offer (2026-12-09): 17 shipping coupons, the 40% coupon is one of them. */
+  newUserCouponCount: "17",
+  newUserCouponLabel: "New-user shipping coupons",
   shippingDiscount: "40% OFF",
   shippingDiscountLabel: "International shipping",
-  headline: "$500 Coupon Pack + 40% Off Shipping",
+  headline: "17 Shipping Coupons (incl. 40% Off Shipping)",
   subline:
     "Register through our verified LitBuy coupon link to unlock the new-user welcome pack and shipping discount.",
   disclaimer:
@@ -455,7 +456,7 @@ export const LITBUY_COUPONS_PAGE_OFFER = {
 } as const;
 
 export const LITBUY_COUPONS_CTA = {
-  label: "Claim $500 Coupon + 40% Off",
+  label: "Claim Your 40% Coupon",
   url: LITBUY_SIGNUP_URL,
   headline: LITBUY_COUPONS_OFFER.headline,
   description: LITBUY_COUPONS_OFFER.subline,

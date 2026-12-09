@@ -9,9 +9,9 @@ import RegisterLink from "./RegisterLink";
 
 const POPUP_LOCATION = "coupon_popup";
 
-/** "40% OFF" → "40" ; "$500" stays "$500". Keeps the popup in sync with the coupon page. */
+/** "40% OFF" → "40". Keeps the popup in sync with the coupon page. */
 const SHIPPING_PERCENT = LITBUY_COUPONS_OFFER.shippingDiscount.replace(/[^\d]/g, "");
-const WELCOME_PACK = LITBUY_COUPONS_OFFER.welcomePack;
+const COUPON_COUNT = LITBUY_COUPONS_OFFER.newUserCouponCount;
 
 export default function CouponModal() {
   const { isOpen, source, closeCoupon, markClaimed } = useCoupon();
@@ -121,8 +121,8 @@ export default function CouponModal() {
               <dd className="font-extrabold">up to {SHIPPING_PERCENT}% off</dd>
             </div>
             <div className="flex items-center justify-between py-3">
-              <dt className="text-[#65635C]">Welcome coupon pack</dt>
-              <dd className="font-extrabold">up to {WELCOME_PACK}</dd>
+              <dt className="text-[#65635C]">New-user coupons</dt>
+              <dd className="font-extrabold">{COUPON_COUNT} (incl. the {SHIPPING_PERCENT}% coupon)</dd>
             </div>
             <div className="flex items-center justify-between py-3">
               <dt className="text-[#65635C]">Invite code</dt>
