@@ -20,6 +20,7 @@ const COUPON_EVENTS = [
   "coupon_hero_signup_click",
   "coupon_sticky_signup_click",
   "coupon_mid_signup_click",
+  "coupon_proof_signup_click",
 ];
 
 export type DayStatus = "no-data" | "partial-start" | "today" | "complete";

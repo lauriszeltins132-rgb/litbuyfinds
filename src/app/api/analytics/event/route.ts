@@ -33,6 +33,7 @@ const ALLOWED_EVENTS = new Set<ConversionEvent>([
   "coupon_hero_signup_click",
   "coupon_sticky_signup_click",
   "coupon_mid_signup_click",
+  "coupon_proof_signup_click",
 ]);
 
 const MAX_STRING = 160;

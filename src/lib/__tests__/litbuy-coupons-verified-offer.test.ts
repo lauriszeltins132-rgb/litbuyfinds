@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { eventToCommands } from "../analytics-durable";
 import React, { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import LitbuyCouponsPage from "../../components/LitbuyCouponsPage";
@@ -42,27 +43,64 @@ test("protected head elements are unchanged", () => {
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
 });
 
-test("owner rules: $500 never verified, 40% verified, unconfirmed account stays unverified", () => {
+const visibleText = () =>
+  html()
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
+
+test("owner rules: SMKS account confirmed, $500 still unverified", () => {
   const rows = getLitbuyCouponRows();
-  assert.equal(rows[0].status, "Check at checkout");
-  assert.equal(LITBUY_OFFER_CHECK.rows.welcomePack, null, "welcome pack stays unverified until a full pack >= $500 is captured");
-  assert.equal(rows[1].status, "Verified");
-  const page = html();
-  assert.equal(/verified[^.]{0,80}\$500|\$500[^.]{0,80}\bverified\b(?! yet)/i.test(page
-          // protected copy (§12.3): "verified (LitBuy coupon) link" describes the link, not the $500 total
-          .replace(/verified (LitBuy coupon )?link/gi, "")
-          .replace(/not verified|isn&#x27;t verified|haven&#x27;t fully verified/gi, "")), false);
-  if (!LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks) {
-    assert.equal(rows[2].status, "Check at checkout");
-    assert.ok(page.includes("Coupon wallet checked: December 9, 2026 (USD wallet)."));
-    assert.equal(page.includes("on a new LitBuy account registered"), false);
-  }
+  assert.equal(LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks, true);
+  assert.equal(rows[0].status, "Check at checkout", "welcome pack ($500)");
+  assert.equal(LITBUY_OFFER_CHECK.rows.welcomePack, null, "only a full captured pack >= $500 may verify it");
+  assert.equal(rows[1].status, "Verified", "40% shipping");
+  assert.equal(rows[2].status, "Verified", "invite code SMKS");
+  assert.equal(LITBUY_OFFER_CHECK.walletCount, 17);
   for (const hidden of ["existingAccountRule", "multipleCouponsRule", "onePerParcel"] as const) {
     assert.equal(LITBUY_OFFER_CHECK[hidden], null, hidden);
   }
-  for (const banned of ["On paper", "40% is the larger", "LitBuy advertises", "≈12%", "about 12%"]) {
-    assert.equal(page.includes(banned), false, banned);
+  const text = visibleText();
+  for (const banned of ["On paper", "40% is the larger", "LitBuy advertises", "≈12%", "about 12%", "you will get", "you'll get", "guarantee", "It doesn't reduce your coupons", "Not captured"]) {
+    assert.equal(text.toLowerCase().includes(banned.toLowerCase()), false, banned);
   }
+});
+
+test("claim audit: every visible $500 is explanatory, never verified", () => {
+  const text = visibleText();
+  // a window around each $500 (tables have no sentences): ~10 words before, ~8 after
+  const hits = [...text.matchAll(/\$500/g)].map((m) => text.slice(Math.max(0, m.index - 70), m.index + 54).trim());
+  const allowed = [
+    /Often promoted as a "\$500 coupon pack"/, // hero explanatory line
+    /The full \$500 is not verified/, // Table A footnote
+    /Does LitBuy give \$500 in coupons when you register\?/, // FAQ question (protected)
+    /It's often promoted as a \$500 coupon pack/, // that FAQ's answer
+    /we can't confirm the full \$500/, // same answer
+    /There is also a welcome coupon pack of up to \$500 on eligible new accounts, which we haven/, // §12.3
+    /Up to \$500 in welcome coupons Check at checkout/, // comparison row (spec 21 §11.2), unverified status
+    /the full \$500 total/, // Table C "Not yet checked"
+  ];
+  for (const hit of hits) {
+    assert.ok(allowed.some((re) => re.test(hit)), `unexpected $500: "${hit}"`);
+    assert.equal(/\bverified\b(?! yet)/i.test(hit.replace(/not verified|haven't fully verified/gi, "")), false, hit);
+  }
+  // CTAs and the offer card never mention $500
+  const ctas = [...html().matchAll(/<a[^>]*href="https:\/\/litbuy\.com[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+  assert.ok(ctas.length >= 4);
+  for (const label of ctas) assert.equal(label.includes("$500"), false, label);
+});
+
+test("new proof CTA reports coupon_proof_signup_click as a coupon click", () => {
+  const src = readFileSync(new URL("../../components/LitbuyCouponsPage.tsx", import.meta.url), "utf8");
+  assert.match(src, /location="litbuy_coupons_proof"\s+funnelEvent="coupon_proof_signup_click"/);
+  const cmds = eventToCommands(
+    { event: "coupon_proof_signup_click", location: "coupon_proof", variant: "mobile", href: "/litbuy-coupons", sessionId: "s1" },
+    new Date("2026-12-09T10:00:00Z")
+  );
+  assert.deepEqual(cmds[1], ["HINCRBY", "a:d:2026-12-09:place:clicks", "coupon_proof · mobile · /litbuy-coupons", "1"]);
 });
 
 test("Table A total is computed from the numeric pack", () => {
@@ -124,7 +162,7 @@ test("gallery: 4 linked, lazy, async images with alt text and size", () => {
     assert.ok(page.includes(`aria-label="Open screenshot ${i + 1} of 4 at full size"`));
     assert.ok(img.alt.length > 40);
   }
-  assert.equal((page.match(/decoding="async"/g) ?? []).length, 4);
+  assert.equal((page.match(/decoding="async"/g) ?? []).length, 5, "4 gallery images + the desktop proof thumbnail");
   assert.equal((page.match(/loading="lazy"/g) ?? []).length >= 4, true);
 });
 

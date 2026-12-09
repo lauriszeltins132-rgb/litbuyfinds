@@ -10,7 +10,8 @@ export type CouponFunnelEvent =
   | "coupon_page_view"
   | "coupon_hero_signup_click"
   | "coupon_sticky_signup_click"
-  | "coupon_mid_signup_click";
+  | "coupon_mid_signup_click"
+  | "coupon_proof_signup_click";
 
 const SESSION_KEY = "lbf-coupon-session";
 
@@ -32,7 +33,7 @@ function getSessionId(): string | undefined {
 }
 
 /**
- * @param location  which control fired (coupon_hero, coupon_hero_button, coupon_mid, coupon_sticky)
+ * @param location  which control fired (coupon_hero, coupon_hero_button, coupon_mid, coupon_proof, coupon_sticky)
  * @param destination  the outbound URL the click opens (the link's own href)
  */
 export function trackCouponFunnel(

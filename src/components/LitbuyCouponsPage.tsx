@@ -9,6 +9,7 @@ import {
   LITBUY_COUPONS_INTERNAL_LINKS,
   LITBUY_COUPONS_METADATA,
   LITBUY_COUPONS_OFFER,
+  LITBUY_COUPONS_PAGE_OFFER,
   LITBUY_COUPONS_PATH,
   LITBUY_COUPON_SIGNUP_URL,
   LITBUY_INVITE_CODE,
@@ -33,6 +34,8 @@ export default function LitbuyCouponsPage() {
   const packTotal = getLitbuyFixedCouponTotal();
   const qualifyBands = getLitbuyQualifyBands();
   const check = LITBUY_OFFER_CHECK;
+  const packCount = check.walletCount ?? 0;
+  const proofThumb = check.walletImages[0];
   const couponRows = getLitbuyCouponRows();
   const faqs = getLitbuyCouponsFaqs();
   const trustSignals = getLitbuyCouponsTrustSignals();
@@ -49,7 +52,7 @@ export default function LitbuyCouponsPage() {
           description: LITBUY_COUPONS_METADATA.description,
           path: LITBUY_COUPONS_PATH,
           couponUrl: LITBUY_COUPONS_CTA.url,
-          offerHeadline: LITBUY_COUPONS_CTA.headline,
+          offerHeadline: LITBUY_COUPONS_PAGE_OFFER.headline,
           offerDescription: LITBUY_COUPONS_CTA.description,
         })}
       />
@@ -64,15 +67,40 @@ export default function LitbuyCouponsPage() {
           <section className="overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-accent/10 via-surface to-background p-4 sm:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
               Best LitBuy coupon
+              {verifiedDate && check.accountConfirmedNewWithSmks ? ` · tested ${verifiedDate}` : ""}
             </p>
             <h1 className="mt-2 text-3xl font-black tracking-tight sm:mt-3 sm:text-4xl">
               {LITBUY_COUPONS_METADATA.h1}
             </h1>
             <p className="mt-3 text-base leading-relaxed text-foreground sm:mt-5">
-              {LITBUY_COUPONS_METADATA.heroIntro}
+              We tested LitBuy coupon code <strong>{LITBUY_INVITE_CODE}</strong> on a brand-new
+              account and received <strong>{packCount} shipping coupons</strong>, including{" "}
+              <strong>40% off international shipping</strong> with no minimum spend. Here&apos;s
+              exactly what landed in the wallet, with the original screenshots.
             </p>
 
-            <CouponPageOffer />
+            <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:items-start lg:gap-5">
+              <CouponPageOffer />
+              {proofThumb ? (
+                <a
+                  href="#proof"
+                  aria-label="See the original wallet screenshots"
+                  className="mt-5 hidden overflow-hidden rounded-2xl border border-border lg:block"
+                  style={{ aspectRatio: `${proofThumb.width} / ${Math.round(proofThumb.height / 2)}` }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static proof thumbnail, top half shown */}
+                  <img
+                    src={proofThumb.src}
+                    width={proofThumb.width}
+                    height={proofThumb.height}
+                    loading="lazy"
+                    decoding="async"
+                    alt="LitBuy wallet showing Shipping Coupon (17) and the 40% off shipping coupon"
+                    className="h-auto w-full"
+                  />
+                </a>
+              ) : null}
+            </div>
 
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Community coupon and shipping updates are also posted in the{" "}
@@ -82,35 +110,50 @@ export default function LitbuyCouponsPage() {
               .
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-accent/35 bg-background/70 px-5 py-4 text-center">
-                <p className="text-3xl font-black tracking-tight text-accent sm:text-4xl">
-                  {LITBUY_COUPONS_OFFER.welcomePack}
-                </p>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted">
-                  {LITBUY_COUPONS_OFFER.welcomePackLabel}
-                </p>
+            {packTotal && packCount ? (
+              <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+                {[
+                  { big: String(packCount), small: "shipping coupons in our test wallet" },
+                  { big: packTotal.total, small: `in ${packTotal.qty} fixed-value coupons` },
+                  { big: "30 days", small: "to use the 40% coupon" },
+                ].map((tile) => (
+                  <div
+                    key={tile.small}
+                    className="rounded-2xl border border-accent/35 bg-background/70 px-2 py-3 text-center sm:px-4 sm:py-4"
+                  >
+                    <p className="text-xl font-black tracking-tight text-accent sm:text-3xl">{tile.big}</p>
+                    <p className="mt-1 text-[11px] font-bold uppercase leading-tight tracking-wide text-muted sm:text-xs">
+                      {tile.small}
+                    </p>
+                  </div>
+                ))}
               </div>
-              <div className="rounded-2xl border border-accent/35 bg-background/70 px-5 py-4 text-center">
-                <p className="text-3xl font-black tracking-tight text-accent sm:text-4xl">
-                  {LITBUY_COUPONS_OFFER.shippingDiscount}
-                </p>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted">
-                  {LITBUY_COUPONS_OFFER.shippingDiscountLabel}
-                </p>
-              </div>
-            </div>
-            <p className="mt-4 text-sm font-semibold text-foreground">
-              {LITBUY_COUPONS_OFFER.headline}
+            ) : null}
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              Often promoted as a &quot;{LITBUY_COUPONS_OFFER.welcomePack} coupon pack&quot;. Here&apos;s
+              what we could document →{" "}
+              <a href="#coupon-pack" className="font-semibold text-accent hover:underline">
+                see the full breakdown
+              </a>
+              . Offers can change; your wallet after sign-up shows your exact coupons.
             </p>
-            <p className="mt-1 text-xs text-muted">{LITBUY_COUPONS_OFFER.disclaimer}</p>
             <p className="mt-3 text-sm font-bold text-foreground">
               LitBuy coupon / invite code:{" "}
               <span className="rounded-md bg-accent/15 px-2 py-0.5 font-black text-accent">
                 {LITBUY_INVITE_CODE}
               </span>
             </p>
-            {checkLine && check.verifiedIso ? (
+            {check.accountConfirmedNewWithSmks && verifiedDate && check.verifiedIso ? (
+              <p className="mt-3 text-sm text-muted">
+                <strong className="text-foreground">
+                  Verified <time dateTime={check.verifiedIso}>{verifiedDate}</time>
+                </strong>{" "}
+                on a new LitBuy account registered with code {LITBUY_INVITE_CODE} ·{" "}
+                <a href="#proof" className="font-semibold text-accent hover:underline">
+                  See screenshots ↓
+                </a>
+              </p>
+            ) : checkLine && check.verifiedIso ? (
               <p className="mt-3 text-sm text-muted">
                 <time dateTime={check.verifiedIso}>{checkLine}</time>
               </p>
@@ -122,22 +165,16 @@ export default function LitbuyCouponsPage() {
                 funnelLocation="coupon_hero_button"
                 className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-sm font-black text-background transition hover:opacity-90"
               >
-                {LITBUY_COUPONS_CTA.label}
+                {LITBUY_COUPONS_PAGE_OFFER.ctaLabel}
               </RegisterLink>
             </div>
           </section>
 
           {/* Affiliate disclosure */}
           <p className="mt-6 rounded-2xl border border-border bg-surface/30 px-4 py-3 text-sm leading-relaxed text-muted">
-            <strong className="text-foreground">How this page works:</strong> LitBuy Finds is
-            an independent site, not run by LitBuy.{" "}
-            <strong className="text-foreground">{LITBUY_INVITE_CODE} is our referral code:</strong>{" "}
-            if you register with it, LitBuy may reward us. It doesn&apos;t reduce your coupons.
-            {verifiedDate
-              ? check.accountConfirmedNewWithSmks
-                ? ` We last verified the offer on ${verifiedDate}.`
-                : ` We last checked the coupon wallet on ${verifiedDate}.`
-              : ""}
+            <strong className="text-foreground">Independent site.</strong> LitBuy Finds isn&apos;t
+            run by LitBuy. {LITBUY_INVITE_CODE} is our referral code: if you register with it,
+            LitBuy may reward us.
           </p>
 
           {/* Trust signals */}
@@ -155,6 +192,83 @@ export default function LitbuyCouponsPage() {
             ))}
           </ul>
 
+          {/* Promo + proof (file 23 §3) */}
+          {verifiedDate && check.accountConfirmedNewWithSmks && packTotal && packCount ? (
+            <section className="mt-12">
+              <h2 className="text-xl font-black text-foreground">
+                What our {LITBUY_INVITE_CODE} sign-up received
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[
+                  {
+                    title: "40% off your shipping",
+                    body: "A 40% international shipping coupon with no minimum shipping fee, valid for 30 days. Shipping is often the biggest cost of a haul, so this is the coupon to plan your first parcel around.",
+                  },
+                  {
+                    title: "Coupons for small and big hauls",
+                    body: `${packTotal.qty} fixed-value shipping coupons worth ${packTotal.total} in total, from $1.76 to $106.02. Each unlocks at its own minimum shipping fee, from $0 to $883.33. Bigger parcels unlock bigger coupons.`,
+                  },
+                  {
+                    title: "Ready in your wallet",
+                    body: `All ${packCount} coupons appeared in ${check.walletMenuPath ?? "your LitBuy coupon wallet"} on registration day. Nothing to hunt for later.`,
+                  },
+                ].map((card) => (
+                  <div key={card.title} className="rounded-2xl border border-accent/30 bg-accent/5 p-4">
+                    <p className="font-black text-foreground">{card.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{card.body}</p>
+                  </div>
+                ))}
+              </div>
+              <h3 id="proof" className="mt-8 scroll-mt-24 text-base font-black text-foreground">
+                Original screenshots from our test account
+              </h3>
+              {check.walletImages.length > 0 ? (
+                <figure className="mt-4">
+                  <p className="text-xs font-semibold text-muted sm:hidden" aria-hidden>
+                    Swipe to see all {check.walletImages.length} screenshots →
+                  </p>
+                  <div className="-mx-4 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
+                    {check.walletImages.map((img, i) => (
+                      <a
+                        key={img.src}
+                        href={img.src}
+                        aria-label={`Open screenshot ${i + 1} of ${check.walletImages.length} at full size`}
+                        className="w-[72vw] max-w-[280px] shrink-0 snap-start sm:w-auto"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static proof screenshots with fixed size */}
+                        <img
+                          src={img.src}
+                          width={img.width}
+                          height={img.height}
+                          loading="lazy"
+                          decoding="async"
+                          alt={img.alt}
+                          className="h-auto w-full rounded-2xl border border-border"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                  {check.galleryCaption ? (
+                    <figcaption className="mt-2 text-xs text-muted">{check.galleryCaption}</figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
+              <div className="mt-5 text-center sm:text-left">
+                <RegisterLink
+                  location="litbuy_coupons_proof"
+                  funnelEvent="coupon_proof_signup_click"
+                  funnelLocation="coupon_proof"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-black text-background transition hover:opacity-90"
+                >
+                  Claim your 40% shipping coupon
+                </RegisterLink>
+                <p className="mt-2 text-xs text-muted">
+                  Register with code {LITBUY_INVITE_CODE} · check your own wallet right after sign-up.
+                </p>
+              </div>
+            </section>
+          ) : null}
+
           {/* What are LitBuy coupons */}
           <section className="mt-12">
             <h2 className="text-xl font-black text-foreground">
@@ -163,9 +277,10 @@ export default function LitbuyCouponsPage() {
             <p className="mt-3 text-base leading-relaxed text-muted">
               LitBuy coupons are registration and checkout discounts for shoppers
               who buy Weidian and Taobao finds through the LitBuy agent. The main
-              offer tracked on this LitBuy coupons page is a new-user welcome pack
-              (up to $500 in account coupons) plus international shipping savings
-              when you register through our verified link. Product prices on{" "}
+              offer tracked on this LitBuy coupons page is a new-user pack of
+              shipping coupons (17 in our December 2026 test: a 40% coupon plus
+              $409.89 in fixed-value coupons) when you register through our link.
+              Product prices on{" "}
               <Link href="/litbuy-finds" className="font-semibold text-accent hover:underline">
                 LitBuy Finds
               </Link>{" "}
@@ -294,27 +409,23 @@ export default function LitbuyCouponsPage() {
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
               Register a new LitBuy account through the button below to claim the
-              working LitBuy coupon — up to{" "}
-              <strong className="text-foreground">$500 in welcome coupons</strong>{" "}
-              plus{" "}
-              <strong className="text-foreground">40% off international shipping</strong>.{" "}
+              working LitBuy coupon:{" "}
+              <strong className="text-foreground">40% off international shipping</strong> plus{" "}
+              <strong className="text-foreground">16 more shipping coupons</strong> (see the
+              breakdown below).{" "}
               {verifiedDate
-                ? `This is the referral offer whose coupon wallet we last checked on ${verifiedDate}, not a third-party code generator.${
-                    check.pack.length > 0 ? " The breakdown below shows what we confirmed." : ""
-                  }`
+                ? `This is the referral offer whose coupon wallet we last checked on ${verifiedDate}, not a third-party code generator.`
                 : "This is our referral offer, not a third-party code generator."}
             </p>
             <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/5 p-5">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <p className="text-2xl font-black text-accent sm:text-3xl">
-                  {LITBUY_COUPONS_OFFER.welcomePack}
-                </p>
-                <p className="text-2xl font-black text-accent sm:text-3xl">
                   {LITBUY_COUPONS_OFFER.shippingDiscount}
                 </p>
+                <p className="text-2xl font-black text-accent sm:text-3xl">{packCount} coupons</p>
               </div>
               <p className="mt-2 text-lg font-black text-foreground">
-                {LITBUY_COUPONS_CTA.headline}
+                {LITBUY_COUPONS_PAGE_OFFER.headline}
               </p>
               <p className="mt-2 text-sm text-muted">
                 {LITBUY_COUPONS_CTA.description}
@@ -385,37 +496,6 @@ export default function LitbuyCouponsPage() {
                     </li>
                   ))}
                 </ul>
-              ) : null}
-              {check.walletImages.length > 0 ? (
-                <figure className="mt-5">
-                  <p className="text-xs font-semibold text-muted sm:hidden" aria-hidden>
-                    Swipe to see all {check.walletImages.length} screenshots →
-                  </p>
-                  <div className="-mx-4 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
-                    {check.walletImages.map((img, i) => (
-                      <a
-                        key={img.src}
-                        href={img.src}
-                        aria-label={`Open screenshot ${i + 1} of ${check.walletImages.length} at full size`}
-                        className="w-[72vw] max-w-[280px] shrink-0 snap-start sm:w-auto"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element -- static proof screenshots with fixed size */}
-                        <img
-                          src={img.src}
-                          width={img.width}
-                          height={img.height}
-                          loading="lazy"
-                          decoding="async"
-                          alt={img.alt}
-                          className="h-auto w-full rounded-2xl border border-border"
-                        />
-                      </a>
-                    ))}
-                  </div>
-                  {check.galleryCaption ? (
-                    <figcaption className="mt-2 text-xs text-muted">{check.galleryCaption}</figcaption>
-                  ) : null}
-                </figure>
               ) : null}
               {qualifyBands.length > 0 ? (
                 <>
@@ -526,9 +606,8 @@ export default function LitbuyCouponsPage() {
               </li>
               <li>
                 Add items to your cart and confirm the{" "}
-                <strong className="text-foreground">$500 coupon pack</strong> and{" "}
-                <strong className="text-foreground">40% shipping discount</strong>{" "}
-                appear at checkout before you pay.
+                <strong className="text-foreground">40% shipping coupon</strong> and your
+                other shipping coupons appear at checkout before you pay.
               </li>
             </ol>
           </section>
@@ -617,8 +696,8 @@ export default function LitbuyCouponsPage() {
             <h2 className="text-xl font-black text-foreground">Coupon benefits</h2>
             <ul className="mt-4 space-y-2 text-base leading-relaxed text-muted">
               <li>
-                Up to <strong className="text-foreground">$500 in LitBuy welcome coupons</strong>{" "}
-                on eligible new accounts
+                <strong className="text-foreground">17 LitBuy shipping coupons</strong> in our new
+                test account, including $409.89 in fixed-value coupons
               </li>
               <li>
                 Up to <strong className="text-foreground">40% off international shipping</strong>{" "}
@@ -686,8 +765,9 @@ export default function LitbuyCouponsPage() {
             <p className="mt-3 text-base leading-relaxed text-muted">
               Product prices on LitBuy Finds are separate from coupons. For many
               hauls, international freight is a significant line item — the LitBuy
-              shipping coupon (up to 40% off) plus the welcome coupon pack (up to
-              $500) can reduce your first haul cost. Savings vary by weight,
+              shipping coupon (40% off in our test, no minimum) plus fixed-value
+              shipping coupons from $1.76 to $106.02 can reduce your first haul cost.
+              Which coupon saves more depends on your shipping fee. Savings vary by weight,
               destination, and shipping line. Confirm totals on LitBuy before paying.
             </p>
           </section>
@@ -700,8 +780,8 @@ export default function LitbuyCouponsPage() {
             <p className="mt-3 text-base leading-relaxed text-muted">
               LitBuy Finds pairs verified LitBuy coupon links with a searchable catalog
               of real products — spreadsheet finds, QC references, category
-              browsing, and LitBuy AI. Claim the $500 welcome coupons and shipping
-              discount once, then discover items worth buying without hunting expired
+              browsing, and LitBuy AI. Claim the new-user shipping coupons once,
+              then discover items worth buying without hunting expired
               LitBuy promo codes on random blogs.
             </p>
             <div className="mt-6 rounded-2xl border border-accent/25 bg-accent/5 p-5">
@@ -709,14 +789,14 @@ export default function LitbuyCouponsPage() {
                 Ready to claim your LitBuy coupon?
               </p>
               <p className="mt-1 text-sm text-muted">
-                {LITBUY_COUPONS_OFFER.headline} — free registration through our
+                {LITBUY_COUPONS_PAGE_OFFER.headline} — free registration through our
                 verified link.
               </p>
               <RegisterLink
                 location="litbuy_coupons_footer"
                 className="mt-4 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-bold text-background hover:opacity-90"
               >
-                {LITBUY_COUPONS_CTA.label}
+                {LITBUY_COUPONS_PAGE_OFFER.ctaLabel}
               </RegisterLink>
             </div>
           </section>

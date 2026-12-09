@@ -23,7 +23,8 @@ export type ConversionEvent =
   | "coupon_page_view"
   | "coupon_hero_signup_click"
   | "coupon_sticky_signup_click"
-  | "coupon_mid_signup_click";
+  | "coupon_mid_signup_click"
+  | "coupon_proof_signup_click";
 
 export type ConversionPayload = {
   location?: string;

@@ -46,6 +46,7 @@ function placementFor(body: EventBody): { key: string; kind: "impr" | "clicks" }
     case "coupon_hero_signup_click":
     case "coupon_sticky_signup_click":
     case "coupon_mid_signup_click":
+    case "coupon_proof_signup_click":
       return { key: couponPlacement(body), kind: "clicks" };
     default:
       return null;

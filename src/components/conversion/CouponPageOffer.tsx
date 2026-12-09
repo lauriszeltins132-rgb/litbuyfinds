@@ -4,10 +4,21 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import RegisterLink from "@/components/RegisterLink";
 import { trackCouponFunnel, trackCouponPageView } from "@/lib/coupon-funnel";
-import { LITBUY_COUPONS_OFFER, LITBUY_INVITE_CODE } from "@/lib/litbuy-coupons-page";
+import {
+  LITBUY_COUPONS_OFFER,
+  LITBUY_INVITE_CODE,
+  LITBUY_OFFER_CHECK,
+  getLitbuyFixedCouponTotal,
+} from "@/lib/litbuy-coupons-page";
 
 const SHIPPING_PERCENT = LITBUY_COUPONS_OFFER.shippingDiscount.replace(/\s*OFF$/i, "");
 const CLAIM_LABEL = `Claim Your ${SHIPPING_PERCENT} Coupon`;
+/** Page-local card copy (file 23 §2), only from the recorded check. */
+const FIXED = getLitbuyFixedCouponTotal();
+const MORE_COUPONS =
+  FIXED && LITBUY_OFFER_CHECK.walletCount
+    ? `+ ${LITBUY_OFFER_CHECK.walletCount - 1} more shipping coupons, including ${FIXED.qty} fixed-value coupons worth ${FIXED.total} in total`
+    : null;
 
 /** Bottom dock plus the LitBuy AI button. A claim control in this band is covered. */
 const MOBILE_OBSTRUCTION_PX = 176;
@@ -108,15 +119,17 @@ export default function CouponPageOffer() {
     <>
       <div className="mt-3 rounded-2xl border border-accent/30 bg-panel px-3.5 py-2.5 shadow-[0_8px_24px_rgba(26,25,22,0.05)] sm:mt-5 sm:px-5 sm:py-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-          Current new user offer
+          New-user offer with code {LITBUY_INVITE_CODE}
         </p>
         <p className="mt-0.5 text-[1.28rem] font-black uppercase leading-none tracking-tight text-foreground sm:mt-1 sm:text-3xl sm:leading-none">
-          Up to {SHIPPING_PERCENT} off shipping
+          {SHIPPING_PERCENT} off shipping
         </p>
-        <p className="mt-1 text-[13px] leading-snug text-muted sm:mt-2 sm:text-sm">
-          Plus a welcome coupon pack of up to {LITBUY_COUPONS_OFFER.welcomePack} for
-          eligible new LitBuy accounts.
+        <p className="mt-1 text-[13px] font-semibold leading-snug text-foreground sm:mt-2 sm:text-sm">
+          No minimum shipping fee · valid 30 days
         </p>
+        {MORE_COUPONS ? (
+          <p className="mt-0.5 text-[13px] leading-snug text-muted sm:text-sm">{MORE_COUPONS}</p>
+        ) : null}
         <p className="mt-1.5 text-sm font-bold text-foreground sm:mt-3">
           Invite code{" "}
           <span className="rounded-md bg-accent/15 px-2 py-0.5 font-black tracking-wide text-accent">
@@ -134,7 +147,8 @@ export default function CouponPageOffer() {
           {CLAIM_LABEL}
         </RegisterLink>
         <p className="mt-1.5 text-center text-[11px] text-muted sm:mt-2 sm:text-xs">
-          Create a free LitBuy account with invite code {LITBUY_INVITE_CODE}.
+          Opens LitBuy sign-up with code {LITBUY_INVITE_CODE}. Our test account got its
+          coupons on registration day.
         </p>
       </div>
       {stickyBar}

@@ -302,7 +302,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       },
       {
         question: "What is the latest LitBuy discount in 2026?",
-        answer: `The latest verified bundle is up to ${LITBUY_COUPONS_OFFER.welcomePack} in welcome coupons plus up to ${LITBUY_COUPONS_OFFER.shippingDiscount} off international shipping via verified registration.`,
+        answer: `The current bundle is promoted as up to ${LITBUY_COUPONS_OFFER.welcomePack}; on /litbuy-coupons we document what a new SMKS account actually received.`,
       },
       {
         question: "How often is this 2026 page updated?",

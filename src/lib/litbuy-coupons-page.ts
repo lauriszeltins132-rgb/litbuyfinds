@@ -43,8 +43,11 @@ export type LitbuyOfferCheck = {
   /** Owner confirmed the account was new on that date and registered with invite code SMKS. */
   accountConfirmedNewWithSmks: boolean;
   /** inviteCode follows accountConfirmedNewWithSmks. */
+  /** welcomePack becomes "Verified" only when a check captures the full pack and it totals at least $500. */
   rows: { welcomePack: RowCheck; shippingDiscount: RowCheck; freeAccount: RowCheck };
   packIntro: string | null;
+  /** Coupon count on the wallet tab ("Shipping Coupon(17)"), confirmed by the owner. */
+  walletCount: number | null;
   /** Numeric source of truth for the fixed coupons seen: Table A's total and Table B come from it. */
   fixedCoupons: ReadonlyArray<{ value: number; minimum: number; qty: number }>;
   /** Table A rows, copied exactly from the record. */
@@ -66,8 +69,6 @@ export type LitbuyOfferCheck = {
   existingAccountRule: string | null;
   /** Exact rule seen for using more than one coupon on a parcel. */
   multipleCouponsRule: string | null;
-  /** Appended to the existing "Does LitBuy give $500…" answer. */
-  fiveHundredNote: string | null;
   /** Appended to the existing "Do LitBuy coupons expire?" answer. */
   validityNote: string | null;
   walletImages: ReadonlyArray<{ src: string; width: number; height: number; alt: string }>;
@@ -83,10 +84,11 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
   verifiedIso: "2026-12-09",
   country: null,
   currency: "USD",
-  accountConfirmedNewWithSmks: false,
+  accountConfirmedNewWithSmks: true, // owner confirmation 2026-12-09 (file 23 §0 C1)
   rows: { welcomePack: null, shippingDiscount: "Verified", freeAccount: null },
   packIntro:
-    "This is what the LitBuy coupon wallet showed on December 9, 2026: 17 shipping coupons and 0 product coupons. The coupons cut the international shipping fee, not item prices. Each fixed coupon needs a minimum shipping fee. Below are the 16 coupons in our screenshots; one more wasn't captured.",
+    "This is what the LitBuy coupon wallet showed on December 9, 2026: 17 shipping coupons and 0 product coupons. The coupons cut the international shipping fee, not item prices. Each fixed coupon needs a minimum shipping fee. Below are the 16 coupons individually visible in our screenshots, plus one more that isn't.",
+  walletCount: 17,
   fixedCoupons: [
     { value: 106.02, minimum: 883.33, qty: 2 },
     { value: 42.4, minimum: 353.23, qty: 2 },
@@ -107,12 +109,12 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
     { coupon: "$4.24 off", qty: "2", minimum: "$35.17", validity: "Dec 31, 2026", dateVisible: "2 of 2" },
     { coupon: "$3.53 off", qty: "1", minimum: "$0", validity: "not visible", dateVisible: "0 of 1 (cut off)" },
     { coupon: "$1.76 off", qty: "2", minimum: "$0", validity: "Dec 31, 2026 and Dec 31, 2027", dateVisible: "2 of 2" },
-    { coupon: "Not captured", qty: "1", minimum: "—", validity: "—", dateVisible: "—" },
+    { coupon: "1 more coupon (not individually visible in our screenshots)", qty: "1", minimum: "—", validity: "—", dateVisible: "—" },
   ],
   packFootnotes: [
     {
       lead: "The full $500 is not verified.",
-      text: "The 15 fixed coupons we captured add up to $409.89, plus the 40% coupon. One coupon wasn't captured.",
+      text: "The 15 fixed coupons we captured add up to $409.89, plus the 40% coupon. The 17th coupon isn't individually visible in our screenshots.",
     },
     {
       text: "Dates are from the wallet we checked on December 9, 2026, when the coupons were issued. Accounts created later may get different dates.",
@@ -123,7 +125,7 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
   checked:
     "17 shipping coupons, 0 product coupons; the values, minimums and dates above; the 40% coupon (no minimum, 30 days); where coupons appear (Wallet → Coupon → Shipping Coupon).",
   notChecked:
-    "the 17th coupon; the full $500 total; any cap on the 40% coupon; whether coupons combine on one parcel; eligibility for existing accounts or by region.",
+    "the 17th coupon's value; the full $500 total; any cap on the 40% coupon; whether coupons combine on one parcel; eligibility for existing accounts or by region.",
   shippingOnly: true,
   shippingOnlyNote: "Our wallet held only shipping coupons (Product Coupon: 0).",
   minimumNote: "Minimums in our check ranged from $0 to $883.33.",
@@ -133,8 +135,6 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
   onePerParcel: null,
   existingAccountRule: null,
   multipleCouponsRule: null,
-  fiveHundredNote:
-    "In our December 9, 2026 check we captured $409.89 in fixed shipping coupons plus a 40% shipping coupon. One coupon wasn't captured, so the full $500 isn't verified yet.",
   validityNote:
     "In our December 9, 2026 check, the 40% shipping coupon was valid for 30 days (until January 8, 2027). 10 of the 11 fixed coupons whose dates were visible ran until December 31, 2026, and one $1.76 coupon until December 31, 2027. Four dates were cut off in our screenshots. Check the dates in your own wallet.",
   walletImages: [
@@ -163,7 +163,7 @@ export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
       alt: "LitBuy wallet shipping coupons: two USD 4.24 coupons (minimum $35.17), USD 1.76 off and USD 3.53 off (minimum $0)",
     },
   ],
-  galleryCaption: "Our LitBuy coupon wallet on December 9, 2026: 16 of 17 coupons visible.",
+  galleryCaption: "Our LitBuy wallet on December 9, 2026: 16 of the 17 coupons are individually visible.",
 };
 
 export const LITBUY_OFFER_VERIFIED_ISO = LITBUY_OFFER_CHECK.verifiedIso;
@@ -269,13 +269,17 @@ export function getLitbuyCouponRows(): LitbuyCouponRow[] {
   ];
 }
 
+/** Owner approved the tested-offer meta on 2026-12-09 ("Yes, new meta"). false restores the previous meta. */
+const USE_TESTED_OFFER_META = true;
+const TESTED_OFFER_META =
+  "We tested LitBuy coupon code SMKS on a new account: 17 shipping coupons, incl. 40% off shipping + $409.89 in fixed coupons. Original screenshots inside.";
+const PREVIOUS_META =
+  "Claim the working LitBuy coupon for 2026 — up to $500 in welcome coupons plus 40% off shipping when you register. Verified LitBuy coupon codes, promo offers and referral bonuses updated regularly.";
+
 export const LITBUY_COUPONS_METADATA = {
   title: "Best LitBuy Coupon Codes (2026) | $500 + 40% Off Promo",
-  description:
-    "Claim the working LitBuy coupon for 2026 — up to $500 in welcome coupons plus 40% off shipping when you register. Verified LitBuy coupon codes, promo offers and referral bonuses updated regularly.",
+  description: USE_TESTED_OFFER_META ? TESTED_OFFER_META : PREVIOUS_META,
   h1: "Best LitBuy Coupon Codes",
-  heroIntro:
-    "This is the canonical LitBuy coupon page for litbuyfinds.io. New users who register through our verified link can unlock up to $500 in LitBuy welcome coupons plus up to 40% off international shipping. We track working LitBuy coupon codes and promo offers here — confirm the live discount on LitBuy checkout before paying.",
 };
 
 export const LITBUY_COUPONS_FAQS = [
@@ -287,7 +291,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "What is the best LitBuy coupon code in 2026?",
     answer:
-      "The best working LitBuy coupon on LitBuy Finds bundles a new-user welcome pack (up to $500 in coupons) with up to 40% off international shipping when you register through our verified referral link. LitBuy may show additional promo codes at checkout — always verify the live offer on litbuy.com.",
+      "The best working LitBuy coupon on LitBuy Finds is code SMKS: our new test account received 17 shipping coupons, including 40% off international shipping and $409.89 in fixed-value coupons. Always check your own wallet and the live total at checkout.",
   },
   {
     question: "How do LitBuy coupon codes work?",
@@ -302,9 +306,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Does LitBuy give $500 in coupons when you register?",
     answer:
-      `Eligible new accounts can receive up to $500 in LitBuy welcome coupons through the registration promotion linked on this page, plus shipping savings. The exact coupon breakdown appears in your LitBuy account after signup — confirm before your first haul.${
-        LITBUY_OFFER_CHECK.fiveHundredNote ? ` ${LITBUY_OFFER_CHECK.fiveHundredNote}` : ""
-      }`,
+      "It's often promoted as a $500 coupon pack. Our new SMKS test account (December 9, 2026) received 17 shipping coupons: a 40% shipping coupon plus 15 fixed-value coupons worth $409.89. The 17th coupon isn't individually visible in our screenshots, so we can't confirm the full $500. The exact pack appears in your wallet after sign-up.",
   },
   {
     question: "What is the difference between a LitBuy coupon and referral code?",
@@ -319,7 +321,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Do LitBuy coupons expire?",
     answer:
-      `LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If checkout does not show the expected $500 pack or shipping discount, check LitBuy's live promotions page.${LITBUY_OFFER_CHECK.validityNote ? ` ${LITBUY_OFFER_CHECK.validityNote}` : ""}`,
+      `LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If your wallet or checkout does not show the expected coupons, check LitBuy's live promotions page.${LITBUY_OFFER_CHECK.validityNote ? ` ${LITBUY_OFFER_CHECK.validityNote}` : ""}`,
   },
   {
     question: "How are agent coupon updates tracked?",
@@ -329,7 +331,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "How much can I save with a LitBuy coupon?",
     answer:
-      "New users may save with up to $500 in welcome coupons plus up to 40% off international shipping on registration. Product prices are separate — shipping is often the largest haul cost, so the shipping coupon alone can materially reduce your first parcel fee.",
+      "Our new test account received a 40% international shipping coupon (no minimum) plus fixed-value shipping coupons from $1.76 to $106.02. How much you save depends on your shipping fee and on which coupon applies. Product prices are separate; shipping is often the largest haul cost.",
   },
   {
     question: "Why use LitBuy Finds for coupon links?",
@@ -438,22 +440,25 @@ export const LITBUY_COUPONS_DISCOVERY_LINKS = [
   },
 ] as const;
 
-/** Trust signals limited to what we actually do; the dated one appears only after a recorded check. */
+/** Trust strip (file 23 §2): every line is provable from the record. */
 export function getLitbuyCouponsTrustSignals(): string[] {
-  const date = getLitbuyCouponsLastUpdated();
+  const c = LITBUY_OFFER_CHECK;
+  const short = c.verifiedIso
+    ? new Date(c.verifiedIso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    : null;
   return [
-    ...(date
-      ? [
-          LITBUY_OFFER_CHECK.accountConfirmedNewWithSmks
-            ? `Offer checked on a new LitBuy account on ${date}`
-            : `Coupon wallet checked on ${date}`,
-        ]
-      : []),
-    "Coupon table changed only after a new check",
-    `Registration link carries invite code ${LITBUY_INVITE_CODE}`,
-    'Rows we couldn\'t confirm are marked "Check at checkout"',
+    ...(short && c.accountConfirmedNewWithSmks ? [`Tested on a new ${LITBUY_INVITE_CODE} account · ${short}`] : []),
+    ...(c.walletImages.length > 0 ? ["Original wallet screenshots (cropped, not edited)"] : []),
+    ...(c.pack.length > 0 ? ["Exact coupon values, minimums and expiry dates"] : []),
+    "Independent · referral disclosed",
   ];
 }
+
+/** Page-local offer wording (file 23 §1). The shared LITBUY_COUPONS_OFFER feeds the frozen sitewide header and modal. */
+export const LITBUY_COUPONS_PAGE_OFFER = {
+  headline: "40% Off Shipping + 17 New-User Shipping Coupons",
+  ctaLabel: `Claim 40% Off Shipping with ${LITBUY_INVITE_CODE}`,
+} as const;
 
 export const LITBUY_COUPONS_CTA = {
   label: "Claim $500 Coupon + 40% Off",
