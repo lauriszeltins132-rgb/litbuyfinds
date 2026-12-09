@@ -40,7 +40,12 @@ const OFFER_COPY: CouponOfferCopy = {
   claim: card.claim,
   stickyText: card.stickyText,
   stickyClaim: card.stickyClaim,
-  underCta: <strong className="text-foreground">{card.underCta}</strong>,
+  underCta: (
+    <>
+      <strong className="text-foreground">{card.underCta}</strong>
+      <span className="mt-0.5 block">{card.adLabel}</span>
+    </>
+  ),
   other: card.other ? (
     <>
       <strong className="text-foreground">{card.other.lead}</strong> {card.other.text}{" "}
@@ -277,6 +282,7 @@ export default function LitbuyGutscheinePage() {
               >
                 {card.claim}
               </RegisterLink>
+              <p className="mt-1.5 text-[11px] text-muted sm:text-xs">{card.adLabel}</p>
             </div>
           </section>
 

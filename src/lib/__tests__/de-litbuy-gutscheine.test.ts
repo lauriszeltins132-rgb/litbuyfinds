@@ -101,3 +101,8 @@ test("no unverified claims: no 'better' verdict while the 40 % cap is unknown, n
   assert.ok(!/Viele deutsche Seiten/.test(text));
   assert.equal(DE_OFFER_CARD.claim, "40\u00a0% Versandrabatt sichern →");
 });
+
+test("every affiliate CTA carries the advertising label", () => {
+  assert.match(DE_OFFER_CARD.adLabel, /^Werbung: Affiliate-Link\./);
+  assert.match(DE_OFFER_CARD.stickyText, /· Werbung$/);
+});

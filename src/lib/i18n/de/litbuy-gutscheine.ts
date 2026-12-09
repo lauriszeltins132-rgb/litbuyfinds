@@ -97,9 +97,11 @@ export const DE_OFFER_CARD = {
   copied: "Kopiert!",
   copiedAnnouncement: `Code ${CODE} kopiert`,
   claim: `${PCT} Versandrabatt sichern →`,
-  stickyText: `${PCT} auf den Versand`,
+  stickyText: `${PCT} auf den Versand · Werbung`,
   stickyClaim: `${PCT} Versandrabatt sichern`,
   underCta: "Der Code ist über den Link schon eingetragen.",
+  // Advertising label next to every affiliate CTA (German labelling of commercial content).
+  adLabel: "Werbung: Affiliate-Link. Wir erhalten ggf. eine Provision, dein Preis bleibt gleich.",
   other:
     FIXED && COUNT
       ? {
