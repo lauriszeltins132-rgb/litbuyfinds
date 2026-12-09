@@ -1,4 +1,3 @@
-import { getDatasetSyncedIso } from "./catalog-meta";
 import { LITBUY_INVITE_CODE, LITBUY_SIGNUP_URL } from "./constants";
 import { formatContentDate } from "./content-dates";
 
@@ -30,42 +29,101 @@ export const LITBUY_COUPONS_OFFER = {
     "Offers apply to eligible new LitBuy accounts. Confirm the live coupon total on LitBuy checkout before paying.",
 } as const;
 
+export type LitbuyCouponStatus = "Verified" | "Check at checkout" | "Not seen in our check";
+
+/** What one row looked like on the new-account check; null = not checked (renders "Check at checkout"). */
+type RowCheck = "Verified" | "Not seen in our check" | null;
+
+export type LitbuyOfferCheck = {
+  /** YYYY-MM-DD of the new-account check. */
+  verifiedIso: string | null;
+  country: string | null;
+  rows: { welcomePack: RowCheck; shippingDiscount: RowCheck; inviteCode: RowCheck; freeAccount: RowCheck };
+  /** Coupon wallet contents, copied exactly (currency as shown). */
+  pack: ReadonlyArray<{ coupon: string; minimum: string; validity: string }>;
+  /** Sentence about the percentage coupon (minimum and cap), exactly as observed. */
+  percentCouponNote: string | null;
+  /** true only if the check confirmed coupons apply to international shipping, not item prices. */
+  shippingOnly: boolean | null;
+  emailVerificationRequired: boolean | null;
+  /** Menu path to the coupon wallet, e.g. "Account → My coupons". */
+  walletMenuPath: string | null;
+  onePerParcel: boolean | null;
+  /** Exact rule seen for adding an invite code to an existing account. */
+  existingAccountRule: string | null;
+  /** Exact rule seen for using more than one coupon on a parcel. */
+  multipleCouponsRule: string | null;
+  /** Validity as seen, e.g. "30 days from registration". */
+  validity: string | null;
+  walletImage: { src: string; width: number; height: number } | null;
+};
+
+/**
+ * Set by hand from ~/gsc-reports/litbuyfinds/2026-12-09/22-litbuy-offer-verification-record.md.
+ * Never derived from catalog sync or build time. Every null hides the text that depends on it.
+ * TODO(owner verification): fill from the record before merge; the merge-gate test fails until verifiedIso is set.
+ */
+export const LITBUY_OFFER_CHECK: LitbuyOfferCheck = {
+  verifiedIso: null,
+  country: null,
+  rows: { welcomePack: null, shippingDiscount: null, inviteCode: null, freeAccount: null },
+  pack: [],
+  percentCouponNote: null,
+  shippingOnly: null,
+  emailVerificationRequired: null,
+  walletMenuPath: null,
+  onePerParcel: null,
+  existingAccountRule: null,
+  multipleCouponsRule: null,
+  validity: null,
+  walletImage: null,
+};
+
+export const LITBUY_OFFER_VERIFIED_ISO = LITBUY_OFFER_CHECK.verifiedIso;
+export const LITBUY_OFFER_VERIFIED_COUNTRY = LITBUY_OFFER_CHECK.country;
+
 export type LitbuyCouponRow = {
   coupon: string;
   discount: string;
-  status: "Active" | "Check at checkout";
+  status: LitbuyCouponStatus;
   updated: string;
 };
 
-export function getLitbuyCouponsLastUpdated(): string {
-  return formatContentDate(getDatasetSyncedIso());
+/** Date of the last genuine new-account offer check, or null if none is recorded. */
+export function getLitbuyCouponsLastUpdated(): string | null {
+  return LITBUY_OFFER_CHECK.verifiedIso ? formatContentDate(LITBUY_OFFER_CHECK.verifiedIso) : null;
+}
+
+function rowStatus(check: RowCheck): LitbuyCouponStatus {
+  return check ?? "Check at checkout";
 }
 
 export function getLitbuyCouponRows(): LitbuyCouponRow[] {
-  const updated = getLitbuyCouponsLastUpdated();
+  const updated = getLitbuyCouponsLastUpdated() ?? "—";
+  const { rows } = LITBUY_OFFER_CHECK;
   return [
     {
       coupon: "LitBuy new-user coupon pack (registration)",
       discount: "Up to $500 in welcome coupons",
-      status: "Active",
+      status: rowStatus(rows.welcomePack),
       updated,
     },
     {
       coupon: "LitBuy shipping coupon (referral link)",
       discount: "Up to 40% off international shipping",
-      status: "Active",
+      status: rowStatus(rows.shippingDiscount),
       updated,
     },
     {
       coupon: "LitBuy referral / invite code (SMKS)",
       discount: "Bundles welcome coupons + shipping discount",
-      status: "Active",
+      status: rowStatus(rows.inviteCode),
       updated,
     },
     {
       coupon: "Free LitBuy account",
       discount: "QC photos, order tracking, verified buy links",
-      status: "Active",
+      status: rowStatus(rows.freeAccount),
       updated,
     },
   ];
@@ -99,7 +157,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Is there a working LitBuy promo code?",
     answer:
-      "Yes. New users can claim the current LitBuy coupon by registering through the verified link on this page. The offer includes welcome coupons and a shipping discount — we remove codes from this page when they stop working at checkout.",
+      "Yes. New users can claim the current LitBuy coupon by registering through the verified link on this page. The offer includes welcome coupons and a shipping discount — we re-check on a new account when a reader reports a code that stopped working.",
   },
   {
     question: "Does LitBuy give $500 in coupons when you register?",
@@ -119,12 +177,16 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Do LitBuy coupons expire?",
     answer:
-      "LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If checkout does not show the expected $500 pack or shipping discount, check LitBuy's live promotions page.",
+      `LitBuy coupon and promo offers can change by season, region, and account type. We update the comparison table when we re-verify offers. If checkout does not show the expected $500 pack or shipping discount, check LitBuy's live promotions page.${
+      LITBUY_OFFER_CHECK.verifiedIso && LITBUY_OFFER_CHECK.validity
+        ? ` In our ${formatContentDate(LITBUY_OFFER_CHECK.verifiedIso)} check, coupons were valid for ${LITBUY_OFFER_CHECK.validity}.`
+        : ""
+    }`,
   },
   {
     question: "How are agent coupon updates tracked?",
     answer:
-      "We re-check the LitBuy registration and shipping offer when catalog sync runs and when community reports change. Working LitBuy coupons stay listed as Active; expired or unverified codes are removed so this LitBuy coupons page stays accurate for shoppers.",
+      "We verify the offer by registering a new LitBuy account with code SMKS and recording what the coupon wallet shows. The date of the last check is shown at the top of this page. When a reader reports a coupon that no longer works, we re-check before changing the table.",
   },
   {
     question: "How much can I save with a LitBuy coupon?",
@@ -156,6 +218,37 @@ export const LITBUY_COUPONS_FAQS = [
       "Yes. Eligible new accounts can unlock the welcome coupon pack plus shipping savings when registering through the verified link on this page. Confirm the live total on LitBuy checkout — offers can vary by region and account type.",
   },
 ] as const;
+
+/** §7 FAQs, each included only when the record supports its answer. */
+export function getLitbuyVerifiedFaqs(): { question: string; answer: string }[] {
+  const c = LITBUY_OFFER_CHECK;
+  const date = c.verifiedIso ? formatContentDate(c.verifiedIso) : null;
+  const faqs: { question: string; answer: string }[] = [];
+  if (date && c.pack.length > 0) {
+    faqs.push({
+      question: "Is the $500 LitBuy coupon pack cash?",
+      answer: `No. It's a set of shipping coupons. Each needs a minimum shipping spend and expires; see the pack table above, verified ${date}.`,
+    });
+  }
+  if (c.existingAccountRule) {
+    faqs.push({ question: "Can I add code SMKS to an existing LitBuy account?", answer: c.existingAccountRule });
+  }
+  if (c.multipleCouponsRule) {
+    faqs.push({ question: "Can I use more than one LitBuy coupon on one parcel?", answer: c.multipleCouponsRule });
+  }
+  if (date && c.validity) {
+    faqs.push({
+      question: "How long are LitBuy coupons valid?",
+      answer: `In our ${date} check: ${c.validity}. Check the expiry shown in your own coupon wallet.`,
+    });
+  }
+  return faqs;
+}
+
+/** All FAQs for the page and its FAQ schema: existing entries first, unchanged order. */
+export function getLitbuyCouponsFaqs(): { question: string; answer: string }[] {
+  return [...LITBUY_COUPONS_FAQS, ...getLitbuyVerifiedFaqs()];
+}
 
 export const LITBUY_COUPONS_INTERNAL_LINKS = [
   { href: "/", label: "Homepage" },
@@ -220,12 +313,16 @@ export const LITBUY_COUPONS_DISCOVERY_LINKS = [
   },
 ] as const;
 
-export const LITBUY_COUPONS_TRUST_SIGNALS = [
-  "LitBuy coupons manually verified before listing",
-  "Updated when catalog sync runs",
-  "Community-tested registration flow",
-  "No expired LitBuy coupon codes shown as active",
-] as const;
+/** Trust signals limited to what we actually do; the dated one appears only after a recorded check. */
+export function getLitbuyCouponsTrustSignals(): string[] {
+  const date = getLitbuyCouponsLastUpdated();
+  return [
+    ...(date ? [`Offer checked on a new LitBuy account on ${date}`] : []),
+    "Coupon table changed only after a new check",
+    `Registration link carries invite code ${LITBUY_INVITE_CODE}`,
+    'Rows we couldn\'t confirm are marked "Check at checkout"',
+  ];
+}
 
 export const LITBUY_COUPONS_CTA = {
   label: "Claim $500 Coupon + 40% Off",

@@ -6,16 +6,17 @@ import SchemaScript from "@/components/SchemaScript";
 import {
   LITBUY_COUPONS_CTA,
   LITBUY_COUPONS_DISCOVERY_LINKS,
-  LITBUY_COUPONS_FAQS,
   LITBUY_COUPONS_INTERNAL_LINKS,
   LITBUY_COUPONS_METADATA,
   LITBUY_COUPONS_OFFER,
   LITBUY_COUPONS_PATH,
   LITBUY_COUPON_SIGNUP_URL,
-  LITBUY_COUPONS_TRUST_SIGNALS,
   LITBUY_INVITE_CODE,
+  LITBUY_OFFER_CHECK,
   getLitbuyCouponRows,
+  getLitbuyCouponsFaqs,
   getLitbuyCouponsLastUpdated,
+  getLitbuyCouponsTrustSignals,
 } from "@/lib/litbuy-coupons-page";
 import {
   buildAgentCouponWebPageSchema,
@@ -24,8 +25,11 @@ import {
 } from "@/lib/schema";
 
 export default function LitbuyCouponsPage() {
-  const lastUpdated = getLitbuyCouponsLastUpdated();
+  const verifiedDate = getLitbuyCouponsLastUpdated();
+  const check = LITBUY_OFFER_CHECK;
   const couponRows = getLitbuyCouponRows();
+  const faqs = getLitbuyCouponsFaqs();
+  const trustSignals = getLitbuyCouponsTrustSignals();
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: LITBUY_COUPONS_METADATA.h1 },
@@ -44,7 +48,7 @@ export default function LitbuyCouponsPage() {
         })}
       />
       <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, LITBUY_COUPONS_PATH)} />
-      <SchemaScript data={buildFaqSchema([...LITBUY_COUPONS_FAQS])} />
+      <SchemaScript data={buildFaqSchema(faqs)} />
 
       <Breadcrumbs items={breadcrumbs} currentPath={LITBUY_COUPONS_PATH} compact />
 
@@ -100,10 +104,13 @@ export default function LitbuyCouponsPage() {
                 {LITBUY_INVITE_CODE}
               </span>
             </p>
-            <p className="mt-3 text-sm text-muted">
-              Last updated:{" "}
-              <time dateTime={lastUpdated}>{lastUpdated}</time>
-            </p>
+            {verifiedDate && check.verifiedIso ? (
+              <p className="mt-3 text-sm text-muted">
+                Offer last verified:{" "}
+                <time dateTime={check.verifiedIso}>{verifiedDate}</time> on a new LitBuy
+                account{check.country ? ` (${check.country})` : ""}.
+              </p>
+            ) : null}
             <div className="mt-8">
               <RegisterLink
                 location="litbuy_coupons_hero"
@@ -116,9 +123,18 @@ export default function LitbuyCouponsPage() {
             </div>
           </section>
 
+          {/* Affiliate disclosure */}
+          <p className="mt-6 rounded-2xl border border-border bg-surface/30 px-4 py-3 text-sm leading-relaxed text-muted">
+            <strong className="text-foreground">How this page works:</strong> LitBuy Finds is
+            an independent site, not run by LitBuy.{" "}
+            <strong className="text-foreground">{LITBUY_INVITE_CODE} is our referral code:</strong>{" "}
+            if you register with it, LitBuy may reward us. It doesn&apos;t reduce your coupons.
+            {verifiedDate ? ` We last verified the offer on ${verifiedDate}.` : ""}
+          </p>
+
           {/* Trust signals */}
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {LITBUY_COUPONS_TRUST_SIGNALS.map((signal) => (
+            {trustSignals.map((signal) => (
               <li
                 key={signal}
                 className="flex items-start gap-2 rounded-xl border border-border/80 bg-surface/30 px-4 py-3 text-sm text-muted"
@@ -240,11 +256,11 @@ export default function LitbuyCouponsPage() {
               Agent coupon updates
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
-              LitBuy promotions can change by season and account type. We refresh
-              this LitBuy coupons hub when catalog sync runs and when community
-              reports show a change at checkout. Active rows stay in the comparison
-              table; expired offers are removed so shoppers are not sent to dead
-              codes. For community shipping and coupon chatter, check the{" "}
+              LitBuy promotions can change by season and account type. We re-check
+              the offer on a new account and update the table only after a check;
+              the last check date is shown above. Rows we couldn&apos;t confirm are
+              marked &quot;Check at checkout&quot;. For community shipping and coupon
+              chatter, check the{" "}
               <Link href="/litbuy-discord" className="font-semibold text-accent hover:underline">
                 LitBuy Discord
               </Link>{" "}
@@ -262,9 +278,10 @@ export default function LitbuyCouponsPage() {
               working LitBuy coupon — up to{" "}
               <strong className="text-foreground">$500 in welcome coupons</strong>{" "}
               plus{" "}
-              <strong className="text-foreground">40% off international shipping</strong>.
-              This is the verified referral offer we check on LitBuy checkout, not a
-              third-party code generator.
+              <strong className="text-foreground">40% off international shipping</strong>.{" "}
+              {verifiedDate
+                ? `This is the referral offer we last verified on ${verifiedDate}, not a third-party code generator.`
+                : "This is our referral offer, not a third-party code generator."}
             </p>
             <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/5 p-5">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -291,6 +308,58 @@ export default function LitbuyCouponsPage() {
               </RegisterLink>
             </div>
           </section>
+
+          {/* Verified coupon breakdown — renders only from a recorded check */}
+          {verifiedDate && check.pack.length > 0 ? (
+            <section className="mt-12">
+              <h2 className="text-xl font-black text-foreground">
+                What&apos;s inside the LitBuy new-user coupon pack
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted">
+                The new-user offer is a set of shipping coupons added to a new LitBuy
+                account, not cash. On our {verifiedDate} check, the account received:
+              </p>
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
+                <table className="w-full min-w-[420px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border bg-surface/40">
+                      <th className="px-4 py-3 font-bold text-foreground">Coupon</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Minimum shipping spend</th>
+                      <th className="px-4 py-3 font-bold text-foreground">Valid for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {check.pack.map((row) => (
+                      <tr key={row.coupon} className="border-b border-border/60 last:border-0">
+                        <td className="px-4 py-3 text-foreground">{row.coupon}</td>
+                        <td className="px-4 py-3 text-muted">{row.minimum}</td>
+                        <td className="px-4 py-3 text-muted">{row.validity}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {check.percentCouponNote ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted">{check.percentCouponNote}</p>
+              ) : null}
+              {check.shippingOnly ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  These coupons reduce international shipping, not item prices.
+                </p>
+              ) : null}
+              {check.walletImage ? (
+                // eslint-disable-next-line @next/next/no-img-element -- static proof screenshot with fixed size
+                <img
+                  src={check.walletImage.src}
+                  width={check.walletImage.width}
+                  height={check.walletImage.height}
+                  loading="lazy"
+                  alt={`LitBuy new-account coupon wallet, checked ${verifiedDate}`}
+                  className="mt-4 h-auto w-full rounded-2xl border border-border"
+                />
+              ) : null}
+            </section>
+          ) : null}
 
           {/* Comparison table */}
           <section className="mt-12">
@@ -354,6 +423,82 @@ export default function LitbuyCouponsPage() {
                 appear at checkout before you pay.
               </li>
             </ol>
+          </section>
+
+          {/* Redemption instructions */}
+          <section className="mt-12">
+            <h2 className="text-xl font-black text-foreground">
+              Using your LitBuy coupon at checkout
+            </h2>
+            <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
+              <li>
+                Register a <strong className="text-foreground">new</strong> LitBuy account
+                through the {LITBUY_INVITE_CODE} button on this page.
+                {check.emailVerificationRequired ? " Verify your email." : ""}
+              </li>
+              {check.walletMenuPath ? (
+                <li>
+                  Open <strong className="text-foreground">{check.walletMenuPath}</strong> to
+                  see your coupons and their expiry dates.
+                </li>
+              ) : null}
+              <li>
+                Once your items reach the warehouse, create a parcel and go to the
+                international shipping payment.
+              </li>
+              <li>
+                Select a coupon in the coupon field.
+                {check.onePerParcel ? " Only one coupon applies per parcel." : ""}
+              </li>
+              <li>
+                Check the discounted shipping total before you pay. If no coupon appears,
+                see the next section.
+              </li>
+            </ol>
+          </section>
+
+          {/* Troubleshooting */}
+          <section className="mt-12">
+            <h2 className="text-xl font-black text-foreground">
+              Why isn&apos;t my LitBuy coupon showing?
+            </h2>
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
+              {check.existingAccountRule ? (
+                <li>
+                  <strong className="text-foreground">The account already existed:</strong>{" "}
+                  new-user coupons go to new accounts, and an invite code can&apos;t be added later.
+                </li>
+              ) : null}
+              {check.pack.some((row) => row.minimum.trim() !== "") ? (
+                <li>
+                  <strong className="text-foreground">The parcel is below the coupon&apos;s minimum:</strong>{" "}
+                  each coupon in the pack has its own minimum shipping spend.
+                </li>
+              ) : null}
+              <li>
+                <strong className="text-foreground">The coupon has expired:</strong> check the
+                expiry date in your coupon wallet.
+              </li>
+              {check.shippingOnly ? (
+                <li>
+                  <strong className="text-foreground">Wrong payment step:</strong> coupons apply
+                  to the international shipping payment, not the item payment.
+                </li>
+              ) : null}
+              {check.onePerParcel ? (
+                <li>
+                  <strong className="text-foreground">Another coupon is already selected:</strong>{" "}
+                  only one coupon applies per parcel.
+                </li>
+              ) : null}
+              <li>
+                <strong className="text-foreground">Still missing?</strong> Tell us in the{" "}
+                <Link href="/litbuy-discord" className="font-semibold text-accent hover:underline">
+                  LitBuy Discord
+                </Link>
+                , and we&apos;ll re-check the offer on a new account before changing this page.
+              </li>
+            </ul>
           </section>
 
           {/* Benefits */}
@@ -509,7 +654,7 @@ export default function LitbuyCouponsPage() {
               Frequently asked questions
             </h2>
             <dl className="mt-6 space-y-6">
-              {LITBUY_COUPONS_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <div key={faq.question}>
                   <dt className="font-bold text-foreground">{faq.question}</dt>
                   <dd className="mt-2 text-sm leading-relaxed text-muted">

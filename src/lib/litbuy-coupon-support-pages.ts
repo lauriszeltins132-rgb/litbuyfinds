@@ -9,6 +9,17 @@ import {
   getLitbuyCouponsLastUpdated,
 } from "./litbuy-coupons-page";
 
+/** Genuine check date only; with no recorded check the dated wording is left out. */
+function asOfPrefix(): string {
+  const date = getLitbuyCouponsLastUpdated();
+  return date ? `As of our ${date} check, ` : "";
+}
+
+function verifiedSentence(): string {
+  const date = getLitbuyCouponsLastUpdated();
+  return date ? `Last verified on a new LitBuy account: ${date}. ` : "";
+}
+
 const PUBLISHED = "2026-08-20T00:00:00.000Z";
 const MODIFIED = getDatasetSyncedIso();
 
@@ -59,7 +70,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         heading: "Available LitBuy coupon codes right now",
         paragraphs: [
-          `As of ${getLitbuyCouponsLastUpdated()}, LitBuy Finds tracks these working offers (confirm live on LitBuy checkout): ${codeRowsSummary()}.`,
+          `${asOfPrefix()}LitBuy Finds tracks these offers (confirm live on LitBuy checkout): ${codeRowsSummary()}.`,
           `The invite / referral code used with our verified registration link is ${LITBUY_INVITE_CODE}. That path is how most shoppers unlock the ${LITBUY_COUPONS_OFFER.headline} bundle — not by pasting unrelated codes from forums.`,
           "“LitBuy coupons codes” searches (plural wording) point to the same offers. Free LitBuy account access is included with registration; welcome coupons and shipping discounts still depend on new-user eligibility.",
         ],
@@ -229,7 +240,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     directAnswer:
       `LitBuy coupons in 2026 still center on new-user registration value: up to ${LITBUY_COUPONS_OFFER.welcomePack} in welcome coupons plus up to ${LITBUY_COUPONS_OFFER.shippingDiscount} off international shipping when you sign up through a verified LitBuy Finds link. Offers can change through the year — use the update timestamp below and always re-check LitBuy checkout before you pay.`,
     summary:
-      `Last verified on LitBuy Finds: ${getLitbuyCouponsLastUpdated()}. Current headline offer: ${LITBUY_COUPONS_OFFER.headline}. Canonical details stay on /litbuy-coupons.`,
+      `${verifiedSentence()}Current headline offer: ${LITBUY_COUPONS_OFFER.headline}. Canonical details stay on /litbuy-coupons.`,
     parentCrumb: COUPON_PARENT,
     primaryCta: {
       href: LITBUY_COUPON_SIGNUP_URL,
@@ -239,7 +250,9 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         heading: "Updated 2026 coupon information",
         paragraphs: [
-          `Update timestamp: ${getLitbuyCouponsLastUpdated()} (refreshed when LitBuy Finds re-checks registration and shipping offers against catalog sync).`,
+          ...(getLitbuyCouponsLastUpdated()
+            ? [`Update timestamp: ${getLitbuyCouponsLastUpdated()} (date of our last check on a new LitBuy account).`]
+            : []),
           `For 2026, the working bundle we highlight is ${LITBUY_COUPONS_OFFER.subline} Live status for each row: ${codeRowsSummary()}.`,
           LITBUY_COUPONS_OFFER.disclaimer,
         ],
@@ -275,7 +288,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     faqs: [
       {
         question: "Are LitBuy coupons still working in 2026?",
-        answer: `Yes — as of ${getLitbuyCouponsLastUpdated()}, LitBuy Finds still tracks the ${LITBUY_COUPONS_OFFER.headline} registration offer for eligible new users. Confirm the live total on LitBuy checkout.`,
+        answer: `Yes — ${asOfPrefix().replace(/^As/, "as")}LitBuy Finds still tracks the ${LITBUY_COUPONS_OFFER.headline} registration offer for eligible new users. Confirm the live total on LitBuy checkout.`,
       },
       {
         question: "What is the latest LitBuy discount in 2026?",

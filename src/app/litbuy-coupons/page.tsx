@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   image: LITBUY_COUPONS_OG_IMAGE,
 });
 
-/** ISR — refresh last-updated date daily */
+/** ISR — catalog-driven sections only; the offer date is set by hand */
 export const revalidate = 86400;
 
 export default function Page() {
