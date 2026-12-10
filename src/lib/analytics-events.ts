@@ -38,9 +38,9 @@ export type ConversionPayload = {
   variant?: string;
   /** Outbound URL a click opens (e.g. the LitBuy register link with SMKS). */
   destination?: string;
-  /** Anonymous per-tab session id (coupon funnel only). */
+  /** Anonymous per-page-load session id (coupon funnel only; first-party API only, never sent to Vercel Analytics). */
   sessionId?: string;
-  /** First buy/QC tap on this product in this tab session (de-duplicated signal). */
+  /** First buy/QC tap on this product in this page load (de-duplicated signal). */
   first?: boolean;
   /** "registration_link_click": a click on the LitBuy register link. We never see completed registrations. */
   stage?: "registration_link_click";
@@ -72,7 +72,9 @@ export function trackConversion(
   event: ConversionEvent,
   payload: ConversionPayload = {}
 ) {
-  const data = cleanPayload(payload);
+  // The session id stays first-party: it is not sent to the vendor.
+  const { sessionId: _sessionId, ...vendorPayload } = payload;
+  const data = cleanPayload(vendorPayload);
   try {
     track(event, data);
   } catch {
@@ -96,15 +98,15 @@ export function trackProductContext(
   });
 }
 
-/** True the first time a key is seen in this tab session; false when storage is unavailable. */
+// Owner decision 2026-12-10: per-visit de-dup lives in memory only (no browser storage), so it
+// resets on every full page load; client-side navigation keeps it.
+const seenThisLoad = new Set<string>();
+
+/** True the first time a key is seen in this page load. */
 function firstTapThisSession(key: string): boolean {
-  try {
-    if (sessionStorage.getItem(key)) return false;
-    sessionStorage.setItem(key, "1");
-    return true;
-  } catch {
-    return false;
-  }
+  if (seenThisLoad.has(key)) return false;
+  seenThisLoad.add(key);
+  return true;
 }
 
 export function trackRegisterClick(location: string) {
@@ -112,9 +114,7 @@ export function trackRegisterClick(location: string) {
 }
 
 export function trackRegisterImpression(location: string) {
-  const key = `reg-imp-${location}`;
-  if (typeof sessionStorage !== "undefined" && sessionStorage.getItem(key)) return;
-  sessionStorage?.setItem(key, "1");
+  if (!firstTapThisSession(`reg-imp-${location}`)) return;
   trackConversion("register_impression", { location });
 }
 
@@ -143,9 +143,7 @@ export function trackCollectionClick(href: string, location: string) {
 }
 
 export function trackPopupImpression(location: string, variant: string) {
-  const key = `popup-imp-${location}-${variant}`;
-  if (typeof sessionStorage !== "undefined" && sessionStorage.getItem(key)) return;
-  sessionStorage?.setItem(key, "1");
+  if (!firstTapThisSession(`popup-imp-${location}-${variant}`)) return;
   trackConversion("popup_impression", { location, variant });
 }
 
@@ -153,13 +151,12 @@ export function trackPopupClose(location: string, variant: string) {
   trackConversion("popup_close", { location, variant });
 }
 
+let mobilePopupCtaVariant: "a" | "b" | undefined;
+
+/** A/B variant, fixed for this page load (memory only). */
 export function getMobilePopupCtaVariant(): "a" | "b" {
-  if (typeof sessionStorage === "undefined") return "a";
-  const stored = sessionStorage.getItem("litbuy-mobile-popup-cta");
-  if (stored === "a" || stored === "b") return stored;
-  const variant = Math.random() < 0.5 ? "a" : "b";
-  sessionStorage.setItem("litbuy-mobile-popup-cta", variant);
-  return variant;
+  mobilePopupCtaVariant ??= Math.random() < 0.5 ? "a" : "b";
+  return mobilePopupCtaVariant;
 }
 
 export function trackDiscordClick(location: string) {

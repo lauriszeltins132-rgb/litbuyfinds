@@ -18,38 +18,20 @@ type ConversionContextValue = {
 
 const ConversionContext = createContext<ConversionContextValue | null>(null);
 
-const SESSION_VIEWS_KEY = "litbuy-session-product-views";
-
-function readViewedIds(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = sessionStorage.getItem(SESSION_VIEWS_KEY);
-    return raw ? (JSON.parse(raw) as string[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeViewedIds(ids: string[]) {
-  sessionStorage.setItem(SESSION_VIEWS_KEY, JSON.stringify(ids));
-}
-
 export function ConversionProvider({ children }: { children: React.ReactNode }) {
   const [viewedIds, setViewedIds] = useState<string[]>([]);
   const [dismissed, setDismissed] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setViewedIds(readViewedIds());
     setHydrated(true);
   }, []);
 
   const recordProductView = useCallback((productId: string) => {
     setViewedIds((prev) => {
       if (prev.includes(productId)) return prev;
-      const next = [...prev, productId];
-      writeViewedIds(next);
-      return next;
+      // Memory only (owner decision 2026-12-10): resets on a full page load.
+      return [...prev, productId];
     });
   }, []);
 

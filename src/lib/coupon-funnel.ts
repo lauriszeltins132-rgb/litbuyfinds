@@ -15,23 +15,15 @@ export type CouponFunnelEvent =
   /** Copy button on the invite code: an intent signal, not a click on the registration link. */
   | "coupon_code_copy";
 
-const SESSION_KEY = "lbf-coupon-session";
+let sessionId: string | undefined;
 
-/** Anonymous per-tab session id (sessionStorage, cleared when the tab closes). */
-function getSessionId(): string | undefined {
-  try {
-    let id = sessionStorage.getItem(SESSION_KEY);
-    if (!id) {
-      id =
-        typeof crypto !== "undefined" && "randomUUID" in crypto
-          ? crypto.randomUUID()
-          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-      sessionStorage.setItem(SESSION_KEY, id);
-    }
-    return id;
-  } catch {
-    return undefined;
-  }
+/** Anonymous per-page-load session id, kept in memory only (owner decision 2026-12-10). */
+function getSessionId(): string {
+  sessionId ??=
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  return sessionId;
 }
 
 /**
