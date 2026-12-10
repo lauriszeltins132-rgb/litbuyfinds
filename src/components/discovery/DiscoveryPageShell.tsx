@@ -124,7 +124,7 @@ export default function DiscoveryPageShell({
                       key={action.href + action.label}
                       href={action.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={/inviteCode=/i.test(action.href) ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                       className={className}
                     >
                       {action.label}
