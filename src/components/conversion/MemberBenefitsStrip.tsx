@@ -4,7 +4,6 @@ import { REGISTER_MODAL_CTA_LABEL } from "@/lib/constants";
 
 const BENEFITS = [
   { title: "Warehouse QC Photos", body: "See photos of your own order before it ships." },
-  { title: "Unlock Verified Links", body: "Buy through tested LitBuy product pages." },
   { title: "Track Orders", body: "Follow your haul from buy to delivery." },
   { title: "Save Hauls", body: "Keep finds and orders in one account." },
 ] as const;
@@ -18,7 +17,6 @@ type MemberBenefitsStripProps = {
 export default function MemberBenefitsStrip({
   location,
   showTable = true,
-  compact = false,
 }: MemberBenefitsStripProps) {
   return (
     <section className="member-benefits-strip rounded-2xl border border-border/80 bg-surface/30 p-4 sm:p-6">
@@ -28,7 +26,7 @@ export default function MemberBenefitsStrip({
             LitBuy member benefits
           </p>
           <h3 className="mt-1 text-lg font-black text-foreground sm:text-xl">
-            Warehouse QC photos, verified links &amp; order tracking
+            Warehouse QC photos &amp; order tracking
           </h3>
         </div>
         <RegisterLink
@@ -39,11 +37,7 @@ export default function MemberBenefitsStrip({
         </RegisterLink>
       </div>
 
-      <div
-        className={`mt-5 grid gap-3 ${
-          compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"
-        }`}
-      >
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
         {BENEFITS.map((benefit) => (
           <div
             key={benefit.title}

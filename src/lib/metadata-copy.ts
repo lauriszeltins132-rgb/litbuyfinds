@@ -217,6 +217,6 @@ export function buildProductMetaDescription(options: {
   const qcBit = hasQc ? "QC photos, " : "";
 
   return truncateMetaDescription(
-    `${lead}${priceBit} rep find — ${qcBit}product discovery page with verified agent links, QC database references, and ${META_AGENTS} checkout.`
+    `${lead}${priceBit} rep find — ${qcBit}product discovery page with ${META_AGENTS} agent links.`
   );
 }
