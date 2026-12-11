@@ -3,7 +3,6 @@ import SmartLink from "@/components/SmartLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SchemaScript from "@/components/SchemaScript";
 import {
-  buildBreadcrumbSchema,
   buildFaqSchema,
   buildTelegramAgentWebPageSchema,
 } from "@/lib/schema";
@@ -32,9 +31,6 @@ export default function TelegramAgentLandingLayout({
           agentName: config.agentName,
           telegramUrl: config.telegramUrl,
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, config.path)}
       />
       {config.faqs.length > 0 ? (
         <SchemaScript data={buildFaqSchema(config.faqs)} />

@@ -34,7 +34,6 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import FloatingBackButton from "@/components/FloatingBackButton";
-import SchemaScript from "@/components/SchemaScript";
 import BestOfLinks from "@/components/BestOfLinks";
 import RelatedGuides from "@/components/RelatedGuides";
 import RecordRecentlyViewed from "@/components/RecordRecentlyViewed";
@@ -43,7 +42,6 @@ import TrackProductView from "@/components/TrackProductView";
 import RelatedPages from "@/components/RelatedPages";
 import TelegramDailyFindsCta from "@/components/TelegramDailyFindsCta";
 import { getRelatedGuidesForProduct } from "@/lib/related-guides";
-import { buildBreadcrumbSchema } from "@/lib/schema";
 import { getCategoryFindsPagePath } from "@/lib/finds-authority";
 
 type ProductPageProps = {
@@ -142,9 +140,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, `/find/${slug}`)}
-      />
       <FloatingBackButton />
       <TrackProductView product={product} />
       <RecordRecentlyViewed product={product} />

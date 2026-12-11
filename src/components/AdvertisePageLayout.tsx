@@ -16,7 +16,6 @@ import {
   ADVERTISE_STATS,
 } from "@/lib/advertise-page";
 import {
-  buildBreadcrumbSchema,
   buildFaqSchema,
   buildWebPageSchema,
 } from "@/lib/schema";
@@ -36,9 +35,6 @@ export default function AdvertisePageLayout() {
             "Promote your products, agent service, or seller store to RN Finds Telegram members.",
           path: ADVERTISE_PAGE_PATH,
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, ADVERTISE_PAGE_PATH)}
       />
       <SchemaScript data={buildFaqSchema([...ADVERTISE_FAQS])} />
 

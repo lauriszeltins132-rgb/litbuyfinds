@@ -3,7 +3,6 @@ import SmartLink from "@/components/SmartLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SchemaScript from "@/components/SchemaScript";
 import {
-  buildBreadcrumbSchema,
   buildDiscordAgentWebPageSchema,
   buildFaqSchema,
 } from "@/lib/schema";
@@ -32,9 +31,6 @@ export default function DiscordAgentLandingLayout({
           agentName: config.agentName,
           discordUrl: config.discordUrl,
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, config.path)}
       />
       {config.faqs.length > 0 ? (
         <SchemaScript data={buildFaqSchema(config.faqs)} />

@@ -4,7 +4,7 @@ import Breadcrumbs, { type BreadcrumbItem } from "@/components/Breadcrumbs";
 import ContentAuthorMeta from "@/components/ContentAuthorMeta";
 import SchemaScript from "@/components/SchemaScript";
 import type { ContentDates } from "@/lib/content-dates";
-import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
+import { buildFaqSchema } from "@/lib/schema";
 import MemberBenefitsStrip from "@/components/conversion/MemberBenefitsStrip";
 import GuideSignupCallout from "@/components/conversion/GuideSignupCallout";
 import SignupCard from "@/components/SignupCard";
@@ -53,7 +53,6 @@ export default function ContentPageLayout({
 
   return (
     <>
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, path)} />
       {faqs && faqs.length > 0 ? (
         <SchemaScript data={buildFaqSchema(faqs)} />
       ) : null}

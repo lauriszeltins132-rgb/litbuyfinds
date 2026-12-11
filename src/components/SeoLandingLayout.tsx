@@ -5,7 +5,6 @@ import SchemaScript from "@/components/SchemaScript";
 import type { SeoLandingConfig } from "@/lib/seo-landing-pages";
 import RelatedPages from "@/components/RelatedPages";
 import {
-  buildBreadcrumbSchema,
   buildCollectionPageSchema,
   buildFaqSchema,
   buildWebPageSchema,
@@ -66,7 +65,6 @@ export default function SeoLandingLayout({ config }: SeoLandingLayoutProps) {
           path: config.path,
         })}
       />
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, config.path)} />
       <SchemaScript
         data={buildCollectionPageSchema({
           name: config.h1,

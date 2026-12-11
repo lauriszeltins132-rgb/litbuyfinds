@@ -15,7 +15,6 @@ import {
 import { PUBLIC_CATALOG_COUNT } from "@/lib/catalog-count-public";
 import { getAllProducts } from "@/lib/products";
 import {
-  buildBreadcrumbSchema,
   buildCollectionPageSchema,
   buildFaqSchema,
   buildItemListSchema,
@@ -44,7 +43,6 @@ export default function BrandsPage() {
 
   return (
     <>
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, pagePath)} />
       <SchemaScript data={buildFaqSchema([...BRANDS_HUB_FAQS])} />
       <SchemaScript
         data={buildCollectionPageSchema({

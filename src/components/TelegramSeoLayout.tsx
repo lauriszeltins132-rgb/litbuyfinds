@@ -9,7 +9,6 @@ import {
   TELEGRAM_MEMBER_LABEL,
 } from "@/lib/constants";
 import {
-  buildBreadcrumbSchema,
   buildFaqSchema,
   buildWebPageSchema,
 } from "@/lib/schema";
@@ -50,9 +49,6 @@ export default function TelegramSeoLayout({ config }: TelegramSeoLayoutProps) {
           description: config.metaDescription,
           path: config.path,
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, config.path)}
       />
       <SchemaScript data={buildFaqSchema(config.faqs)} />
 

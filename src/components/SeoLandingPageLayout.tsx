@@ -18,7 +18,6 @@ import {
 } from "@/lib/seo-landing-engine";
 import { getSeoLandingConfigPath } from "@/lib/seo-landing-config";
 import {
-  buildBreadcrumbSchema,
   buildCollectionPageSchema,
   buildFaqSchema,
   buildItemListSchema,
@@ -93,7 +92,6 @@ export default function SeoLandingPageLayout({ entry }: SeoLandingPageLayoutProp
       datePublished: freshnessDates?.datePublished,
       dateModified: freshnessDates?.dateModified,
     }),
-    buildBreadcrumbSchema(breadcrumbItems, path),
   ];
 
   if (faqs) {

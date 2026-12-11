@@ -7,7 +7,6 @@ import SchemaScript from "@/components/SchemaScript";
 import { GUIDES_HUB, getAllGuides } from "@/lib/guides";
 import { GUIDES_HUB_FAQS } from "@/lib/guides/hub-sections";
 import {
-  buildBreadcrumbSchema,
   buildCollectionPageSchema,
   buildFaqSchema,
   buildWebPageSchema,
@@ -34,12 +33,6 @@ export default function GuidesHubPage() {
           description: GUIDES_HUB.metaDescription,
           path: GUIDES_HUB.path,
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(
-          [{ label: "Home", href: "/" }, { label: "Guides" }],
-          GUIDES_HUB.path
-        )}
       />
       <SchemaScript data={buildFaqSchema([...GUIDES_HUB_FAQS])} />
       <SchemaScript

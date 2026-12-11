@@ -24,7 +24,6 @@ import {
 } from "@/lib/litbuy-coupons-page";
 import {
   buildAgentCouponWebPageSchema,
-  buildBreadcrumbSchema,
   buildFaqSchema,
 } from "@/lib/schema";
 
@@ -54,7 +53,6 @@ export default function LitbuyCouponsPage() {
           couponUrl: LITBUY_COUPONS_CTA.url,
         })}
       />
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, LITBUY_COUPONS_PATH)} />
       <SchemaScript data={buildFaqSchema(faqs)} />
 
       <Breadcrumbs items={breadcrumbs} currentPath={LITBUY_COUPONS_PATH} compact />

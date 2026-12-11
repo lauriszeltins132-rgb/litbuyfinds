@@ -4,7 +4,6 @@ import RegisterLink from "@/components/RegisterLink";
 import SchemaScript from "@/components/SchemaScript";
 import {
   buildAgentCouponWebPageSchema,
-  buildBreadcrumbSchema,
   buildFaqSchema,
 } from "@/lib/schema";
 import type { AgentCouponLandingConfig } from "@/lib/agent-coupon-landing-pages";
@@ -33,9 +32,6 @@ export default function AgentCouponLandingLayout({
           couponUrl: config.couponUrl,
           claimActionName: config.ctaLabel.replace(/\s*✅\s*$/, "").trim(),
         })}
-      />
-      <SchemaScript
-        data={buildBreadcrumbSchema(breadcrumbItems, config.path)}
       />
       {faqs.length > 0 ? <SchemaScript data={buildFaqSchema(faqs)} /> : null}
 

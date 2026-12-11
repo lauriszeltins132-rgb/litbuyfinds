@@ -16,7 +16,6 @@ import {
 } from "@/lib/finds-hub";
 import { getAllProducts } from "@/lib/products";
 import {
-  buildBreadcrumbSchema,
   buildCollectionPageSchema,
   buildFaqSchema,
   buildWebPageSchema,
@@ -43,7 +42,6 @@ export default function FindsHubPage() {
           dateModified: freshnessDates.dateModified,
         })}
       />
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, FINDS_HUB_PATH)} />
       <SchemaScript data={buildFaqSchema([...FINDS_HUB_FAQS])} />
       <SchemaScript
         data={buildCollectionPageSchema({

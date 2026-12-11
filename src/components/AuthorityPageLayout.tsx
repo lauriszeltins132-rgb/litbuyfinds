@@ -9,7 +9,6 @@ import {
 import type { AuthorityPage } from "@/lib/litbuy-authority-pages";
 import {
   buildArticleSchema,
-  buildBreadcrumbSchema,
   buildFaqSchema,
 } from "@/lib/schema";
 
@@ -26,7 +25,6 @@ export default function AuthorityPageLayout({ page }: AuthorityPageLayoutProps) 
 
   return (
     <>
-      <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, page.path)} />
       <SchemaScript
         data={buildArticleSchema({
           title: page.h1,
