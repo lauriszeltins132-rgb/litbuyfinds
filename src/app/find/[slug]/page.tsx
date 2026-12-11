@@ -34,7 +34,6 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import FloatingBackButton from "@/components/FloatingBackButton";
-import ProductJsonLd from "@/components/ProductJsonLd";
 import SchemaScript from "@/components/SchemaScript";
 import BestOfLinks from "@/components/BestOfLinks";
 import RelatedGuides from "@/components/RelatedGuides";
@@ -133,7 +132,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryFindsHref = getCategoryFindsPagePath(product.category_slug);
   const facts = getProductFacts(product, categoryHref);
   const unavailable = isUnavailableListing(product.id);
-  const canonicalTarget = getCanonicalProduct(product);
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -144,11 +142,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <ProductJsonLd
-        product={product}
-        slug={canonicalTarget ? getProductSlug(canonicalTarget) : slug}
-        unavailable={unavailable}
-      />
       <SchemaScript
         data={buildBreadcrumbSchema(breadcrumbItems, `/find/${slug}`)}
       />

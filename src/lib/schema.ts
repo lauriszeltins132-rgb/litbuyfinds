@@ -293,16 +293,12 @@ export function buildAgentCouponWebPageSchema({
   description,
   path,
   couponUrl,
-  offerHeadline,
-  offerDescription,
   claimActionName = "Claim LitBuy Coupon",
 }: {
   name: string;
   description: string;
   path: string;
   couponUrl: string;
-  offerHeadline: string;
-  offerDescription: string;
   /** Visible CTA wording — must match on-page claim button. */
   claimActionName?: string;
 }) {
@@ -328,16 +324,6 @@ export function buildAgentCouponWebPageSchema({
       potentialAction: claimAction,
     },
     potentialAction: claimAction,
-    mainEntity: {
-      "@type": "Offer",
-      name: offerHeadline,
-      description: offerDescription,
-      url: couponUrl,
-      price: "0",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      seller: { "@id": ORGANIZATION_SCHEMA_ID },
-    },
     publisher: { "@id": ORGANIZATION_SCHEMA_ID },
   };
 }

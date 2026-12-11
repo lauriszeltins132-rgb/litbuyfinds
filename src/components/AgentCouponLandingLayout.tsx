@@ -31,8 +31,6 @@ export default function AgentCouponLandingLayout({
           description: config.metaDescription,
           path: config.path,
           couponUrl: config.couponUrl,
-          offerHeadline: config.offerHeadline,
-          offerDescription: config.offerDescription,
           claimActionName: config.ctaLabel.replace(/\s*✅\s*$/, "").trim(),
         })}
       />

@@ -52,8 +52,6 @@ export default function LitbuyCouponsPage() {
           description: LITBUY_COUPONS_METADATA.description,
           path: LITBUY_COUPONS_PATH,
           couponUrl: LITBUY_COUPONS_CTA.url,
-          offerHeadline: LITBUY_COUPONS_PAGE_OFFER.headline,
-          offerDescription: LITBUY_COUPONS_CTA.description,
         })}
       />
       <SchemaScript data={buildBreadcrumbSchema(breadcrumbs, LITBUY_COUPONS_PATH)} />
