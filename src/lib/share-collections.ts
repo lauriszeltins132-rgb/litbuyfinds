@@ -53,7 +53,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-nike-finds": wrap("best-nike-finds", {
     title: "Best Nike LitBuy Finds 2026",
     metaDescription:
-      "Shareable collection of the best Nike LitBuy finds — Dunks, Air Max, Travis Scott and more with QC references and verified links.",
+      "Shareable collection of the best Nike LitBuy finds — Dunks, Air Max, Travis Scott and more with QC references and agent links.",
     badge: "Collection",
     h1: "Best Nike LitBuy finds",
     intro:
@@ -90,7 +90,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-moncler-finds": wrap("best-moncler-finds", {
     title: "Best Moncler LitBuy Finds",
     metaDescription:
-      "Moncler jackets and outerwear finds on LitBuy with verified links and QC references.",
+      "Moncler jackets and outerwear finds on LitBuy with agent links and QC references.",
     badge: "Collection",
     h1: "Best Moncler LitBuy finds",
     intro:
@@ -167,7 +167,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     badge: "Collection",
     h1: "Best bag finds",
     intro:
-      "Handbags, crossbody, and backpack picks with photos and verified LitBuy links.",
+      "Handbags, crossbody, and backpack picks with photos and LitBuy links.",
     getProducts: TOP_LISTS["top-designer-bags"].getProducts,
     relatedLinks: [
       { href: "/top-designer-bags", label: "Designer bags list" },
@@ -180,7 +180,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-sneakers": wrap("best-sneakers", {
     title: "Best Sneaker Finds on LitBuy 2026",
     metaDescription:
-      "Best sneaker finds on LitBuy — Nike, Jordan, Adidas, New Balance with QC and verified links.",
+      "Best sneaker finds on LitBuy — Nike, Jordan, Adidas, New Balance with QC and agent links.",
     badge: "Collection",
     h1: "Best sneaker finds",
     intro:
@@ -239,7 +239,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-stussy-finds": wrap("best-stussy-finds", {
     title: "Best Stussy LitBuy Finds",
     metaDescription:
-      "Best Stussy finds on LitBuy — hoodies, tees, and streetwear staples with verified links and QC references.",
+      "Best Stussy finds on LitBuy — hoodies, tees, and streetwear staples with agent links and QC references.",
     badge: "Collection",
     h1: "Best Stussy LitBuy finds",
     intro:
@@ -257,7 +257,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-corteiz-finds": wrap("best-corteiz-finds", {
     title: "Best Corteiz LitBuy Finds",
     metaDescription:
-      "Best Corteiz finds on LitBuy — Alcatraz hoodies, cargos, and UK streetwear with verified agent links.",
+      "Best Corteiz finds on LitBuy — Alcatraz hoodies, cargos, and UK streetwear with agent links.",
     badge: "Collection",
     h1: "Best Corteiz LitBuy finds",
     intro:
@@ -303,7 +303,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     badge: "Collection",
     h1: "Best accessory finds",
     intro:
-      "Small details that complete a fit — accessories ranked for photos, QC, and verified buy links.",
+      "Small details that complete a fit — accessories ranked for photos, QC, and buy links.",
     getProducts: () => filterFeaturedEligible(byCategory("accessories")).slice(0, 72),
     relatedLinks: [
       { href: "/categories/accessories", label: "Accessories category" },
@@ -333,7 +333,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Best LitBuy finds under $30 — affordable sneakers, tees, and accessories worth sharing.",
     badge: "Collection",
     h1: "Best finds under $30",
-    intro: "Budget-friendly rotation pieces under $30 with verified LitBuy links.",
+    intro: "Budget-friendly rotation pieces under $30 with LitBuy links.",
     getProducts: TOP_LISTS["top-budget-finds"].getProducts,
     relatedLinks: [
       { href: "/best-under-30", label: "Under $30 list" },
@@ -363,7 +363,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Best LitBuy finds under $100 — sneakers, jackets, bags, and designer picks.",
     badge: "Collection",
     h1: "Best finds under $100",
-    intro: "Mid-range haul picks under $100 with photos, QC links, and verified agent checkout.",
+    intro: "Mid-range haul picks under $100 with photos, QC links, and agent checkout.",
     getProducts: TOP_LISTS["top-products-under-100"].getProducts,
     relatedLinks: [
       { href: "/best-under-100", label: "Under $100 list" },
@@ -394,7 +394,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "trending-this-week": wrap("trending-this-week", {
     title: "Trending LitBuy Finds This Week",
     metaDescription:
-      "Trending LitBuy finds this week — sneakers, jackets, and streetwear from the spreadsheet's Trending tab, with verified links.",
+      "Trending LitBuy finds this week — sneakers, jackets, and streetwear from the spreadsheet's Trending tab, with agent links.",
     badge: "Collection",
     h1: "Trending this week",
     intro:
@@ -412,7 +412,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "most-saved-finds": wrap("most-saved-finds", {
     title: "Most Saved LitBuy Finds",
     metaDescription:
-      "Most saved and clicked LitBuy finds — community favorites with verified buy links.",
+      "Most saved and clicked LitBuy finds — community favorites with buy links.",
     badge: "Collection",
     h1: "Most saved finds",
     intro:

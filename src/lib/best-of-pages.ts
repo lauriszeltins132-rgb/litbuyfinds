@@ -61,7 +61,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     badge: "Best of",
     h1: "Best LitBuy finds",
     intro:
-      "Editor-ranked picks from the LitBuy Finds catalog — combining QC availability, photos, engagement, and verified buy links. Refreshed daily.",
+      "Editor-ranked picks from the LitBuy Finds catalog — combining QC availability, photos, engagement, and buy links. Refreshed daily.",
     getProducts: () => getEditorsPicks(96),
     relatedBrandSlugs: ["nike", "jordan", "moncler", "adidas"],
     relatedCategorySlugs: ["shoes", "coats-and-jackets", "hoodies-and-pants"],
@@ -91,7 +91,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-finds-this-week",
     title: "Best LitBuy Finds This Week",
     metaDescription:
-      "Best LitBuy finds this week — trending sneakers, jackets, hoodies and streetwear with verified links.",
+      "Best LitBuy finds this week — trending sneakers, jackets, hoodies and streetwear with agent links.",
     badge: "This week",
     h1: "Best finds this week",
     intro:
@@ -143,7 +143,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     badge: "Under $20",
     h1: "Best finds under $20",
     intro:
-      "Low-cost picks under $20 for first hauls or filling shipping weight — all with verified LitBuy links.",
+      "Low-cost picks under $20 for first hauls or filling shipping weight — all with LitBuy links.",
     getProducts: () => byMaxPrice(20),
     relatedBrandSlugs: ["nike", "adidas", "supreme"],
     relatedCategorySlugs: ["accessories", "tshirts-and-shorts"],
@@ -213,7 +213,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-under-100",
     title: "Best LitBuy Finds Under $100",
     metaDescription:
-      "Best LitBuy finds under $100 — sneakers, jackets, bags and designer picks with verified links.",
+      "Best LitBuy finds under $100 — sneakers, jackets, bags and designer picks with agent links.",
     badge: "Under $100",
     h1: "Best finds under $100",
     intro:
@@ -234,7 +234,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-sneakers",
     title: "Best LitBuy Sneakers",
     metaDescription:
-      "Best LitBuy sneakers — Nike, Jordan, Adidas, New Balance and more with QC links and verified buy buttons.",
+      "Best LitBuy sneakers — Nike, Jordan, Adidas, New Balance and more with QC links and buy buttons.",
     badge: "Sneakers",
     h1: "Best sneakers",
     intro:
@@ -287,7 +287,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-hoodies",
     title: "Best LitBuy Hoodies",
     metaDescription:
-      "Best LitBuy hoodies and streetwear layers — Supreme, Nike tech, and graphic hoodies with verified links.",
+      "Best LitBuy hoodies and streetwear layers — Supreme, Nike tech, and graphic hoodies with agent links.",
     badge: "Hoodies",
     h1: "Best hoodies",
     intro:
@@ -308,7 +308,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-bags",
     title: "Best LitBuy Bags",
     metaDescription:
-      "Best LitBuy bags — designer handbags, crossbody, travel bags and backpacks with verified agent links.",
+      "Best LitBuy bags — designer handbags, crossbody, travel bags and backpacks with agent links.",
     badge: "Bags",
     h1: "Best bags",
     intro:
@@ -343,7 +343,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-accessories",
     title: "Best LitBuy Accessories",
     metaDescription:
-      "Best LitBuy accessories — hats, belts, glasses, jewelry and streetwear add-ons with verified links.",
+      "Best LitBuy accessories — hats, belts, glasses, jewelry and streetwear add-ons with agent links.",
     badge: "Accessories",
     h1: "Best accessories",
     intro:

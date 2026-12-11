@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Best Finds by Category",
   description:
-    "Browse the best LitBuy finds by category — shoes, hoodies, jackets, accessories, and more with verified agent links.",
+    "Browse the best LitBuy finds by category — shoes, hoodies, jackets, accessories, and more with agent links.",
   path: "/best-finds-by-category",
 });
 

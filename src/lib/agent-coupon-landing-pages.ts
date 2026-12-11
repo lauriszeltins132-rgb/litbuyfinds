@@ -45,7 +45,7 @@ const EXTRA_LITBUY_VARIANTS: CouponPageVariant[] = [
     metaDescription:
       "Get a working LitBuy coupon code for 2026 — welcome coupons, shipping discounts, and verified referral codes. Claim your LitBuy coupon code in one click.",
     intro:
-      "Redeem the latest LitBuy coupon code on verified finds and spreadsheet products. Register through our link to unlock welcome coupons and shipping savings.",
+      "Redeem the latest LitBuy coupon code on finds and spreadsheet products. Register through our link to unlock welcome coupons and shipping savings.",
     keywordLine:
       "Searching for a LitBuy coupon code, LitBuy promo code, or LitBuy referral code? Claim the verified offer below.",
   },
@@ -57,7 +57,7 @@ const EXTRA_LITBUY_VARIANTS: CouponPageVariant[] = [
     intro:
       "Use the current LitBuy discount code to save on international shipping and welcome coupons when you register. Always confirm the live offer on LitBuy checkout.",
     keywordLine:
-      "Looking for a LitBuy discount code, LitBuy discount, or LitBuy savings code? Start with the verified registration link below.",
+      "Looking for a LitBuy discount code, LitBuy discount, or LitBuy savings code? Start with the registration link below.",
   },
   {
     slug: "litbuy-discount",
@@ -65,7 +65,7 @@ const EXTRA_LITBUY_VARIANTS: CouponPageVariant[] = [
     metaDescription:
       "Claim a verified LitBuy discount for shipping and checkout savings in 2026. Latest coupons, promo codes, and voucher deals.",
     intro:
-      "Unlock LitBuy discount savings on verified finds, QC-approved products, and spreadsheet links. Click below to claim your coupon.",
+      "Unlock LitBuy discount savings on finds, QC-approved products, and spreadsheet links. Click below to claim your coupon.",
     keywordLine:
       "Looking for a LitBuy discount, LitBuy savings, or LitBuy voucher codes? Claim the verified offer below.",
   },
@@ -75,7 +75,7 @@ const EXTRA_LITBUY_VARIANTS: CouponPageVariant[] = [
     metaDescription:
       "Get the latest LitBuy promo codes, coupons, and discount offers for 2026. Click below to claim verified savings instantly.",
     intro:
-      "Redeem the latest LitBuy promo on verified finds and spreadsheet products. Click below to claim your coupon and start saving.",
+      "Redeem the latest LitBuy promo on finds and spreadsheet products. Click below to claim your coupon and start saving.",
     keywordLine:
       "Searching for a LitBuy promo, LitBuy promo code, or daily LitBuy coupon? Claim the verified offer below.",
   },
@@ -87,11 +87,11 @@ const EXTRA_BOONBUY_VARIANTS: CouponPageVariant[] = [
     titleSuffix: "BoonBuy Coupon Code 2026 | Invite JOINUP & Promo Codes",
     h1: "BoonBuy Coupon Code",
     metaDescription:
-      "Use BoonBuy coupon code / invite JOINUP for 2026 registration savings. Open the verified signup link, create your account, and confirm any live promo at checkout.",
+      "Use BoonBuy coupon code / invite JOINUP for 2026 registration savings. Open the signup link, create your account, and confirm any live promo at checkout.",
     intro:
       "Looking for a BoonBuy coupon code or BoonBuy promo code? The verified path is invite registration with code JOINUP — not a random pasted checkout string. Open the signup link below, create your account, then confirm any welcome offer BoonBuy shows live.",
     keywordLine:
-      "Searching for a BoonBuy coupon code, BoonBuy promo code, BoonBuy discount code, or invite JOINUP? Start with the verified registration link.",
+      "Searching for a BoonBuy coupon code, BoonBuy promo code, BoonBuy discount code, or invite JOINUP? Start with the registration link.",
     ctaLabel: "Claim BoonBuy Coupon",
   },
 ];
@@ -107,7 +107,7 @@ function buildVariants(agent: SeoAgentDefinition): CouponPageVariant[] {
         : `${agent.name} Coupons 2026 | Best Promo & Discount Codes`,
       h1: isBoonBuy ? "BoonBuy Coupons & Promo Codes" : undefined,
       metaDescription: isBoonBuy
-        ? "Browse current BoonBuy coupons and promo options for 2026. Register with invite JOINUP, claim any live new-user offer, and shop verified finds from LitBuy Finds."
+        ? "Browse current BoonBuy coupons and promo options for 2026. Register with invite JOINUP, claim any live new-user offer, and shop finds from LitBuy Finds."
         : `Get the latest verified ${agent.name} coupons, promo codes, and discounts for 2026. Click below to claim your savings instantly.`,
       intro: isBoonBuy
         ? "BoonBuy coupons on LitBuy Finds start with verified registration — open the Claim BoonBuy Coupon button (invite JOINUP), create your account, then confirm any welcome or promo offer shown live on BoonBuy before you pay."
@@ -121,14 +121,14 @@ function buildVariants(agent: SeoAgentDefinition): CouponPageVariant[] {
       slug: `best-${agent.slug}-coupons`,
       titleSuffix: isBoonBuy
         ? "Best BoonBuy Coupons 2026 | Current Promo Options"
-        : `Best ${agent.name} Coupons 2026 | Verified Promo & Discount Codes`,
+        : `Best ${agent.name} Coupons 2026 | Promo & Discount Codes`,
       h1: isBoonBuy ? "Best BoonBuy Coupons" : undefined,
       metaDescription: isBoonBuy
         ? "Compare the best BoonBuy coupon options for 2026 — verified invite JOINUP registration, current promo paths, and links back to the main BoonBuy coupons hub."
         : `Find the best ${agent.name} coupons and verified promo codes for 2026. Claim discounts and savings on your next haul.`,
       intro: isBoonBuy
         ? "Compare the best BoonBuy coupon paths available through LitBuy Finds: verified invite signup with JOINUP, then any live new-user offer BoonBuy displays after registration. For the full hub, see all current BoonBuy coupons."
-        : `Compare the best ${agent.name} coupons for verified finds, QC photos, and spreadsheet picks. Click below to claim the top ${agent.name} discount today.`,
+        : `Compare the best ${agent.name} coupons for finds, QC photos, and spreadsheet picks. Click below to claim the top ${agent.name} discount today.`,
       keywordLine: isBoonBuy
         ? "Searching for best BoonBuy coupons, best BoonBuy coupon codes, or the strongest current BoonBuy promo? Start here, then open the main coupons hub."
         : `Searching for best ${agent.name} coupons, best ${agent.name} promo codes, or the best ${agent.name} deals in 2026? This page has you covered.`,
@@ -144,8 +144,8 @@ function buildVariants(agent: SeoAgentDefinition): CouponPageVariant[] {
         ? "Latest BoonBuy coupons 2026 — register with invite JOINUP and confirm live promo offers on BoonBuy. Fresh coupon-code wording for 2026 shoppers."
         : `Get ${agent.name} coupons 2026 with verified promo codes, discounts, and voucher savings. Claim your offer in one click.`,
       intro: isBoonBuy
-        ? "Need BoonBuy coupons 2026 or a current BoonBuy coupon code? Use the verified JOINUP registration link below, then check BoonBuy for any live welcome promo. This page tracks 2026 wording — the main hub lives at BoonBuy coupons."
-        : `Use the latest ${agent.name} coupons 2026 on verified finds and spreadsheet products. Click below to claim your 2026 ${agent.name} discount.`,
+        ? "Need BoonBuy coupons 2026 or a current BoonBuy coupon code? Use the JOINUP registration link below, then check BoonBuy for any live welcome promo. This page tracks 2026 wording — the main hub lives at BoonBuy coupons."
+        : `Use the latest ${agent.name} coupons 2026 on finds and spreadsheet products. Click below to claim your 2026 ${agent.name} discount.`,
       keywordLine: isBoonBuy
         ? "Need BoonBuy coupons 2026, a BoonBuy coupon code 2026, or the latest BoonBuy coupons? Claim through JOINUP, then confirm the live offer."
         : `Need ${agent.name} coupons 2026, a current ${agent.name} voucher, or fresh ${agent.name} promo codes? Claim the latest offer below.`,
@@ -208,7 +208,7 @@ const LITBUY_COUPON_SECTIONS: StaticPageSection[] = [
   {
     heading: "How to redeem LitBuy coupons",
     paragraphs: [
-      "Click the registration button on this page and create a LitBuy account through the verified referral link. After signup, check your LitBuy wallet or checkout screen for the welcome coupon pack and shipping discount.",
+      "Click the registration button on this page and create a LitBuy account through the referral link. After signup, check your LitBuy wallet or checkout screen for the welcome coupon pack and shipping discount.",
       "Add finds from LitBuy Finds to your cart on LitBuy, confirm the live coupon total at checkout, then pay. Shipping coupons apply when you submit an international parcel — product prices are separate from freight savings.",
     ],
     links: [
@@ -221,7 +221,7 @@ const LITBUY_COUPON_SECTIONS: StaticPageSection[] = [
     heading: "Shipping savings with LitBuy coupons",
     paragraphs: [
       "International shipping is often the largest haul cost. LitBuy shipping coupons can reduce freight on your first parcel — especially when combined with the new-user welcome pack. Always compare the live shipping line total on LitBuy before paying.",
-      "Pair coupons with verified finds from the LitBuy spreadsheet catalog — shipping savings matter more when your cart has multiple items ready to ship together.",
+      "Pair coupons with finds from the LitBuy spreadsheet catalog — shipping savings matter more when your cart has multiple items ready to ship together.",
     ],
     links: [
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
@@ -235,12 +235,12 @@ const LITBUY_COUPON_FAQS = [
   {
     question: "What is the best LitBuy coupon code?",
     answer:
-      "The best working LitBuy coupon bundles a new-user welcome pack with shipping savings when you register through our verified link. Confirm the live offer on LitBuy checkout — promo codes can change by region and account type.",
+      "The best working LitBuy coupon bundles a new-user welcome pack with shipping savings when you register through our registration link. Confirm the live offer on LitBuy checkout — promo codes can change by region and account type.",
   },
   {
     question: "How do I use a LitBuy discount code?",
     answer:
-      "Register through the verified link on this page, create your LitBuy account, and check that welcome coupons appear in your wallet or at checkout. Shipping discounts apply when you pay international freight on a parcel.",
+      "Register through the registration link on this page, create your LitBuy account, and check that welcome coupons appear in your wallet or at checkout. Shipping discounts apply when you pay international freight on a parcel.",
   },
   {
     question: "Is there a LitBuy shipping coupon?",
@@ -286,7 +286,7 @@ const BOONBUY_COUPON_SECTIONS: StaticPageSection[] = [
   {
     heading: "Useful BoonBuy resources",
     paragraphs: [
-      "After you register, browse BoonBuy finds for searchable product pages, open the BoonBuy spreadsheet for sheet-style discovery, or join BoonBuy Telegram / Discord for community drops. Coupon savings pair best with a shortlist of verified listings.",
+      "After you register, browse BoonBuy finds for searchable product pages, open the BoonBuy spreadsheet for sheet-style discovery, or join BoonBuy Telegram / Discord for community drops. Coupon savings pair best with a shortlist of listings.",
     ],
     links: [
       { href: "/boonbuy-finds", label: "BoonBuy finds catalog" },
@@ -302,12 +302,12 @@ const BOONBUY_COUPON_FAQS = [
   {
     question: "What are BoonBuy coupons?",
     answer:
-      "BoonBuy coupons on LitBuy Finds refer to registration and checkout promotions unlocked through the verified invite link (JOINUP). Exact welcome credits or checkout discounts appear live inside BoonBuy after you create an account.",
+      "BoonBuy coupons on LitBuy Finds refer to registration and checkout promotions unlocked through the invite link (JOINUP). Exact welcome credits or checkout discounts appear live inside BoonBuy after you create an account.",
   },
   {
     question: "Is JOINUP a BoonBuy coupon code?",
     answer:
-      "JOINUP is the invite / referral code used on the official BoonBuy registration URL. It is not a random pasted checkout string we invent — open the verified signup link, register, then confirm any promo BoonBuy shows on your account.",
+      "JOINUP is the invite / referral code used on the official BoonBuy registration URL. It is not a random pasted checkout string we invent — open the signup link, register, then confirm any promo BoonBuy shows on your account.",
   },
   {
     question: "How do I claim a BoonBuy promo code?",

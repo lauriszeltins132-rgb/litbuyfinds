@@ -26,7 +26,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     title: "Trending Finds",
     badge: "Trending",
     description:
-      "Trending LitBuy finds this week — popular sneakers, fashion, and accessories with verified buy links.",
+      "Trending LitBuy finds this week — popular sneakers, fashion, and accessories with buy links.",
     intro:
       "See what is gaining momentum across the catalog. These picks are pulled from the trending sheet and ranked for fast discovery.",
     href: "/trending",
@@ -48,7 +48,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     title: "Best Under $30",
     badge: "Budget",
     description:
-      "Affordable LitBuy finds under $30 — budget-friendly sneakers and fashion with verified agent links.",
+      "Affordable LitBuy finds under $30 — budget-friendly sneakers and fashion with agent links.",
     intro:
       "Strong value picks that stay under $30. Ideal when you want quality finds without overspending.",
     href: "/best-under-30",
@@ -72,7 +72,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     description:
       "Underrated LitBuy finds with strong photos and QC — quality picks outside the main spotlight.",
     intro:
-      "These listings fly under the radar but still deliver on photos, QC references, and verified buy links.",
+      "These listings fly under the radar but still deliver on photos, QC references, and buy links.",
     href: "/hidden-gems",
     getProducts: () => getHiddenGems(48),
   },

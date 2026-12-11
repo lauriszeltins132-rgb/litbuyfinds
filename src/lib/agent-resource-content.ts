@@ -195,7 +195,7 @@ export function buildAgentDiscordSections(
       heading: `Why buyers search for ${name} Discord`,
       paragraphs: [
         `${name} Discord searches often combine haul planning, QC questions, and spreadsheet drops in one place. Buyers want faster answers than scrolling old Google Sheets — especially for sneakers, streetwear, and budget fashion picks.`,
-        `LitBuy Finds complements that workflow with searchable product pages. Use Discord for community signals, then open listings on this site for photos, filters, and verified buy links.`,
+        `LitBuy Finds complements that workflow with searchable product pages. Use Discord for community signals, then open listings on this site for photos, filters, and buy links.`,
       ],
       links: [
         { href: agentTelegramPath(agent), label: `${name} Telegram guide` },
@@ -284,7 +284,7 @@ export function buildAgentDiscordFaqs(
     },
     {
       question: `Can I use ${name} on every product page?`,
-      answer: `Yes. Set ${name} in the site header or choose it when you press Buy on any listing with a verified marketplace link.`,
+      answer: `Yes. Set ${name} in the site header or choose it when you press Buy on any listing with a marketplace link.`,
     },
     {
       question: `Where can I read an honest ${name} overview?`,

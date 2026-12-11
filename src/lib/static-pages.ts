@@ -65,7 +65,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         heading: "How products are selected",
         paragraphs: [
           "Listings come from public LitBuy spreadsheets and catalog imports — product names, prices, images, categories, and agent links. Our dataset syncs regularly as source sheets update.",
-          "We prioritize rows with usable photos, verified agent URLs, and plausible pricing. Promo rows, broken images, and obvious placeholder prices are filtered during import.",
+          "We prioritize rows with usable photos, agent URLs, and plausible pricing. Promo rows, broken images, and obvious placeholder prices are filtered during import.",
           "Featured rails and top lists rank items by category placement, QC availability, image quality, and engagement signals when available.",
         ],
         links: [
@@ -438,7 +438,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
     path: "/best-rep-sneakers",
     title: "Best Rep Sneakers on LitBuy",
     metaDescription:
-      "Popular sneaker finds on LitBuy — Nike Dunks, Jordan 1s, New Balance, and trending runners with verified buy links and QC.",
+      "Popular sneaker finds on LitBuy — Nike Dunks, Jordan 1s, New Balance, and trending runners with buy links and QC.",
     badge: "Sneaker guide",
     h1: "Best rep sneakers right now",
     intro:
@@ -483,7 +483,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
     path: "/best-budget-finds",
     title: "Budget LitBuy Finds | Affordable Rep Picks Under $30",
     metaDescription:
-      "Budget LitBuy finds under $30 — affordable rep sneakers, hoodies, tees, and accessories with QC references and verified agent links.",
+      "Budget LitBuy finds under $30 — affordable rep sneakers, hoodies, tees, and accessories with QC references and agent links.",
     badge: "Budget picks",
     h1: "Budget LitBuy finds",
     intro:

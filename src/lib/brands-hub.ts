@@ -80,7 +80,7 @@ export const BRANDS_HUB_FAQS = [
   {
     question: "How do I buy branded products through LitBuy?",
     answer:
-      "Pick a brand on this page, open a product, and click the verified LitBuy buy link. Register on LitBuy to unlock warehouse QC, order tracking, and shipping discounts before your first haul.",
+      "Pick a brand on this page, open a product, and click the LitBuy buy link. Register on LitBuy to unlock warehouse QC, order tracking, and shipping discounts before your first haul.",
   },
 ] as const;
 
@@ -170,7 +170,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
   {
     heading: "The LitBuy brand directory",
     paragraphs: [
-      "LitBuy Finds (litbuyfinds.io) is the main LitBuy discovery catalog, with QC references on many listings. The homepage search and filters cover the full indexed catalog — sneakers, streetwear, designer pieces, and accessories with photos, pricing, QC references where available, and verified agent buy links.",
+      "LitBuy Finds (litbuyfinds.io) is the main LitBuy discovery catalog, with QC references on many listings. The homepage search and filters cover the full indexed catalog — sneakers, streetwear, designer pieces, and accessories with photos, pricing, QC references where available, and agent buy links.",
       "This brand directory is a supporting view of the same catalog, organized by label. Open Nike, Moncler, Chrome Hearts, Stussy, Balenciaga, Stone Island, or hundreds of other brand pages — each updated when listings sync from Weidian, Taobao, and curated spreadsheet imports.",
     ],
   },
@@ -182,7 +182,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
     ],
   },
   {
-    heading: "QC photos and verified links",
+    heading: "QC photos and agent links",
     paragraphs: [
       "Many branded listings include QC (quality control) reference photos from previous buyers or warehouse batches. QC is especially common on sneakers, designer bags, and outerwear. On LitBuy Finds, QC-linked products are marked on their cards — open the product page to compare reference photos before you order.",
       "After you purchase through LitBuy, request warehouse QC photos of your exact item before approving international shipping. This is the safest workflow for branded products where batch quality varies.",

@@ -709,7 +709,7 @@ export default function LitbuyCouponsPage() {
                 when you register through this LitBuy coupon link
               </li>
               <li>Full warehouse QC photo access after you order</li>
-              <li>Verified buy links from the LitBuy Finds catalog</li>
+              <li>Buy links from the LitBuy Finds catalog</li>
               <li>Order tracking and saved finds across devices</li>
             </ul>
           </section>
@@ -795,7 +795,7 @@ export default function LitbuyCouponsPage() {
               </p>
               <p className="mt-1 text-sm text-muted">
                 {LITBUY_COUPONS_PAGE_OFFER.headline} — free registration through our
-                verified link.
+                agent link.
               </p>
               <RegisterLink
                 location="litbuy_coupons_footer"

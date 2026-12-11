@@ -100,10 +100,10 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Nike LitBuy Finds",
     description:
-      "Best Nike finds on LitBuy Finds — Dunks, Air Max, Travis Scott and more with QC references, verified agent links, and daily catalog updates.",
+      "Best Nike finds on LitBuy Finds — Dunks, Air Max, Travis Scott and more with QC references, agent links, and daily catalog updates.",
     h1: "Best Nike finds",
     intro:
-      "Nike leads search volume on LitBuy Finds. This page surfaces the strongest Nike listings in the catalog — ranked for photos, QC availability, and verified buy links — not a random dump of every row in a spreadsheet.",
+      "Nike leads search volume on LitBuy Finds. This page surfaces the strongest Nike listings in the catalog — ranked for photos, QC availability, and buy links — not a random dump of every row in a spreadsheet.",
     badge: "Best finds",
     keywords: ["best nike finds", "nike litbuy", "nike reps"],
     updateFrequency: "weekly",
@@ -136,7 +136,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Jordan LitBuy Finds",
     description:
-      "Best Jordan finds on LitBuy — retros, collabs, and grails with photos, QC links, and verified agent buy buttons.",
+      "Best Jordan finds on LitBuy — retros, collabs, and grails with photos, QC links, and agent buy buttons.",
     h1: "Best Jordan finds",
     intro:
       "Jordan retros and collabs are a core sneaker lane in the catalog. Browse editor-ranked Jordan picks here, then open the full Nike or Jordan brand pages when you want every listing.",
@@ -166,7 +166,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Shoe Finds on LitBuy",
     description:
-      "Best shoe finds on LitBuy Finds — sneakers, runners, and casual footwear with QC photos, coupons context, and verified agent links.",
+      "Best shoe finds on LitBuy Finds — sneakers, runners, and casual footwear with QC photos, coupons context, and agent links.",
     h1: "Best shoe finds",
     intro:
       "Shoes are the core of most hauls. This collection pulls the strongest footwear listings across Nike, Jordan, Adidas, New Balance, and more — filtered for photos and buy-ready links.",
@@ -195,7 +195,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Stussy LitBuy Finds",
     description:
-      "Best Stussy streetwear finds on LitBuy — hoodies, tees, and cargos with verified links and QC references where available.",
+      "Best Stussy streetwear finds on LitBuy — hoodies, tees, and cargos with agent links and QC references where available.",
     h1: "Best Stussy finds",
     intro:
       "Stussy sits at the center of UK and US streetwear searches. These picks focus on listings with strong photos and clear pricing — a faster starting point than scrolling a raw spreadsheet column.",
@@ -224,7 +224,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "spreadsheet",
     title: "Nike Spreadsheet Finds on LitBuy",
     description:
-      "Browse Nike spreadsheet-style finds as searchable LitBuy pages — Dunks, Air Force, Travis collabs with QC photos and verified agent links.",
+      "Browse Nike spreadsheet-style finds as searchable LitBuy pages — Dunks, Air Force, Travis collabs with QC photos and agent links.",
     h1: "Nike spreadsheet finds",
     intro:
       "Community Nike spreadsheets are rows of links and prices. LitBuy Finds turns that same Nike inventory into filterable product pages — better on mobile and easier to share one listing at a time.",
@@ -425,7 +425,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "spreadsheet",
     title: "MuleBuy Spreadsheet Finds",
     description:
-      "Browse spreadsheet-style finds and open them on MuleBuy or LitBuy — QC photos, verified links, and daily catalog updates.",
+      "Browse spreadsheet-style finds and open them on MuleBuy or LitBuy — QC photos, agent links, and daily catalog updates.",
     h1: "MuleBuy spreadsheet finds",
     intro:
       "MuleBuy shoppers often start from community spreadsheets. LitBuy Finds indexes the same product universe — set MuleBuy as your preferred agent in the header, then browse normally.",
@@ -455,7 +455,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     type: "spreadsheet",
     title: "ACBuy Spreadsheet Finds",
     description:
-      "ACBuy spreadsheet-style finds — searchable LitBuy Finds catalog with verified links and optional ACBuy checkout.",
+      "ACBuy spreadsheet-style finds — searchable LitBuy Finds catalog with agent links and optional ACBuy checkout.",
     h1: "ACBuy spreadsheet finds",
     intro:
       "ACBuy shoppers get the same indexed catalog as everyone else. Filter by brand, compare QC-linked listings, then route purchases through ACBuy if that is your preference.",
@@ -669,7 +669,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
       "Trending finds this week — sneakers, jackets, and streetwear rotated weekly from the LitBuy Finds catalog.",
     h1: "Trending this week",
     intro:
-      "Weekly trending highlights the catalog's momentum picks — popular sneakers, outerwear, and streetwear with verified links. The grid updates each week, not on every page refresh.",
+      "Weekly trending highlights the catalog's momentum picks — popular sneakers, outerwear, and streetwear with agent links. The grid updates each week, not on every page refresh.",
     badge: "Trending",
     keywords: ["trending this week", "weekly litbuy finds"],
     updateFrequency: "weekly",

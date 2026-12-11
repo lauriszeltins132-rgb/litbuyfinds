@@ -54,7 +54,7 @@ export default function QcAccessGate({
             <h3 className="mt-2 text-lg font-black">QC photos for this find</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               This listing&apos;s QC link opens below. With a free LitBuy account you also get
-              warehouse QC photos of your own order, order tracking and verified buy links.
+              warehouse QC photos of your own order, order tracking and buy links.
             </p>
             <div className="mt-4 space-y-2">
               <RegisterLink

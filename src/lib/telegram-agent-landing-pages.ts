@@ -45,9 +45,9 @@ function buildLegacyAgentConfig(
     path: `/${slug}`,
     agentName,
     title: `${agentName} Telegram | Join ${agentName} Channel`,
-    metaDescription: `Join the ${agentName} Telegram community for verified finds, QC photos, and spreadsheet updates. Independent guide from LitBuy Finds.`,
+    metaDescription: `Join the ${agentName} Telegram community for finds, QC photos, and spreadsheet updates. Independent guide from LitBuy Finds.`,
     h1: `Join ${agentName} Telegram`,
-    intro: `Stay updated with ${agentName} verified finds, QC photos, and spreadsheet links. Click below to join the community Telegram channel used by LitBuy Finds readers.`,
+    intro: `Stay updated with ${agentName} finds, QC photos, and spreadsheet links. Click below to join the community Telegram channel used by LitBuy Finds readers.`,
     ctaLabel: `Join ${agentName} Telegram ✅`,
     telegramUrl: SOCIAL_LINKS.telegram,
     keywords: [

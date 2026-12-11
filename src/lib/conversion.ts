@@ -20,7 +20,7 @@ export const GUEST_VS_MEMBER_ROWS = [
     member: true,
   },
   {
-    feature: "Verified buy links",
+    feature: "Buy links",
     guest: "Limited",
     member: true,
   },
@@ -47,10 +47,6 @@ export const GUEST_VS_MEMBER_ROWS = [
 ] as const;
 
 export const LITBUY_MEMBER_BENEFITS = [
-  {
-    title: "Verified links you can trust",
-    body: "Every buy button opens a tested LitBuy product page — no broken spreadsheets or mystery sellers.",
-  },
   {
     title: "QC before you ship",
     body: "Members get full access to warehouse QC photos so you can approve items before they leave China.",

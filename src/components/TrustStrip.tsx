@@ -5,7 +5,6 @@ const SIGNALS = [
   { key: "qc", label: "with QC references" },
   { key: "updates", label: "Daily catalog sync" },
   { key: "community", label: "Active Discord & Telegram" },
-  { key: "litbuy", label: "Verified LitBuy links" },
 ] as const;
 
 type TrustStripProps = {
@@ -18,7 +17,6 @@ export default function TrustStrip({ compact = false }: TrustStripProps) {
     qc: PUBLIC_QC_COUNT,
     updates: "Daily",
     community: "Active",
-    litbuy: "Verified",
   };
 
   return (
@@ -30,11 +28,11 @@ export default function TrustStrip({ compact = false }: TrustStripProps) {
               Why trust LitBuy Finds
             </p>
             <h2 className="mt-2 text-xl font-black sm:text-2xl">
-              Verified links, QC references, daily updates
+              QC references, daily updates
             </h2>
           </div>
         ) : null}
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface/40 p-3 sm:grid-cols-3 sm:gap-3 sm:rounded-2xl sm:p-4 lg:grid-cols-5 lg:gap-4 lg:p-5">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface/40 p-3 sm:grid-cols-4 sm:gap-3 sm:rounded-2xl sm:p-4 lg:grid-cols-4 lg:gap-4 lg:p-5">
           {SIGNALS.map((signal) => (
             <div key={signal.key} className="text-center">
               <p className="text-lg font-black text-accent sm:text-xl">

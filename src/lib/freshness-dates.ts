@@ -145,11 +145,11 @@ export function resolveFreshnessDescription(
 ): string {
   switch (entry.freshnessDisplay) {
     case "dailyFinds":
-      return `Daily finds for ${formatFreshnessDate(now)} — trending sneakers, jackets, and streetwear with QC photos and verified agent links on LitBuy Finds.`;
+      return `Daily finds for ${formatFreshnessDate(now)} — trending sneakers, jackets, and streetwear with QC photos and agent links on LitBuy Finds.`;
     case "weeklyFinds":
       return `Weekly finds for the week of ${formatContentDate(getUtcWeekStart(now).toISOString())} — trending rep picks updated weekly on LitBuy Finds.`;
     case "latestFinds":
-      return `Latest LitBuy finds updated ${formatFreshnessDate(now)} — new rep sneakers, clothing, QC photos, spreadsheet drops, and verified agent links on LitBuy Finds.`;
+      return `Latest LitBuy finds updated ${formatFreshnessDate(now)} — new rep sneakers, clothing, QC photos, spreadsheet drops, and agent links on LitBuy Finds.`;
     default:
       return entry.description;
   }

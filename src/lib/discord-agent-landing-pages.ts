@@ -42,9 +42,9 @@ function buildLegacyAgentConfig(
     path: `/${slug}`,
     agentName,
     title: `${agentName} Discord | Join ${agentName} Server`,
-    metaDescription: `Join the ${agentName} Discord community for verified finds, QC photos, spreadsheet updates, and discussion. Independent guide from LitBuy Finds.`,
+    metaDescription: `Join the ${agentName} Discord community for finds, QC photos, spreadsheet updates, and discussion. Independent guide from LitBuy Finds.`,
     h1: `Join ${agentName} Discord`,
-    intro: `Stay updated with ${agentName} verified finds, QC photos, spreadsheet links, and community chat. Click below to join the Discord server used by LitBuy Finds readers.`,
+    intro: `Stay updated with ${agentName} finds, QC photos, spreadsheet links, and community chat. Click below to join the Discord server used by LitBuy Finds readers.`,
     ctaLabel: `Join ${agentName} Discord ✅`,
     discordUrl: SOCIAL_LINKS.discord,
     keywords: [

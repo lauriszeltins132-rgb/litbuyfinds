@@ -82,7 +82,7 @@ function baseFaqs(agentName?: string): { question: string; answer: string }[] {
     {
       question: "Is RN Finds only for LitBuy?",
       answer:
-        "No. LitBuy may be recommended on the LitBuy Finds website for verified checkout links, but the Telegram community is multi-agent. Members share finds for LitBuy, MuleBuy, OopBuy, ACBuy, Kakobuy, HipoBuy, USFans, GTBuy, and BoonBuy depending on the listing.",
+        "No. LitBuy may be recommended on the LitBuy Finds website for checkout links, but the Telegram community is multi-agent. Members share finds for LitBuy, MuleBuy, OopBuy, ACBuy, Kakobuy, HipoBuy, USFans, GTBuy, and BoonBuy depending on the listing.",
     },
     {
       question: "What kind of finds are posted on Telegram?",
@@ -217,7 +217,7 @@ const HUB_PAGE: TelegramSeoPageConfig = {
     {
       heading: "A separate Telegram funnel — not the whole website",
       paragraphs: [
-        "LitBuy Finds is built for browsing products, comparing QC status, and opening verified buy links. Telegram is an optional community layer for buyers who want push-style updates, haul discussion, and fresh spreadsheet rows.",
+        "LitBuy Finds is built for browsing products, comparing QC status, and opening buy links. Telegram is an optional community layer for buyers who want push-style updates, haul discussion, and fresh spreadsheet rows.",
         "We keep Telegram promotion subtle on the homepage and product pages. These SEO pages exist so people searching Google for agent + Telegram keywords can land on a clear, trustworthy explanation before joining RN Finds.",
       ],
     },
@@ -367,7 +367,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
       {
         heading: "Supported agents in one channel",
         paragraphs: [
-          `RN Finds supports ${AGENT_LIST_TEXT}. LitBuy may be recommended on LitBuy Finds for verified catalog links, but Telegram intentionally remains agent-neutral so members can share what works for their country and budget.`,
+          `RN Finds supports ${AGENT_LIST_TEXT}. LitBuy may be recommended on LitBuy Finds for catalog links, but Telegram intentionally remains agent-neutral so members can share what works for their country and budget.`,
           "Use agent-specific guides if you only care about one platform — for example MuleBuy spreadsheet Telegram or Kakobuy QC photo finds.",
         ],
         links: AGENT_TELEGRAM_LINKS,

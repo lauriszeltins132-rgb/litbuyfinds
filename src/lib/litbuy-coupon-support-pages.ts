@@ -65,7 +65,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     badge: "Coupon codes",
     h1: "LitBuy coupon codes",
     directAnswer:
-      "LitBuy coupon codes are registration and checkout discounts for LitBuy agent shoppers — most value comes from a verified invite / referral signup rather than random pasted strings. Eligible new accounts can unlock LitBuy's new-user pack of 17 shipping coupons, including 40% off shipping, when they register through a verified link. Always confirm the live total on LitBuy before paying.",
+      "LitBuy coupon codes are registration and checkout discounts for LitBuy agent shoppers — most value comes from a verified invite / referral signup rather than random pasted strings. Eligible new accounts can unlock LitBuy's new-user pack of 17 shipping coupons, including 40% off shipping, when they register through a agent link. Always confirm the live total on LitBuy before paying.",
     summary:
       "Use verified LitBuy coupon codes from the main coupons hub — not expired dumps. Apply at signup (invite code) and again when you pay international freight. Product prices and shipping discounts are separate line items.",
     parentCrumb: COUPON_PARENT,
@@ -78,7 +78,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         heading: "Available LitBuy coupon codes right now",
         paragraphs: [
           `${asOfPrefix()}LitBuy Finds tracks these offers (confirm live on LitBuy checkout): ${codeRowsSummary()}.`,
-          `The invite / referral code used with our verified registration link is ${LITBUY_INVITE_CODE}. That path is how most shoppers unlock ${WELCOME_OFFER} — not by pasting unrelated codes from forums.`,
+          `The invite / referral code used with our registration link is ${LITBUY_INVITE_CODE}. That path is how most shoppers unlock ${WELCOME_OFFER} — not by pasting unrelated codes from forums.`,
           "“LitBuy coupons codes” searches (plural wording) point to the same offers. Free LitBuy account access is included with registration; welcome coupons and shipping discounts still depend on new-user eligibility.",
         ],
         links: [
@@ -89,7 +89,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         heading: "How to apply LitBuy coupon codes",
         paragraphs: [
-          "1) Open the verified registration link from LitBuy Finds. 2) Create your LitBuy account so the invite code attaches at signup. 3) Check your LitBuy wallet or promotions panel for the welcome coupon pack. 4) Add finds to your warehouse cart as usual. 5) When you submit an international parcel, confirm the shipping discount appears on the freight total before you pay.",
+          "1) Open the registration link from LitBuy Finds. 2) Create your LitBuy account so the invite code attaches at signup. 3) Check your LitBuy wallet or promotions panel for the welcome coupon pack. 4) Add finds to your warehouse cart as usual. 5) When you submit an international parcel, confirm the shipping discount appears on the freight total before you pay.",
           "Shipping coupon codes reduce international freight — they do not rewrite Weidian or Taobao item prices. If checkout does not show the expected welcome pack or shipping percentage, stop and verify on LitBuy’s live promotions screen rather than retrying random third-party codes.",
         ],
         links: [
@@ -128,7 +128,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         question: "How do I apply a LitBuy coupon code?",
         answer:
-          "Register through a verified LitBuy Finds referral link so the invite attaches at signup, then confirm welcome coupons in your account and shipping savings when you pay international freight.",
+          "Register through a LitBuy Finds referral link so the invite attaches at signup, then confirm welcome coupons in your account and shipping savings when you pay international freight.",
       },
       {
         question: "Are LitBuy coupon codes the same as promo codes?",
@@ -155,7 +155,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     badge: "Shipping coupons",
     h1: "LitBuy free shipping coupons",
     directAnswer:
-      "Shoppers searching for LitBuy free shipping coupons usually want cheaper international freight — not a permanent zero-cost worldwide rate. LitBuy’s working shipping offer for eligible new accounts is up to 40% off international shipping when you register through a verified link, often paired with a welcome coupon pack. True “free shipping forever” codes are not something we list; confirm any freight discount on LitBuy checkout for your destination.",
+      "Shoppers searching for LitBuy free shipping coupons usually want cheaper international freight — not a permanent zero-cost worldwide rate. LitBuy’s working shipping offer for eligible new accounts is up to 40% off international shipping when you register through a agent link, often paired with a welcome coupon pack. True “free shipping forever” codes are not something we list; confirm any freight discount on LitBuy checkout for your destination.",
     summary:
       "Shipping coupons lower international freight. Combine them with consolidated hauls and smarter line choices. Always verify the live shipping total — destination and line rules matter.",
     parentCrumb: COUPON_PARENT,
@@ -245,7 +245,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     badge: "2026 coupons",
     h1: "LitBuy coupons 2026",
     directAnswer:
-      `LitBuy coupons in 2026 still center on new-user registration value: ${LITBUY_COUPONS_OFFER.newUserCouponCount} new-user shipping coupons, including up to 40% off international shipping, when you sign up through a verified LitBuy Finds link. Offers can change through the year — use the update timestamp below and always re-check LitBuy checkout before you pay.`,
+      `LitBuy coupons in 2026 still center on new-user registration value: ${LITBUY_COUPONS_OFFER.newUserCouponCount} new-user shipping coupons, including up to 40% off international shipping, when you sign up through a LitBuy Finds link. Offers can change through the year — use the update timestamp below and always re-check LitBuy checkout before you pay.`,
     summary:
       `${verifiedSentence()}Current headline offer: ${LITBUY_COUPONS_OFFER.headline}. Canonical details stay on /litbuy-coupons.`,
     parentCrumb: COUPON_PARENT,
@@ -368,7 +368,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         heading: "How to verify a LitBuy coupon yourself",
         paragraphs: [
-          "1) Use a verified registration link from the LitBuy coupons hub. 2) Create the account and note whether welcome coupons appear. 3) Build a small test cart / parcel estimate and see whether shipping savings apply. 4) If numbers do not match a screenshot from a forum post, trust LitBuy’s live total.",
+          "1) Use a registration link from the LitBuy coupons hub. 2) Create the account and note whether welcome coupons appear. 3) Build a small test cart / parcel estimate and see whether shipping savings apply. 4) If numbers do not match a screenshot from a forum post, trust LitBuy’s live total.",
           `Current invite code referenced on LitBuy Finds: ${LITBUY_INVITE_CODE}. Current headline offer we track: ${LITBUY_COUPONS_OFFER.headline}.`,
         ],
         links: [
@@ -398,7 +398,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       {
         question: "Where can I verify a LitBuy coupon from a forum post?",
         answer:
-          "Register through the verified link on /litbuy-coupons, then confirm welcome coupons and shipping discounts on LitBuy’s own checkout screens before paying.",
+          "Register through the registration link on /litbuy-coupons, then confirm welcome coupons and shipping discounts on LitBuy’s own checkout screens before paying.",
       },
       {
         question: "Why do Reddit coupon codes fail?",
@@ -437,7 +437,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         heading: "What a LitBuy invite / invitation code is",
         paragraphs: [
           `The LitBuy invite code is a referral / registration code — not a random checkout string pasted into freight payment. Shoppers also type LitBuy invitation code, LitBuy referral code, LitBuy signup code, or LitBuy registration code for the same field.`,
-          `The invite LitBuy Finds tracks is ${LITBUY_INVITE_CODE}. Opening the verified registration URL from this site fills that path for you so you do not have to hunt for a blank invite box.`,
+          `The invite LitBuy Finds tracks is ${LITBUY_INVITE_CODE}. Opening the registration URL from this site fills that path for you so you do not have to hunt for a blank invite box.`,
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "LitBuy coupons hub" },
@@ -448,7 +448,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         heading: "Where and when you enter it",
         paragraphs: [
           "1) Open the Claim / Register button on this page (or the coupons hub). 2) Create your LitBuy account on the official registration screen. 3) The invite attaches at signup — you should not need a separate “mystery code” from forums. 4) After signup, check your LitBuy wallet or promotions panel for welcome coupons. 5) Shipping discounts apply later when you pay international freight, not on each Weidian item price.",
-          "If LitBuy shows an invitation field empty, use the verified link again rather than guessing codes from screenshots.",
+          "If LitBuy shows an invitation field empty, use the registration link again rather than guessing codes from screenshots.",
         ],
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
@@ -482,12 +482,12 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     faqs: [
       {
         question: "What is a LitBuy invitation code?",
-        answer: `A LitBuy invitation code is the registration / referral field used when creating a LitBuy account. LitBuy Finds tracks invite ${LITBUY_INVITE_CODE} via the verified signup link so eligible new users can unlock welcome coupons and shipping savings — confirm live on LitBuy checkout.`,
+        answer: `A LitBuy invitation code is the registration / referral field used when creating a LitBuy account. LitBuy Finds tracks invite ${LITBUY_INVITE_CODE} via the signup link so eligible new users can unlock welcome coupons and shipping savings — confirm live on LitBuy checkout.`,
       },
       {
         question: "Where do I enter a LitBuy invite code?",
         answer:
-          "Enter it during LitBuy account registration (or open the verified LitBuy Finds registration link so the invite attaches automatically). It is not typically typed as a freight coupon after your haul is already packed.",
+          "Enter it during LitBuy account registration (or open the LitBuy Finds registration link so the invite attaches automatically). It is not typically typed as a freight coupon after your haul is already packed.",
       },
       {
         question: "Is a LitBuy invite code the same as a coupon code?",
@@ -500,7 +500,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
       },
       {
         question: "What LitBuy invite code should I use in 2026?",
-        answer: `Use the verified registration link LitBuy Finds tracks (invite ${LITBUY_INVITE_CODE}) and re-check offers on /litbuy-coupons. Random pasted codes from forums are often expired.`,
+        answer: `Use the registration link LitBuy Finds tracks (invite ${LITBUY_INVITE_CODE}) and re-check offers on /litbuy-coupons. Random pasted codes from forums are often expired.`,
       },
       {
         question: "Where is the main LitBuy coupons page?",

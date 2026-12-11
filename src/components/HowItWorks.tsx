@@ -16,7 +16,7 @@ const STEPS = [
   {
     step: "3",
     title: "Click the LitBuy link",
-    description: "Open the verified listing on LitBuy from any product page.",
+    description: "Open the listing on LitBuy from any product page.",
     href: "/guides/how-litbuy-works",
   },
   {

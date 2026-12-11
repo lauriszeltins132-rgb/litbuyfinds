@@ -45,7 +45,7 @@ export default function HomepageWhyLitBuy({
               {REGISTER_MODAL_CTA_LABEL}
             </RegisterLink>
             <p className="text-center text-xs text-muted lg:text-right">
-              Free to join · Verified links · QC access
+              Free to join · QC access
             </p>
           </div>
         </div>

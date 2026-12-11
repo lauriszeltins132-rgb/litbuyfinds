@@ -13,7 +13,7 @@ export default function FooterSignupStrip() {
               Why create a LitBuy account
             </p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
-              Buy with QC access and order tracking
+              Buy through LitBuy with order tracking; warehouse QC photos are shown where available.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
               LitBuy Finds helps you discover products. A free LitBuy account is

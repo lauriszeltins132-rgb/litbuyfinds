@@ -514,7 +514,7 @@ for (const [slug, meta] of Object.entries(EXTENDED_BRAND_COPY)) {
   brand.sections.push({
     heading: `${name} on Weidian and LitBuy`,
     paragraphs: [
-      `When shoppers search for ${name} on LitBuy, Weidian, or Taobao, they are usually looking for ${meta.focus}. LitBuy Finds indexes spreadsheet-style catalog rows and turns them into searchable brand pages with photos, pricing, and verified agent links — so you can discover products before opening LitBuy to purchase.`,
+      `When shoppers search for ${name} on LitBuy, Weidian, or Taobao, they are usually looking for ${meta.focus}. LitBuy Finds indexes spreadsheet-style catalog rows and turns them into searchable brand pages with photos, pricing, and agent links — so you can discover products before opening LitBuy to purchase.`,
       `The ${name} catalog on this page spans ${meta.categories}. Use filters to narrow price and category, open product pages for QC reference links when available, and compare listing photos to community references. After you purchase through LitBuy, request warehouse QC photos of your exact item before approving international shipping.`,
       `${meta.qcTip} Community favorites rotate through trending rails on this page — engagement, QC availability, and photo quality all factor into what ranks at the top each day. Pair this brand page with our best-of collections and beginner guides if you are new to agent buying.`,
     ],

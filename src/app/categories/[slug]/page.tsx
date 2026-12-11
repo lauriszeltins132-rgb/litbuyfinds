@@ -141,7 +141,7 @@ export default async function CategoryLandingPage({ params }: CategoryPageProps)
       {featuredProducts.length > 0 ? (
         <DiscoveryRail
           title={`Featured ${resolved.name} finds`}
-          subtitle="Top picks with photos and verified buy links"
+          subtitle="Top picks with photos and buy links"
           href={pagePath}
           products={featuredProducts}
           preloadImages

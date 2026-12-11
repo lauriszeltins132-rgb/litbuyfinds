@@ -11,7 +11,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
     badge: "LitBuy guide",
     h1: "LitBuy spreadsheet guide",
     intro:
-      "Spreadsheets are how many buyers first discover LitBuy finds — rows of links, prices, and QC notes. LitBuy Finds turns that same data into searchable pages with photos, categories, and verified agent links.",
+      "Spreadsheets are how many buyers first discover LitBuy finds — rows of links, prices, and QC notes. LitBuy Finds turns that same data into searchable pages with photos, categories, and agent links.",
     cardDescription:
       "Understand LitBuy spreadsheets and browse finds the easier way.",
     sections: [
@@ -65,11 +65,11 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
   "litbuy-finds": buildGuide("litbuy-finds", "beginner", {
     title: "LitBuy Finds – Curated Catalog with QC Photos",
     metaDescription:
-      `What LitBuy Finds is, how to search ${PUBLIC_CATALOG_COUNT} curated finds, and how to open verified LitBuy links for sneakers, jackets, bags, and streetwear.`,
+      `What LitBuy Finds is, how to search ${PUBLIC_CATALOG_COUNT} curated finds, and how to open LitBuy links for sneakers, jackets, bags, and streetwear.`,
     badge: "LitBuy guide",
     h1: "LitBuy finds",
     intro:
-      "LitBuy Finds is a discovery catalog for fashion and sneaker finds linked to LitBuy. Browse by brand or category, check QC references, and open verified buy links when you are ready to order.",
+      "LitBuy Finds is a discovery catalog for fashion and sneaker finds linked to LitBuy. Browse by brand or category, check QC references, and open buy links when you are ready to order.",
     cardDescription: "How to use the LitBuy Finds catalog.",
     sections: [
       {
@@ -220,7 +220,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
   "litbuy-taobao-finds": buildGuide("litbuy-taobao-finds", "buying", {
     title: "LitBuy Taobao Finds – Curated Taobao Products",
     metaDescription:
-      "Discover Taobao fashion and sneaker finds on LitBuy Finds with verified agent links and QC references.",
+      "Discover Taobao fashion and sneaker finds on LitBuy Finds with agent links and QC references.",
     badge: "Marketplace guide",
     h1: "LitBuy Taobao finds",
     intro:

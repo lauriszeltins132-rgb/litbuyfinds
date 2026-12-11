@@ -76,7 +76,7 @@ export const SEO_AGENTS: SeoAgentDefinition[] = SEO_AGENT_IDS.map((id) => {
     offerDescription: isLitBuy
       ? LITBUY_OFFER_DESCRIPTION
       : isBoonBuy
-        ? "Register through the verified BoonBuy invite link (code JOINUP) to create your account, import finds, and unlock any current new-user promo shown at signup or checkout. Confirm the live offer on BoonBuy before paying."
+        ? "Register through the BoonBuy invite link (code JOINUP) to create your account, import finds, and unlock any current new-user promo shown at signup or checkout. Confirm the live offer on BoonBuy before paying."
         : `Create a free ${agent.name} account to import finds, track orders, and save on your next haul.`,
     useRegisterLink: isLitBuy,
   };

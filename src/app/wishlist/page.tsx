@@ -65,7 +65,7 @@ export default function WishlistPage() {
                 >
                   {REGISTER_MODAL_CTA_LABEL}
                 </RegisterLink>{" "}
-                to unlock verified buy links when you&apos;re ready.
+                to unlock buy links when you&apos;re ready.
               </p>
             </div>
           ) : (

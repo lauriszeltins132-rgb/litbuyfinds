@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Deals Under $30",
   description:
-    "Budget-friendly LitBuy finds under $30 — curated picks with verified buy links and QC references.",
+    "Budget-friendly LitBuy finds under $30 — curated picks with buy links and QC references.",
   path: "/deals",
 });
 
@@ -27,7 +27,7 @@ export default function DealsPage() {
         data={buildCollectionPageSchema({
           name: "Deals Under $30",
           description:
-            "Budget-friendly LitBuy finds under $30 with verified buy links.",
+            "Budget-friendly LitBuy finds under $30 with buy links.",
           path: "/deals",
           numberOfItems: products.length,
         })}

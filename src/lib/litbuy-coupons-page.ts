@@ -262,7 +262,7 @@ export function getLitbuyCouponRows(): LitbuyCouponRow[] {
     },
     {
       coupon: "Free LitBuy account",
-      discount: "QC photos, order tracking, verified buy links",
+      discount: "QC photos, order tracking, buy links",
       status: rowStatus(rows.freeAccount),
       updated,
     },
@@ -296,7 +296,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Is there a working LitBuy promo code?",
     answer:
-      "Yes. New users can claim the current LitBuy coupon by registering through the verified link on this page. The offer includes welcome coupons and a shipping discount — we re-check on a new account when a reader reports a code that stopped working.",
+      "Yes. New users can claim the current LitBuy coupon by registering through the registration link on this page. The offer includes welcome coupons and a shipping discount — we re-check on a new account when a reader reports a code that stopped working.",
   },
   {
     question: "Does LitBuy give $500 in coupons when you register?",
@@ -340,7 +340,7 @@ export const LITBUY_COUPONS_FAQS = [
   },
   {
     question: "What is a LitBuy invitation code?",
-    answer: `A LitBuy invitation code (also called invite, referral, signup, or registration code) is entered when you create a LitBuy account. LitBuy Finds tracks invite ${LITBUY_INVITE_CODE} via the verified registration link on this page. For a focused walkthrough, see /litbuy-invite-code.`,
+    answer: `A LitBuy invitation code (also called invite, referral, signup, or registration code) is entered when you create a LitBuy account. LitBuy Finds tracks invite ${LITBUY_INVITE_CODE} via the registration link on this page. For a focused walkthrough, see /litbuy-invite-code.`,
   },
   {
     question: "Where do I enter a LitBuy invite code?",
@@ -350,7 +350,7 @@ export const LITBUY_COUPONS_FAQS = [
   {
     question: "Are there LitBuy coupons for new users in 2026?",
     answer:
-      "Yes. Eligible new accounts can unlock the welcome coupon pack plus shipping savings when registering through the verified link on this page. Confirm the live total on LitBuy checkout — offers can vary by region and account type.",
+      "Yes. Eligible new accounts can unlock the welcome coupon pack plus shipping savings when registering through the registration link on this page. Confirm the live total on LitBuy checkout — offers can vary by region and account type.",
   },
 ] as const;
 
@@ -416,7 +416,7 @@ export const LITBUY_COUPONS_DISCOVERY_LINKS = [
   {
     href: "/litbuy-finds",
     label: "LitBuy agent finds",
-    description: "Curated products with verified LitBuy checkout links",
+    description: "Curated products with LitBuy checkout links",
   },
   {
     href: "/kakobuy-finds",

@@ -6,7 +6,7 @@ export const COLLECTION_SEO_BODIES: Record<string, string[]> = {
     "Related: browse all Nike on the brand hub, jump to Best Jordan Finds for Jumpman grails, or open the sneakers category for Adidas and New Balance mixed in.",
   ],
   "best-jordan-finds": [
-    "Jordan retros and collabs dominate haul posts — and this collection filters the catalog down to Jumpman listings with the strongest presentation. Whether you want Jordan 1 highs, 4s, or Travis Scott variants, each find links to a verified agent URL.",
+    "Jordan retros and collabs dominate haul posts — and this collection filters the catalog down to Jumpman listings with the strongest presentation. Whether you want Jordan 1 highs, 4s, or Travis Scott variants, each find links to a agent URL.",
     "Jordan batches vary more than most brands: hourglass shape, wings embossing, and tongue tags matter. Prefer listings with QC references when you can, and always request warehouse photos on your own order before international shipping.",
     "Pair this collection with Best Nike Finds for Swoosh silhouettes, the shoes category for full sneaker browsing, or our QC guide if you are new to warehouse photos.",
   ],

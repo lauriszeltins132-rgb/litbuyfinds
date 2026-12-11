@@ -38,7 +38,7 @@ export const BUYING_AGENTS: AgentDefinition[] = [
     recommended: true,
     affiliateEnabled: true,
     signupUrl: LITBUY_SIGNUP_URL,
-    description: "Our recommended agent with verified links and QC support.",
+    description: "Our recommended agent with agent links and QC support.",
     shortLabel: "LitBuy",
   },
   {

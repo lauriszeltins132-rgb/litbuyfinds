@@ -7,11 +7,11 @@ export const META_AGENTS = "LitBuy, USFans, GTBuy, BoonBuy, OopBuy, Kakobuy and 
 
 /** Discovery-first value stack for category and brand database pages. */
 export const META_DISCOVERY_STACK =
-  "QC photos, verified agent links, spreadsheet-synced listings, and daily database updates";
+  "agent links, spreadsheet-synced listings, and daily database updates";
 
 /** Value stack used across descriptions — no weak openers (browse/explore/discover). */
 export const META_VALUE_STACK =
-  "verified shopping links, QC photos, shipping coupons, agent discounts and daily updates";
+  "shopping links, QC photos, shipping coupons, agent discounts and daily updates";
 
 const DESCRIPTION_MAX = 158;
 const TITLE_MAX = 58;
@@ -134,7 +134,7 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 
 export function buildCategoryMetaTitle(name: string, slug: string): string {
   const suffix =
-    CATEGORY_TITLE_SUFFIX[slug] ?? "QC Photos & Verified Links";
+    CATEGORY_TITLE_SUFFIX[slug] ?? "QC Photos & Agent Links";
   return truncateMetaTitle(`${name} Finds & QC Photos | ${suffix}`);
 }
 
@@ -176,13 +176,13 @@ export function buildBrandMetaDescription(
   categoryLine: string
 ): string {
   return truncateMetaDescription(
-    `${count.toLocaleString()} ${name} rep finds in the LitBuy database — ${categoryLine}. ${META_DISCOVERY_STACK}. ${META_AGENTS}.`
+    `${count.toLocaleString()} ${name} rep finds in the LitBuy database — ${categoryLine}. ${META_DISCOVERY_STACK[0].toUpperCase()}${META_DISCOVERY_STACK.slice(1)}. ${META_AGENTS}.`
   );
 }
 
 export function buildProductMetaTitle(productName: string): string {
   return truncateMetaTitle(
-    `${productName} | QC Photos, Price & Verified Agent Links`
+    `${productName} | QC Photos, Price & Agent Links`
   );
 }
 

@@ -21,7 +21,7 @@ function spreadsheetSections(agentLine: string): StaticPageSection[] {
     {
       heading: "Quick answer",
       paragraphs: [
-        `LitBuy spreadsheet contains thousands of curated products with QC photos, prices, and agent links. LitBuy Finds turns that spreadsheet universe into ${PUBLIC_CATALOG_COUNT} searchable pages — updated daily with verified buy buttons for ${agentLine}.`,
+        `LitBuy spreadsheet contains thousands of curated products with QC photos, prices, and agent links. LitBuy Finds turns that spreadsheet universe into ${PUBLIC_CATALOG_COUNT} searchable pages — updated daily with buy buttons for ${agentLine}.`,
       ],
     },
     {
@@ -65,7 +65,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Sneaker Finds 2026 | Nike, Jordan & QC Photos",
     description:
-      "Best sneaker finds on LitBuy Finds — editor-ranked Nike, Jordan, Adidas, and designer runners with QC photos, spreadsheet links, and verified agent buy buttons.",
+      "Best sneaker finds on LitBuy Finds — editor-ranked Nike, Jordan, Adidas, and designer runners with QC photos, spreadsheet links, and agent buy buttons.",
     h1: "Best sneaker finds",
     intro:
       "This page ranks the strongest sneaker listings in the LitBuy Finds catalog — not every spreadsheet row, but picks with clear photos, exact prices, and QC references where buyers need them most. Use it when you want a curated shortlist before opening agent checkout.",
@@ -137,7 +137,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Clothing Finds 2026 | Streetwear & Fashion Reps",
     description:
-      "Best clothing finds on LitBuy Finds — hoodies, jackets, tees, and fashion layers ranked for photos, QC, and verified agent links.",
+      "Best clothing finds on LitBuy Finds — hoodies, jackets, tees, and fashion layers ranked for photos, QC, and agent links.",
     h1: "Best clothing finds",
     intro:
       "Clothing spans hoodies, puffers, graphic tees, cargos, and designer layers. This page surfaces the best-presented listings across those categories — ideal when you are building a haul and want reliable photos and prices without scrolling thousands of spreadsheet rows.",
@@ -302,7 +302,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Sneaker Finds 2026 | Nike, Jordan, Adidas & QC Photos",
     description:
-      "Sneaker finds on LitBuy Finds — Nike, Jordan, Adidas, New Balance, and designer runners with QC photos, sneaker spreadsheet links, and verified agent buy buttons.",
+      "Sneaker finds on LitBuy Finds — Nike, Jordan, Adidas, New Balance, and designer runners with QC photos, sneaker spreadsheet links, and agent buy buttons.",
     h1: "Sneaker finds",
     intro:
       "Sneaker finds are the most searched lane on LitBuy Finds. Browse Nike Dunks, Jordan retros, Adidas Campus styles, and New Balance runners — each with photos, prices, QC references where available, and one-click agent links. For editor-ranked picks, see Best Sneaker Finds.",
@@ -397,7 +397,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         heading: "What clothing is indexed",
         paragraphs: [
-          "Streetwear hoodies, puffer jackets, graphic tees, cargos, and designer fashion layers from Moncler, Stone Island, Ralph Lauren, Stussy, and more. Each listing links to verified agent checkout.",
+          "Streetwear hoodies, puffer jackets, graphic tees, cargos, and designer fashion layers from Moncler, Stone Island, Ralph Lauren, Stussy, and more. Each listing links to agent checkout.",
         ],
         links: [
           { href: "/streetwear-finds", label: "Streetwear finds" },
@@ -421,7 +421,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         heading: "Clothing find database navigation",
         paragraphs: [
-          "Use this page as the clothing rep database hub — hoodies, jackets, tees, and streetwear layers with verified agent links. New spreadsheet rows appear in Latest Finds daily; the LitBuy spreadsheet guide explains how those rows map to searchable product pages.",
+          "Use this page as the clothing rep database hub — hoodies, jackets, tees, and streetwear layers with agent links. New spreadsheet rows appear in Latest Finds daily; the LitBuy spreadsheet guide explains how those rows map to searchable product pages.",
         ],
         links: [
           { href: "/latest-finds", label: "Latest finds hub" },
@@ -477,7 +477,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Streetwear Finds 2026 | Stussy, Corteiz & Hype Layers",
     description:
-      "Streetwear finds on LitBuy Finds — Stussy, Corteiz, Supreme, Essentials, and hype labels with QC photos, spreadsheet links, and verified agent buy buttons.",
+      "Streetwear finds on LitBuy Finds — Stussy, Corteiz, Supreme, Essentials, and hype labels with QC photos, spreadsheet links, and agent buy buttons.",
     h1: "Streetwear finds",
     intro:
       "Streetwear finds cover UK and US hype labels — Stussy, Corteiz, Supreme, Fear of God Essentials, and Chrome Hearts-style pieces. Browse listings with photos, QC references where available, and one-click agent links — or jump to Best Clothing Finds for editor-ranked fashion picks.",
@@ -563,7 +563,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Bag Finds 2026 | Designer Bags, Totes & Crossbodies",
     description:
-      "Bag finds on LitBuy Finds — Louis Vuitton, Gucci, Goyard, Prada, and street crossbody bags with QC photos, spreadsheet-synced listings, and verified agent links.",
+      "Bag finds on LitBuy Finds — Louis Vuitton, Gucci, Goyard, Prada, and street crossbody bags with QC photos, spreadsheet-synced listings, and agent links.",
     h1: "Bag finds",
     intro:
       "Bag finds span designer crossbodies, totes, backpacks, and streetwear shoulder bags from the LitBuy spreadsheet catalog. QC matters most here — check hardware, stitching, and lining on warehouse photos before shipping.",
@@ -626,7 +626,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "Where do bag finds come from?",
         answer:
-          "Most bag listings originate from Weidian and Taobao sellers indexed via LitBuy spreadsheet imports — each page links to verified agent checkout.",
+          "Most bag listings originate from Weidian and Taobao sellers indexed via LitBuy spreadsheet imports — each page links to agent checkout.",
       },
       {
         question: "What are the most popular bag brands?",
@@ -744,7 +744,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       "Hoodie finds on LitBuy Finds — Stussy, Essentials, Nike Tech Fleece, Corteiz, and designer hoodies with QC photos, spreadsheet links, and agent buy buttons.",
     h1: "Hoodie finds",
     intro:
-      "Hoodie finds are the backbone of most streetwear hauls. Browse Stussy, Essentials, Nike Tech Fleece, Corteiz, and designer hoodies with verified agent buy buttons — updated weekly from the LitBuy catalog and community spreadsheets.",
+      "Hoodie finds are the backbone of most streetwear hauls. Browse Stussy, Essentials, Nike Tech Fleece, Corteiz, and designer hoodies with agent buy buttons — updated weekly from the LitBuy catalog and community spreadsheets.",
     badge: "Hoodie finds",
     keywords: ["hoodie finds", "streetwear hoodies", "litbuy hoodies", "rep hoodies", "clothing finds"],
     updateFrequency: "weekly",
@@ -829,7 +829,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Cheap Finds Under $30 | Budget LitBuy Picks 2026",
     description:
-      "Cheap finds on LitBuy Finds — budget sneakers, tees, accessories, and streetwear under $30 with QC references and verified agent links.",
+      "Cheap finds on LitBuy Finds — budget sneakers, tees, accessories, and streetwear under $30 with QC references and agent links.",
     h1: "Cheap finds",
     intro:
       "Cheap finds do not have to mean bad photos. This page surfaces sub-$30 listings with clear images and buy-ready links — ideal for filling out a haul without blowing the shipping budget.",
@@ -881,10 +881,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Best Rep Finds 2026 | QC Photos & Agent Links",
     description:
-      "Best rep finds on LitBuy Finds — sneakers, streetwear, and designer picks with QC references, spreadsheet links, and verified multi-agent checkout.",
+      "Best rep finds on LitBuy Finds — sneakers, streetwear, and designer picks with QC references, spreadsheet links, and multi-agent checkout.",
     h1: "Best rep finds",
     intro:
-      "Best rep finds are editor-ranked highlights from the broader rep finds database — sneakers, streetwear, bags, and accessories with photos, QC links where available, and verified buy buttons. For the full rep finds hub, start at /rep-finds.",
+      "Best rep finds are editor-ranked highlights from the broader rep finds database — sneakers, streetwear, bags, and accessories with photos, QC links where available, and buy buttons. For the full rep finds hub, start at /rep-finds.",
     badge: "Best rep finds",
     keywords: ["best rep finds", "rep finds", "replica finds", "chinese agent finds"],
     updateFrequency: "weekly",
@@ -980,7 +980,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     type: "collection",
     title: "Rep Finds | Searchable Database, QC Photos & Agent Links",
     description:
-      "Rep finds on LitBuy Finds — a searchable discovery database of sneakers, streetwear, designer, and cheap rep finds with QC photos, spreadsheet sync, and verified agent links.",
+      "Rep finds on LitBuy Finds — a searchable discovery database of sneakers, streetwear, designer, and cheap rep finds with QC photos, spreadsheet sync, and agent links.",
     h1: "Rep finds",
     intro:
       `Rep finds are Weidian and Taobao products discovered through shopping agents — indexed here as a searchable database of ${FINDS_STATS.totalFindsLabel} listings (${FINDS_STATS.qcFindsLabel} with QC photos). Browse categories and brands, open Best rep finds for ranked picks, and connect to the LitBuy Spreadsheet for catalog context.`,
@@ -1066,7 +1066,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "What are rep finds?",
         answer:
-          "Rep finds are products sourced from Chinese marketplaces through shopping agents — indexed on LitBuy Finds with photos, prices, QC references where available, and verified buy links.",
+          "Rep finds are products sourced from Chinese marketplaces through shopping agents — indexed on LitBuy Finds with photos, prices, QC references where available, and buy links.",
       },
       {
         question: "Where should I start — rep finds or best rep finds?",
@@ -1311,7 +1311,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     freshnessDisplay: "latestFinds",
     title: "Latest LitBuy Finds | 2026 Spreadsheet Products & QC Photos",
     description:
-      "Latest LitBuy finds updated weekly — new rep sneakers, clothing, streetwear, and QC-linked products from the LitBuy spreadsheet catalog with verified agent buy buttons.",
+      "Latest LitBuy finds updated weekly — new rep sneakers, clothing, streetwear, and QC-linked products from the LitBuy spreadsheet catalog with agent buy buttons.",
     h1: "Latest LitBuy finds",
     intro:
       `Latest LitBuy finds are the newest rows in the LitBuy Finds product database — ${FINDS_STATS.totalFindsLabel} LitBuy finds (${FINDS_STATS.qcFindsLabel} with QC photos) updated from the LitBuy Spreadsheet. Browse new LitBuy rep finds with photos, prices, QC references, and trusted agent links after each sync.`,
@@ -1425,7 +1425,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "Are these the same as LitBuy spreadsheet rows?",
         answer:
-          "They come from the same LitBuy Spreadsheet / LitBuy finds spreadsheet / lit buy spreadsheet universe. LitBuy Finds filters broken listings, adds QC badges, and creates shareable product pages with verified buy buttons.",
+          "They come from the same LitBuy Spreadsheet / LitBuy finds spreadsheet / lit buy spreadsheet universe. LitBuy Finds filters broken listings, adds QC badges, and creates shareable product pages with buy buttons.",
       },
       {
         question: "Where do I browse LitBuy QC finds?",
@@ -1580,7 +1580,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "How do Jordan finds relate to spreadsheets?",
         answer:
-          "Community LitBuy spreadsheet rows for Jordan become searchable product pages here with QC badges and verified agent links.",
+          "Community LitBuy spreadsheet rows for Jordan become searchable product pages here with QC badges and agent links.",
       },
       {
         question: "What should I check in Jordan QC?",
@@ -1599,7 +1599,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       "Find the best Stussy rep products with QC photos, prices, and agent links — hoodies, tees, and streetwear on LitBuy Finds.",
     h1: "Stussy finds",
     intro:
-      "Find the best Stussy rep products with QC photos, prices, and agent links. UK streetwear staples with verified buy buttons and daily catalog updates.",
+      "Find the best Stussy rep products with QC photos, prices, and agent links. UK streetwear staples with buy buttons and daily catalog updates.",
     badge: "Stussy finds",
     keywords: ["stussy finds", "stussy rep", "stussy litbuy"],
     updateFrequency: "weekly",
@@ -1687,7 +1687,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       "Find Chrome Hearts rep products with QC photos, prices, and agent links — jewelry, hoodies, and accessories on LitBuy Finds.",
     h1: "Chrome Hearts finds",
     intro:
-      "Find the best Chrome Hearts rep products with QC photos, prices, and agent links. Jewelry, hoodies, and cross-style accessories from verified listings.",
+      "Find the best Chrome Hearts rep products with QC photos, prices, and agent links. Jewelry, hoodies, and cross-style accessories from listings.",
     badge: "Chrome Hearts finds",
     keywords: ["chrome hearts finds", "chrome hearts rep"],
     updateFrequency: "weekly",

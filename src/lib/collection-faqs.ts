@@ -8,7 +8,7 @@ export function getCollectionFaqs(
     {
       question: `What are the best ${name || title} on LitBuy?`,
       answer:
-        "This collection ranks catalog picks by photos, QC availability, engagement, and verified LitBuy links. Products rotate with daily catalog sync.",
+        "This collection ranks catalog picks by photos, QC availability, engagement, and LitBuy links. Products rotate with daily catalog sync.",
     },
     {
       question: "How often is this collection updated?",

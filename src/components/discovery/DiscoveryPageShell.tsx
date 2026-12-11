@@ -179,7 +179,7 @@ export default function DiscoveryPageShell({
           <div className="mx-auto max-w-7xl">
             <h2 className="text-lg font-black sm:text-xl">All picks</h2>
             <p className="mt-1 text-sm text-muted">
-              {displayedProducts.length.toLocaleString()} curated listings with verified buy links
+              {displayedProducts.length.toLocaleString()} curated listings with buy links
             </p>
             <div className="mt-4">
               <ProductGrid products={displayedProducts} priorityCount={0} />

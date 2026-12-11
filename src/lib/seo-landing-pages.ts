@@ -242,7 +242,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-qc",
     title: "LitBuy QC Finds Database | QC Photos & Product Finder",
     metaDescription:
-      "LitBuy QC finds database — browse QC-linked rep products, understand reference vs warehouse QC, and open verified agent links from spreadsheet-synced listings.",
+      "LitBuy QC finds database — browse QC-linked rep products, understand reference vs warehouse QC, and open agent links from spreadsheet-synced listings.",
     badge: "QC finds database",
     h1: "LitBuy QC finds database",
     intro:
@@ -362,11 +362,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-finds",
     title: "LitBuy Finds | Searchable Product Database, QC Photos & Spreadsheet",
     metaDescription:
-      "LitBuy Finds is a searchable product database of LitBuy rep finds with QC photos, categories, brands, price filters, and spreadsheet-synced listings — plus verified agent buy links.",
+      "LitBuy Finds is a searchable product database of LitBuy rep finds with QC photos, categories, brands, price filters, and spreadsheet-synced listings — plus agent buy links.",
     badge: "LitBuy Finds database",
     h1: "LitBuy finds",
     intro:
-      `LitBuy Finds is the searchable product database for LitBuy finds, LitBuy rep finds, and LitBuy QC finds — ${SPREADSHEET_STATS.totalFindsLabel} indexed products (${SPREADSHEET_STATS.qcFindsLabel} with QC photos). Browse categories and brands, filter by price, and open spreadsheet-synced listings with verified agent links. People also search litbuy find or lit buy finds for the same catalog.`,
+      `LitBuy Finds is the searchable product database for LitBuy finds, LitBuy rep finds, and LitBuy QC finds — ${SPREADSHEET_STATS.totalFindsLabel} indexed products (${SPREADSHEET_STATS.qcFindsLabel} with QC photos). Browse categories and brands, filter by price, and open spreadsheet-synced listings with agent links. People also search litbuy find or lit buy finds for the same catalog.`,
     sections: [
       {
         heading: "A product database — not a blog",
@@ -513,7 +513,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-sneakers",
     title: "Best LitBuy Sneakers 2026",
     metaDescription:
-      "Best LitBuy sneakers in 2026 — Nike, Jordan, Adidas, New Balance picks with QC links and verified agent buy buttons.",
+      "Best LitBuy sneakers in 2026 — Nike, Jordan, Adidas, New Balance picks with QC links and agent buy buttons.",
     badge: "LitBuy sneakers",
     h1: "LitBuy sneakers",
     intro:
@@ -558,7 +558,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         heading: "Building a sneaker haul",
         paragraphs: [
           "Combine two or three pairs with lighter items to optimize shipping weight. Request QC on every pair before approval — sole glue, stitching, and logo placement are the usual checks.",
-          "LitBuy Finds links each sneaker to a verified agent listing so you do not have to hunt for working URLs in spreadsheet comments.",
+          "LitBuy Finds links each sneaker to a agent listing so you do not have to hunt for working URLs in spreadsheet comments.",
         ],
       },
     ],
@@ -582,7 +582,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-jackets",
     title: "Best LitBuy Jackets 2026",
     metaDescription:
-      "Best LitBuy jackets and outerwear — Moncler, Arc'teryx, Stone Island, puffers and shells with verified links.",
+      "Best LitBuy jackets and outerwear — Moncler, Arc'teryx, Stone Island, puffers and shells with agent links.",
     badge: "LitBuy jackets",
     h1: "LitBuy jackets",
     intro:
@@ -650,7 +650,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-weidian",
     title: "LitBuy Weidian Finds Guide",
     metaDescription:
-      "How to find and buy Weidian products through LitBuy — curated finds, verified links, and marketplace tips.",
+      "How to find and buy Weidian products through LitBuy — curated finds, agent links, and marketplace tips.",
     badge: "Weidian",
     h1: "LitBuy Weidian finds",
     intro:
@@ -698,7 +698,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-taobao",
     title: "LitBuy Taobao Finds Guide",
     metaDescription:
-      "Discover Taobao fashion and sneaker finds on LitBuy — searchable catalog, QC references, and verified agent links.",
+      "Discover Taobao fashion and sneaker finds on LitBuy — searchable catalog, QC references, and agent links.",
     badge: "Taobao",
     h1: "LitBuy Taobao finds",
     intro:
@@ -745,7 +745,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         heading: "Start here",
         paragraphs: [
-          "If you have never used a shopping agent, read how LitBuy works, then browse the catalog by brand or category. Register on LitBuy before your first purchase to unlock verified links and order tracking.",
+          "If you have never used a shopping agent, read how LitBuy works, then browse the catalog by brand or category. Register on LitBuy before your first purchase to unlock agent links and order tracking.",
         ],
         links: [
           { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
@@ -788,11 +788,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-finds",
     title: "Best LitBuy Finds 2026 | Rep Picks, QC Photos & Spreadsheet Database",
     metaDescription:
-      "Best LitBuy finds in 2026 — editor-ranked LitBuy rep finds and LitBuy QC finds from the searchable product database, with spreadsheet-synced listings and verified agent links.",
+      "Best LitBuy finds in 2026 — editor-ranked LitBuy rep finds and LitBuy QC finds from the searchable product database, with spreadsheet-synced listings and agent links.",
     badge: "Best finds",
     h1: "Best LitBuy finds",
     intro:
-      "The strongest LitBuy finds from the LitBuy Finds product database — combining photos, QC availability, verified buy links, and community engagement. Updated with weekly LitBuy spreadsheet syncs so best LitBuy finds stay current.",
+      "The strongest LitBuy finds from the LitBuy Finds product database — combining photos, QC availability, buy links, and community engagement. Updated with weekly LitBuy spreadsheet syncs so best LitBuy finds stay current.",
     sections: [
       {
         heading: "How we pick best LitBuy finds",
@@ -890,11 +890,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-products",
     title: "LitBuy Products Catalog",
     metaDescription:
-      "Browse all LitBuy products — sneakers, jackets, bags, hoodies and accessories with verified agent links and QC references.",
+      "Browse all LitBuy products — sneakers, jackets, bags, hoodies and accessories with agent links and QC references.",
     badge: "Products",
     h1: "LitBuy products",
     intro:
-      "Every product on LitBuy Finds links to a verified LitBuy listing. Browse sneakers, outerwear, streetwear, bags, and accessories — filter by brand, category, and price in the full catalog below.",
+      "Every product on LitBuy Finds links to a LitBuy listing. Browse sneakers, outerwear, streetwear, bags, and accessories — filter by brand, category, and price in the full catalog below.",
     sections: [
       {
         heading: "Product categories",
@@ -927,7 +927,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-sneakers-2026",
     title: "Best LitBuy Sneakers 2026",
     metaDescription:
-      "Best LitBuy sneakers for 2026 — Nike, Jordan, Adidas heat with QC links and verified buy buttons.",
+      "Best LitBuy sneakers for 2026 — Nike, Jordan, Adidas heat with QC links and buy buttons.",
     badge: "2026",
     h1: "Best LitBuy sneakers 2026",
     intro:
@@ -964,7 +964,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     badge: "2026",
     h1: "Best LitBuy jackets 2026",
     intro:
-      "Outerwear picks for 2026 from the LitBuy Finds catalog — puffers, shells, and designer jackets with verified LitBuy links.",
+      "Outerwear picks for 2026 from the LitBuy Finds catalog — puffers, shells, and designer jackets with LitBuy links.",
     sections: [
       {
         heading: "Winter and seasonal picks",
@@ -994,7 +994,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-bags-2026",
     title: "Best LitBuy Bags 2026",
     metaDescription:
-      "Best LitBuy bags 2026 — designer handbags, crossbody, and backpacks with verified links.",
+      "Best LitBuy bags 2026 — designer handbags, crossbody, and backpacks with agent links.",
     badge: "2026",
     h1: "Best LitBuy bags 2026",
     intro:
@@ -1093,11 +1093,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-hoodies",
     title: "Best LitBuy Hoodies",
     metaDescription:
-      "Best LitBuy hoodies — Stussy, Corteiz, Nike tech fleece, Supreme, and streetwear layers with verified links and QC references.",
+      "Best LitBuy hoodies — Stussy, Corteiz, Nike tech fleece, Supreme, and streetwear layers with agent links and QC references.",
     badge: "Hoodies",
     h1: "Best LitBuy hoodies",
     intro:
-      "The strongest hoodie picks from the LitBuy Finds catalog — graphic streetwear, designer layers, and everyday rotation pieces with verified buy links.",
+      "The strongest hoodie picks from the LitBuy Finds catalog — graphic streetwear, designer layers, and everyday rotation pieces with buy links.",
     sections: [
       {
         heading: "Popular hoodie brands on LitBuy",
@@ -1141,11 +1141,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-weidian-finds",
     title: "Best Weidian Finds on LitBuy",
     metaDescription:
-      "Best Weidian finds on LitBuy — curated sneakers, streetwear, and accessories from Weidian sellers with verified agent links.",
+      "Best Weidian finds on LitBuy — curated sneakers, streetwear, and accessories from Weidian sellers with agent links.",
     badge: "Weidian",
     h1: "Best Weidian finds",
     intro:
-      "Weidian is a major source for streetwear and sneaker finds. LitBuy Finds indexes Weidian-linked products with photos, pricing, and verified LitBuy buy links.",
+      "Weidian is a major source for streetwear and sneaker finds. LitBuy Finds indexes Weidian-linked products with photos, pricing, and LitBuy buy links.",
     sections: [
       {
         heading: "How to buy Weidian finds",
@@ -1182,7 +1182,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-under-20",
     title: "Best LitBuy Finds Under $20",
     metaDescription:
-      "Best LitBuy finds under $20 — budget tees, accessories, and low-risk haul fillers with verified links.",
+      "Best LitBuy finds under $20 — budget tees, accessories, and low-risk haul fillers with agent links.",
     badge: "Under $20",
     h1: "Best LitBuy finds under $20",
     intro:
@@ -1216,11 +1216,11 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-under-100",
     title: "Best LitBuy Finds Under $100",
     metaDescription:
-      "Best LitBuy finds under $100 — sneakers, jackets, bags, and streetwear with verified links and QC references.",
+      "Best LitBuy finds under $100 — sneakers, jackets, bags, and streetwear with agent links and QC references.",
     badge: "Under $100",
     h1: "Best LitBuy finds under $100",
     intro:
-      "Mid-range picks under $100 — sneakers, outerwear, and designer accessories with strong QC availability and verified LitBuy links.",
+      "Mid-range picks under $100 — sneakers, outerwear, and designer accessories with strong QC availability and LitBuy links.",
     sections: [
       {
         heading: "Mid-range haul strategy",
@@ -1281,7 +1281,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/trending-litbuy-finds",
     title: "Trending LitBuy Finds",
     metaDescription:
-      "Trending LitBuy finds today — sneakers, jackets, hoodies, and streetwear with verified links, updated daily.",
+      "Trending LitBuy finds today — sneakers, jackets, hoodies, and streetwear with agent links, updated daily.",
     badge: "Trending",
     h1: "Trending LitBuy finds",
     intro:
@@ -1317,7 +1317,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/best-litbuy-finds-2026",
     title: "Best LitBuy Finds 2026 | Spreadsheet Picks, QC Photos & Rep Database",
     metaDescription:
-      "Best LitBuy finds in 2026 — curated rep sneakers, hoodies, accessories, and streetwear with QC photos, spreadsheet-synced listings, and verified agent links.",
+      "Best LitBuy finds in 2026 — curated rep sneakers, hoodies, accessories, and streetwear with QC photos, spreadsheet-synced listings, and agent links.",
     badge: "2026",
     h1: "Best LitBuy finds 2026",
     intro:
@@ -1365,7 +1365,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         question: "What are the best LitBuy finds in 2026?",
         answer:
-          "Editor picks on this page combine QC availability, photo quality, engagement, and verified agent links — updated as the LitBuy spreadsheet catalog syncs daily.",
+          "Editor picks on this page combine QC availability, photo quality, engagement, and agent links — updated as the LitBuy spreadsheet catalog syncs daily.",
       },
       {
         question: "How do I find budget LitBuy finds?",
@@ -1394,7 +1394,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-shoes",
     title: "LitBuy Shoes – Sneakers & Footwear Catalog",
     metaDescription:
-      "Browse LitBuy shoes — sneakers, runners, and footwear from the LitBuy Finds catalog with images, prices, QC links, and verified buy buttons.",
+      "Browse LitBuy shoes — sneakers, runners, and footwear from the LitBuy Finds catalog with images, prices, QC links, and buy buttons.",
     badge: "LitBuy shoes",
     h1: "LitBuy shoes",
     intro:
@@ -1465,7 +1465,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         question: "Where do LitBuy hoodies come from?",
         answer:
-          "They are indexed from LitBuy spreadsheet and marketplace imports — each page includes photos, prices, and verified agent buy links.",
+          "They are indexed from LitBuy spreadsheet and marketplace imports — each page includes photos, prices, and agent buy links.",
       },
       {
         question: "Should I QC hoodies?",
@@ -1496,7 +1496,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-bags",
     title: "LitBuy Bags | Designer Bags, Totes & QC Photos",
     metaDescription:
-      "Browse LitBuy bags — Louis Vuitton, Gucci, Goyard, and streetwear bags with images, prices, QC references, and verified LitBuy links.",
+      "Browse LitBuy bags — Louis Vuitton, Gucci, Goyard, and streetwear bags with images, prices, QC references, and LitBuy links.",
     badge: "LitBuy bags",
     h1: "LitBuy bags",
     intro:
@@ -1650,7 +1650,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/latest-litbuy-finds",
     title: "Latest LitBuy Finds – Newest Catalog Additions",
     metaDescription:
-      "Latest LitBuy finds added to the catalog — newest sneakers, jackets, and streetwear with verified LitBuy links, updated daily.",
+      "Latest LitBuy finds added to the catalog — newest sneakers, jackets, and streetwear with LitBuy links, updated daily.",
     badge: "Latest",
     h1: "Latest LitBuy finds",
     intro:
@@ -1686,7 +1686,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-finds-under-20",
     title: "LitBuy Finds Under $20 – Budget Picks",
     metaDescription:
-      "LitBuy finds under $20 — budget sneakers, tees, and accessories with verified LitBuy links from the live catalog.",
+      "LitBuy finds under $20 — budget sneakers, tees, and accessories with LitBuy links from the live catalog.",
     badge: "Under $20",
     h1: "LitBuy finds under $20",
     intro:
@@ -1714,7 +1714,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     path: "/litbuy-finds-under-30",
     title: "LitBuy Finds Under $30 – Budget Collection",
     metaDescription:
-      "LitBuy finds under $30 — hoodies, tees, sneakers, and accessories with verified LitBuy buy links.",
+      "LitBuy finds under $30 — hoodies, tees, sneakers, and accessories with LitBuy buy links.",
     badge: "Under $30",
     h1: "LitBuy finds under $30",
     intro:

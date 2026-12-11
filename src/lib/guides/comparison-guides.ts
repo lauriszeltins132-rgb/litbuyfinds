@@ -65,7 +65,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
       {
         heading: "Discovery vs checkout",
         paragraphs: [
-          "LitBuy Finds is a discovery catalog with verified LitBuy agent links. AllChinaBuy has its own browse tools — compare which workflow you prefer.",
+          "LitBuy Finds is a discovery catalog with LitBuy agent links. AllChinaBuy has its own browse tools — compare which workflow you prefer.",
         ],
         links: [{ href: "/litbuy-guide", label: "LitBuy guide" }],
       },
@@ -113,7 +113,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
     badge: "Agent comparison",
     h1: "LitBuy vs Pandabuy alternatives",
     intro:
-      "Pandabuy paused operations — many buyers switched to LitBuy and other agents. LitBuy Finds surfaces curated listings with verified LitBuy links.",
+      "Pandabuy paused operations — many buyers switched to LitBuy and other agents. LitBuy Finds surfaces curated listings with LitBuy links.",
     cardDescription: "Agent alternatives after Pandabuy.",
     sections: [
       {

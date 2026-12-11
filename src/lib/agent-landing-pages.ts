@@ -115,7 +115,7 @@ function buildAgentLandingConfig(seed: AgentLandingSeed): SeoLandingConfig {
       {
         question: "Is LitBuy still the recommended agent?",
         answer:
-          "Yes. LitBuy is our recommended agent for verified links, QC workflow, and the catalog this site is built around. Other agents are optional alternatives.",
+          "Yes. LitBuy is our recommended agent for agent links, QC workflow, and the catalog this site is built around. Other agents are optional alternatives.",
       },
       {
         question: hasDedicatedSheet
@@ -177,7 +177,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     badge: "OopBuy finds",
     h1: "OopBuy finds",
     intro:
-      "Explore verified finds from the LitBuy Finds catalog and open them on OopBuy when that is your preferred agent. LitBuy remains the recommended default for verified links and QC.",
+      "Explore finds from the LitBuy Finds catalog and open them on OopBuy when that is your preferred agent. LitBuy remains the recommended default for agent links and QC.",
     extraParagraph:
       "OopBuy users can browse the same searchable catalog as LitBuy shoppers, with product photos, pricing, and QC references where available.",
   }),
@@ -199,7 +199,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     agentName: "ACBuy",
     title: "ACBuy Finds & Spreadsheet",
     metaDescription:
-      "Verified streetwear and sneaker finds with LitBuy recommended. Choose ACBuy or another agent before buying.",
+      "Streetwear and sneaker finds with LitBuy recommended. Choose ACBuy or another agent before buying.",
     badge: "ACBuy finds",
     h1: "ACBuy Finds & Spreadsheet",
     intro:
@@ -216,7 +216,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     badge: "MuleBuy finds",
     h1: "MuleBuy Finds & Spreadsheet",
     intro:
-      "Discover verified finds and choose MuleBuy as your preferred agent, or stay with LitBuy — our recommended option for QC and verified links.",
+      "Discover finds and choose MuleBuy as your preferred agent, or stay with LitBuy — our recommended option for QC and agent links.",
     extraParagraph:
       "MuleBuy users get the same searchable LitBuy Finds experience, with agent choice saved while you browse the catalog.",
   }),
@@ -251,7 +251,7 @@ export const AGENT_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     agentName: "BoonBuy",
     title: "BoonBuy Finds | Searchable Catalog & QC Photos",
     metaDescription:
-      "Verified streetwear and sneaker finds with LitBuy recommended. Choose BoonBuy before buying — pair with the BoonBuy spreadsheet guide for value-focused sheet discovery.",
+      "Streetwear and sneaker finds with LitBuy recommended. Choose BoonBuy before buying — pair with the BoonBuy spreadsheet guide for value-focused sheet discovery.",
     badge: "BoonBuy finds",
     h1: "BoonBuy finds",
     intro:

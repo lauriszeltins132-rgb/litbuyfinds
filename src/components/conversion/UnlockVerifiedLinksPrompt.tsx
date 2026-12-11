@@ -25,7 +25,7 @@ export default function UnlockVerifiedLinksPrompt() {
           </p>
           <p className="mt-0.5 text-[11px] leading-relaxed text-muted sm:text-xs">
             Create a LitBuy account to save your collection, sync across devices,
-            and unlock verified buy links.
+            and unlock buy links.
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">

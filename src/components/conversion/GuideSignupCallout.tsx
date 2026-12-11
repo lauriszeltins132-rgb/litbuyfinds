@@ -10,7 +10,7 @@ export default function GuideSignupCallout({ variant = "panel" }: GuideSignupCal
     return (
       <p className="rounded-xl border border-accent/20 bg-accent/5 px-4 py-3 text-sm leading-relaxed text-muted">
         <span className="font-bold text-foreground">Tip:</span> Create a LitBuy
-        account before you buy — unlock verified links, QC photos, and order
+        account before you buy — unlock agent links, QC photos, and order
         tracking.{" "}
         <RegisterLink
           location="guide_inline_callout"

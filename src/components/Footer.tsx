@@ -100,7 +100,7 @@ export default function Footer() {
               {SITE_NAME}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              Curated LitBuy discovery — verified links, QC references, and
+              Curated LitBuy discovery — agent links, QC references, and
               fresh catalog updates across fashion, sneakers, and accessories.
             </p>
             <p className="mt-4 text-xs text-muted">

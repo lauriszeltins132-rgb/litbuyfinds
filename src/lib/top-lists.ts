@@ -68,7 +68,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     path: "/top-rep-sneakers",
     title: "Top Rep Sneakers on LitBuy Finds",
     metaDescription:
-      "Browse top rep sneakers on LitBuy Finds — Nike, Jordan, Adidas, New Balance and more with verified buy links and QC references.",
+      "Browse top rep sneakers on LitBuy Finds — Nike, Jordan, Adidas, New Balance and more with buy links and QC references.",
     badge: "Top list",
     h1: "Top rep sneakers",
     intro:
@@ -115,7 +115,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     path: "/top-designer-bags",
     title: "Top Designer Bag Finds",
     metaDescription:
-      "Designer bag finds on LitBuy — Louis Vuitton, Gucci, Dior, Goyard and more with verified agent links.",
+      "Designer bag finds on LitBuy — Louis Vuitton, Gucci, Dior, Goyard and more with agent links.",
     badge: "Top list",
     h1: "Top designer bag finds",
     intro:
@@ -191,7 +191,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     path: "/top-products-under-20",
     title: "Top Products Under $20",
     metaDescription:
-      "LitBuy finds under $20 — cheap test picks and budget accessories with verified agent links.",
+      "LitBuy finds under $20 — cheap test picks and budget accessories with agent links.",
     badge: "Under $20",
     h1: "Top products under $20",
     intro:
@@ -246,7 +246,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     badge: "Designer",
     h1: "Top Louis Vuitton finds",
     intro:
-      "LV picks from the catalog with verified LitBuy links. Designer items deserve extra QC time — use reference photos before shipping.",
+      "LV picks from the catalog with LitBuy links. Designer items deserve extra QC time — use reference photos before shipping.",
     getProducts: () =>
       sortByQuality(filterFeaturedEligible(byBrand("Louis Vuitton"))).slice(0, 72),
     relatedLinks: [
@@ -279,7 +279,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     path: "/best-jordan-finds-2026",
     title: "Best Jordan Finds 2026",
     metaDescription:
-      "Best Jordan finds in 2026 on LitBuy — Jordan 1, 4, 11 and more with verified links and QC references.",
+      "Best Jordan finds in 2026 on LitBuy — Jordan 1, 4, 11 and more with agent links and QC references.",
     badge: "Jordan 2026",
     h1: "Best Jordan finds 2026",
     intro:

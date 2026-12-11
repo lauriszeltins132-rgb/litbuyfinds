@@ -15,10 +15,10 @@ export const FINDS_HUB_PATH = "/finds";
 export const FINDS_HUB_METADATA = {
   title: "LitBuy Finds - Best Rep Sneakers, Clothing Finds & QC Photos",
   description:
-    `Discover ${PUBLIC_CATALOG_COUNT} curated rep finds with QC photos, LitBuy spreadsheet discovery, clothing and sneaker databases, and verified agent links — updated weekly.`,
+    `Discover ${PUBLIC_CATALOG_COUNT} curated rep finds with QC photos, LitBuy spreadsheet discovery, clothing and sneaker databases, and agent links — updated weekly.`,
   h1: "LitBuy Finds",
   directAnswer:
-    "Discover thousands of curated rep finds with QC photos, spreadsheet-synced listings, and verified agent links.",
+    "Discover thousands of curated rep finds with QC photos, spreadsheet-synced listings, and agent links.",
   badge: "Finds hub",
 } as const;
 
@@ -26,7 +26,7 @@ export const FINDS_HUB_FAQS = [
   {
     question: "What are LitBuy Finds?",
     answer:
-      "LitBuy Finds is a searchable catalog of rep products from Weidian and Taobao — each listing includes photos, prices, QC references where available, and verified agent buy links. People also search lit buy finds for the same database.",
+      "LitBuy Finds is a searchable catalog of rep products from Weidian and Taobao — each listing includes photos, prices, QC references where available, and agent buy links. People also search lit buy finds for the same database.",
   },
   {
     question: "How is LitBuy Finds different from a LitBuy spreadsheet?",
@@ -90,7 +90,7 @@ export function getFindsHubSections(): FindsHubSection[] {
     {
       id: "weekly",
       title: getWeeklyFindsTitle(),
-      description: "Momentum picks from the past week — sneakers, outerwear, and streetwear with verified links.",
+      description: "Momentum picks from the past week — sneakers, outerwear, and streetwear with agent links.",
       href: "/trending-this-week",
       linkLabel: "All weekly finds →",
       freshness: "updated-weekly",

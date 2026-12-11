@@ -30,7 +30,7 @@ export default function ProductBrowseSignupNudge() {
           Ready to buy?
         </p>
         <p className="mt-1 text-sm font-black text-foreground">
-          You&apos;ve explored {uniqueProductViews} finds — unlock verified links
+          You&apos;ve explored {uniqueProductViews} finds — unlock agent links
           &amp; QC photos
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-muted">

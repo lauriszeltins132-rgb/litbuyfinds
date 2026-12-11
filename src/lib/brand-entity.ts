@@ -28,7 +28,7 @@ export const SITE_ENTITY_DESCRIPTION =
 const SUPPORTED_AGENT_NAMES = BUYING_AGENTS.map((a) => a.name).join(", ");
 
 export const HERO_ENTITY_LINE =
-  "Verified listings from Weidian and Taobao — searchable like a litbuy spreadsheet catalog, with litbuy QC finds updated daily.";
+  "Listings from Weidian and Taobao — searchable like a litbuy spreadsheet catalog, with litbuy QC finds updated daily.";
 
 /** One muted homepage line — natural phrasing for common misspellings, not a keyword list. */
 export const HOMEPAGE_AKA_LINE = `Also known as ${TELEGRAM_CHANNEL_NAME} on Telegram and often searched as litbuy finds, lit buy finds, litbuy spreadsheet, or lit buy spreadsheet.`;
@@ -36,7 +36,7 @@ export const HOMEPAGE_AKA_LINE = `Also known as ${TELEGRAM_CHANNEL_NAME} on Tele
 export const HOMEPAGE_ENTITY_FAQS = [
   {
     question: "What is LitBuy Finds?",
-    answer: `${SITE_ENTITY_DESCRIPTION} It turns spreadsheet-style catalogs into searchable pages with QC references, filters, and verified agent buy links. People also search litbuy find, lit buy finds, or litbuy reps for the same discovery platform.`,
+    answer: `${SITE_ENTITY_DESCRIPTION} It turns spreadsheet-style catalogs into searchable pages with QC references, filters, and agent buy links. People also search litbuy find, lit buy finds, or litbuy reps for the same discovery platform.`,
   },
   {
     question: "What is the difference between LitBuy Finds and a spreadsheet?",
@@ -46,7 +46,7 @@ export const HOMEPAGE_ENTITY_FAQS = [
   {
     question: "Is LitBuy safe to use?",
     answer:
-      "LitBuy is an established shopping agent used by thousands of buyers for Weidian and Taobao orders. LitBuy Finds only links to marketplace listings through verified agent URLs — we do not sell products directly. Always review QC photos, compare batches, and use common sense before shipping a haul.",
+      "LitBuy is an established shopping agent used by thousands of buyers for Weidian and Taobao orders. LitBuy Finds only links to marketplace listings through agent URLs — we do not sell products directly. Always review QC photos, compare batches, and use common sense before shipping a haul.",
   },
   {
     question: "How do I order from LitBuy?",

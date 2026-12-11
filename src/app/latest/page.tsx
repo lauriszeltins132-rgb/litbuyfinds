@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildPageMetadata({
   title: "New Finds",
   description:
-    "Fresh LitBuy finds added recently — sneakers, streetwear, accessories, and more with verified buy links.",
+    "Fresh LitBuy finds added recently — sneakers, streetwear, accessories, and more with buy links.",
   path: "/latest",
 });
 
@@ -25,7 +25,7 @@ export default function LatestPage() {
       currentPath="/latest"
       badge="Fresh drops"
       h1="New Finds"
-      intro="The newest spreadsheet drops — browse photos, prices, and verified buy links."
+      intro="The newest spreadsheet drops — browse photos, prices, and buy links."
       products={products}
       basePath="/latest"
       railTitle="Latest drops"
