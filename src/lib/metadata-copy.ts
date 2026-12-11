@@ -161,22 +161,27 @@ const PREMIUM_BRAND_SLUGS = new Set([
   "stussy",
 ]);
 
-export function buildBrandMetaTitle(name: string, slug: string): string {
+/** "QC Photos" only when at least one listed product of the brand has a QC link. */
+export function buildBrandMetaTitle(name: string, slug: string, hasQc = true): string {
+  const qc = hasQc ? "QC Photos, " : "";
   if (PREMIUM_BRAND_SLUGS.has(slug)) {
-    return truncateMetaTitle(
-      `${name} Rep Finds | QC Photos, Spreadsheet & Agent Links`
-    );
+    return truncateMetaTitle(`${name} Rep Finds | ${qc}Spreadsheet & Agent Links`);
   }
-  return truncateMetaTitle(`${name} LitBuy Finds | QC Photos & Agent Links`);
+  return truncateMetaTitle(`${name} LitBuy Finds | ${hasQc ? "QC Photos & " : ""}Agent Links`);
 }
 
 export function buildBrandMetaDescription(
   name: string,
   count: number,
-  categoryLine: string
+  categoryLine: string,
+  hasQc = false
 ): string {
+  // "QC photos" only when a listing on this brand page has a QC link.
+  const stack = hasQc
+    ? `QC photos, ${META_DISCOVERY_STACK}`
+    : `${META_DISCOVERY_STACK[0].toUpperCase()}${META_DISCOVERY_STACK.slice(1)}`;
   return truncateMetaDescription(
-    `${count.toLocaleString()} ${name} rep finds in the LitBuy database — ${categoryLine}. ${META_DISCOVERY_STACK[0].toUpperCase()}${META_DISCOVERY_STACK.slice(1)}. ${META_AGENTS}.`
+    `${count.toLocaleString()} ${name} rep finds in the LitBuy database — ${categoryLine}. ${stack}. ${META_AGENTS}.`
   );
 }
 
@@ -214,9 +219,8 @@ export function buildProductMetaDescription(options: {
   const { name, brand, price, hasQc } = options;
   const lead = brand ? `${brand} ${name}` : name;
   const priceBit = price ? ` from ${price}` : "";
-  const qcBit = hasQc ? "QC photos, " : "";
 
   return truncateMetaDescription(
-    `${lead}${priceBit} rep find — ${qcBit}product discovery page with ${META_AGENTS} agent links.`
+    `${lead}${priceBit}: LitBuy agent link${hasQc ? " and community QC photos" : ""}.`
   );
 }

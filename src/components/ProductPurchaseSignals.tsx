@@ -26,7 +26,7 @@ export default function ProductPurchaseSignals({
         )}
         <span>
           {facts.qcStatus === "available" ? (
-            <strong className="font-semibold text-accent">QC photos linked</strong>
+            <strong className="font-semibold text-accent">Community QC photos (external Telegram post)</strong>
           ) : (
             <span className="text-muted">No QC photos linked yet</span>
           )}

@@ -10,22 +10,29 @@ const STEPS = [
     title: "Open the product link",
     body: "Tap Buy on LitBuy Finds to open this exact listing and confirm size and price.",
   },
-  {
-    title: "Check QC photos",
-    body: "Review QC references here, then request warehouse photos of your item.",
-  },
+  null, // QC step: depends on whether the listing has a QC link
   {
     title: "Add it to your haul",
     body: "Store items in your warehouse, combine shipments, and ship when ready.",
   },
 ] as const;
 
-export default function HowToBuySteps() {
+const QC_STEP = {
+  title: "Check QC photos",
+  body: "Review the community QC photos linked here, then request warehouse photos after your order arrives.",
+};
+const NO_QC_STEP = {
+  title: "Request warehouse photos",
+  body: "Request warehouse photos of your item after it arrives at the LitBuy warehouse.",
+};
+
+export default function HowToBuySteps({ hasQc }: { hasQc: boolean }) {
+  const steps = STEPS.map((step) => step ?? (hasQc ? QC_STEP : NO_QC_STEP));
   return (
     <section className="mt-8 rounded-2xl border border-border bg-surface/35 p-5 sm:p-6">
       <h2 className="text-lg font-black">How to buy this item</h2>
       <ol className="mt-5 space-y-4">
-        {STEPS.map((step, index) => (
+        {steps.map((step, index) => (
           <li key={step.title} className="flex gap-4">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-sm font-black text-accent">
               {index + 1}

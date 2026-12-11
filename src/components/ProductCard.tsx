@@ -214,7 +214,7 @@ function ProductCard({
                   rel="noopener noreferrer"
                   onClick={() => trackProductContext("qc_click", product, "product_card")}
                   aria-label={`QC photos for ${product.product_name} (opens in a new tab)`}
-                  title="QC photos (opens in a new tab)"
+                  title="Community QC photos (external Telegram post, opens in a new tab)"
                   className="product-card-action product-card-action--secondary"
                 >
                   QC

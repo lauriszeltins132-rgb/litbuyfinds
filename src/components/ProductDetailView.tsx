@@ -205,7 +205,7 @@ export default function ProductDetailView({
               <div className="flex flex-wrap items-center gap-2">
                 {facts.qcStatus === "available" && (
                   <span className="rounded-full border border-accent/35 bg-accent/12 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-                    QC photos linked
+                    Community QC photos (external Telegram post)
                   </span>
                 )}
                 {badges
@@ -310,7 +310,7 @@ export default function ProductDetailView({
 
                 <MemberBenefitsStrip location="product_page_benefits" compact />
 
-                <HowToBuySteps />
+                <HowToBuySteps hasQc={Boolean(qcHref)} />
 
                 <DataFreshness variant="block" label="Catalog synced" />
               </div>

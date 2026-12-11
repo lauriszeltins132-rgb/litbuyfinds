@@ -53,7 +53,7 @@ export default function ProductTrustPanel({
           </dt>
           <dd className="mt-1 text-sm font-semibold text-foreground">
             {facts.qcStatus === "available" ? (
-              <span className="text-accent">QC photos linked</span>
+              <span className="text-accent">Community QC photos (external Telegram post)</span>
             ) : (
               <span className="text-muted">None linked yet</span>
             )}

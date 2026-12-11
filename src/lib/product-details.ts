@@ -73,7 +73,7 @@ export function getProductDescription(product: Product): string {
     `Rep find listing in ${product.category} from the LitBuy spreadsheet catalog.`,
     brand ? `Listed brand: ${brand}.` : "Brand not verified in catalog metadata.",
     product.qc_link
-      ? "QC reference is linked for this find — review photos before shipping."
+      ? "Community QC photos (external Telegram post) linked for this find."
       : "No QC reference attached to this listing.",
     `Buy link routes through ${source.toUpperCase()} on LitBuy.`,
     validation.isTitleTrusted

@@ -4,6 +4,8 @@ import {
   buildCategoryMetaDescription,
   buildCategoryMetaTitle,
 } from "./metadata-copy";
+import { getProductsByBrandSlug } from "./brands";
+import { getAllProducts } from "./products";
 
 type LandingCopy = {
   title: string;
@@ -481,8 +483,10 @@ export function getBrandSeo(slug: string, name: string, count: number): LandingC
   const copy = BRAND_COPY[slug];
   const categoryLine =
     BRAND_CATEGORY_LINES[slug] ?? "sneakers, hoodies, jackets and accessories";
-  const title = buildBrandMetaTitle(name, slug);
-  const description = buildBrandMetaDescription(name, count, categoryLine);
+  // Evidence comes from this brand page's own listings, never from the brand or category.
+  const hasQc = getProductsByBrandSlug(getAllProducts(), slug).some((p) => p.qc_link?.trim());
+  const title = buildBrandMetaTitle(name, slug, hasQc);
+  const description = buildBrandMetaDescription(name, count, categoryLine, hasQc);
 
   if (copy) {
     return {

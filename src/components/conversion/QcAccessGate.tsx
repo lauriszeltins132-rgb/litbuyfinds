@@ -51,7 +51,7 @@ export default function QcAccessGate({
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
               QC access
             </p>
-            <h3 className="mt-2 text-lg font-black">QC photos for this find</h3>
+            <h3 className="mt-2 text-lg font-black">Community QC photos (external Telegram post)</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               This listing&apos;s QC link opens below. With a free LitBuy account you also get
               warehouse QC photos of your own order, order tracking and buy links.
