@@ -217,7 +217,8 @@ export function buildProductMetaDescription(options: {
   hasQc: boolean;
 }): string {
   const { name, brand, price, hasQc } = options;
-  const lead = brand ? `${brand} ${name}` : name;
+  const lead =
+    brand && !name.toLowerCase().includes(brand.toLowerCase()) ? `${brand} ${name}` : name;
   const priceBit = price ? ` from ${price}` : "";
 
   return truncateMetaDescription(
