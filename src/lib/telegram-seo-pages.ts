@@ -1,3 +1,4 @@
+import { consolidateLinks } from "./consolidated-links";
 import type { StaticPageSection } from "./static-pages";
 import {
   SOCIAL_LINKS,
@@ -46,7 +47,8 @@ const HUB_LINKS = [
   { href: "/qc-finds-telegram", label: "QC finds Telegram" },
 ];
 
-const AGENT_TELEGRAM_LINKS = [
+// Merged pages (consolidated-page-redirects.json) are dropped or pointed at their target.
+const AGENT_TELEGRAM_LINKS = consolidateLinks([
   { href: "/telegram-litbuy", label: "LitBuy Telegram" },
   { href: "/telegram-oopbuy", label: "OopBuy Telegram" },
   { href: "/telegram-kakobuy", label: "Kakobuy Telegram" },
@@ -56,7 +58,7 @@ const AGENT_TELEGRAM_LINKS = [
   { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
   { href: "/telegram-mulebuy", label: "MuleBuy Telegram" },
   { href: "/acbuy-telegram", label: "ACBuy Telegram" },
-];
+]);
 
 export const TELEGRAM_COMMUNITY_FOOTER_LINKS = [
   { href: SOCIAL_LINKS.telegram, label: "Join RN Finds Telegram", external: true },

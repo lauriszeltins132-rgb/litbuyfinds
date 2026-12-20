@@ -41,3 +41,21 @@ test("consolidatedPath: redirect target for retired paths, unchanged otherwise",
   assert.equal(consolidatedPath("/boonbuy-coupons"), "/boonbuy-coupon-code");
   assert.equal(consolidatedPath("/kakobuy-coupons"), "/kakobuy-coupons");
 });
+
+test("Phase 3: the 36 coupon/Telegram/Discord look-alike pages redirect to one page per topic, without chains", async () => {
+  const { default: redirects } = await import("@/data/consolidated-page-redirects.json");
+  const map = new Map(redirects.map((r) => [r.source, r.destination]));
+  const phase3: Record<string, string> = {
+    "/litbuy-coupon-code": "/litbuy-coupons",
+    "/telegram": "/telegram-litbuy",
+    "/litbuy-discord": "/discord-litbuy",
+    "/hipobuy-coupons-2026": "/hipobuy-coupons",
+    "/telegram-oopbuy": "/telegram-litbuy",
+  };
+  for (const [source, destination] of Object.entries(phase3)) assert.equal(map.get(source), destination, source);
+  assert.ok(map.size >= 14 + 36, `expected the 36 new redirects, have ${map.size}`);
+  for (const [source, destination] of map) {
+    assert.ok(!map.has(destination), `chain: ${source} → ${destination} → ${map.get(destination)}`);
+    assert.ok(redirects.every((r) => r.permanent), "permanent");
+  }
+});
