@@ -30,7 +30,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
           "Search by brand on LitBuy Finds to narrow Nike, Jordan, or Moncler lanes. Check Popular Today and Top QC Finds for community-weighted picks.",
         ],
         links: [
-          { href: "/best-finds", label: "Best finds" },
+          { href: "/best-litbuy-finds-2026", label: "Best finds" },
           { href: "/guides/how-to-check-qc-photos", label: "Check QC photos" },
         ],
       },

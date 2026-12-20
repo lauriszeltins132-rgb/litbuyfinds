@@ -20,7 +20,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
           "Streetwear listings are tagged inconsistently — one seller calls it a crewneck, another a sweatshirt. Collections like our streetwear top list group stronger entries so you see shape and price before diving into filters.",
           "Open the streetwear collection first, then note which brands or silhouettes keep appearing. That tells you what is actively dropping this week.",
         ],
-        links: [{ href: "/top-streetwear-finds", label: "Top streetwear finds" }],
+        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
       },
       {
         heading: "Build outfits by layer",
@@ -108,7 +108,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Editorial streetwear lists sometimes surface hoodies that are trending before they appear in your default sort order. Use both the category lane and collection pages when hunting a specific aesthetic.",
         ],
-        links: [{ href: "/top-streetwear-finds", label: "Top streetwear finds" }],
+        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
       },
     ],
     faqs: [
@@ -280,7 +280,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Streetwear top lists sometimes highlight coordinated bottom pieces trending with a specific aesthetic. Check collections when category scrolling feels noisy.",
         ],
-        links: [{ href: "/top-streetwear-finds", label: "Top streetwear finds" }],
+        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
       },
     ],
     faqs: [

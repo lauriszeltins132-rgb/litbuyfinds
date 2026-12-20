@@ -112,9 +112,8 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["shoes"],
     relatedLinks: [
       { href: "/brands/nike", label: "All Nike" },
-      { href: "/top-nike-finds", label: "Top Nike list" },
-      { href: "/best-jordan-finds", label: "Jordan finds" },
-      { href: "/best-shoes", label: "Best shoes" },
+      { href: "/brands/jordan", label: "Jordan finds" },
+      { href: "/categories/shoes", label: "Best shoes" },
     ],
     faqs: [
       {
@@ -148,7 +147,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["shoes"],
     relatedLinks: [
       { href: "/brands/jordan", label: "All Jordan" },
-      { href: "/best-nike-finds", label: "Nike finds" },
+      { href: "/brands/nike", label: "Nike finds" },
       { href: "/best-jordan-finds-2026", label: "Jordan 2026 list" },
     ],
     faqs: [
@@ -178,7 +177,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     relatedLinks: [
       { href: "/categories/shoes", label: "Shoe category" },
       { href: "/top-rep-sneakers", label: "Top sneakers" },
-      { href: "/best-nike-finds", label: "Nike finds" },
+      { href: "/brands/nike", label: "Nike finds" },
     ],
     faqs: [
       {
@@ -207,8 +206,8 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["hoodies-and-pants", "tshirts-and-shorts"],
     relatedLinks: [
       { href: "/brands/stussy", label: "All Stussy" },
-      { href: "/best-hoodies", label: "Best hoodies" },
-      { href: "/top-streetwear-finds", label: "Streetwear picks" },
+      { href: "/best-litbuy-hoodies", label: "Best hoodies" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear picks" },
     ],
     faqs: [
       {
@@ -240,7 +239,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet guide" },
-          { href: "/best-nike-finds", label: "Best Nike finds" },
+          { href: "/brands/nike", label: "Best Nike finds" },
         ],
       },
     ],
@@ -274,7 +273,6 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     getProducts: TOP_LISTS["best-jordan-finds-2026"].getProducts,
     relatedLinks: [
       { href: "/brands/jordan", label: "Jordan brand page" },
-      { href: "/best-jordan-finds", label: "Best Jordan finds" },
       { href: "/litbuy-spreadsheet", label: "Spreadsheet hub" },
     ],
     faqs: [
@@ -319,8 +317,8 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
           "Nike Dunks, Jordan retros, Adidas Campus, and New Balance runners dominate shoe spreadsheet searches. Open brand find pages when you know the label.",
         ],
         links: [
-          { href: "/nike-finds", label: "Nike finds" },
-          { href: "/jordan-finds", label: "Jordan finds" },
+          { href: "/brands/nike", label: "Nike finds" },
+          { href: "/brands/jordan", label: "Jordan finds" },
           { href: "/categories/shoes", label: "Shoes category" },
         ],
       },
@@ -328,9 +326,8 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     relatedLinks: [
       { href: "/categories/shoes", label: "All shoes" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
-      { href: "/best-shoes", label: "Best shoes" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-      { href: "/nike-spreadsheet", label: "Nike spreadsheet" },
+      { href: "/brands/nike", label: "Nike spreadsheet" },
       { href: "/litbuy-qc", label: "QC database" },
     ],
     faqs: [
@@ -375,7 +372,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
           "Stussy, Corteiz, Supreme, and Essentials rows become searchable LitBuy Finds pages. Pair this spreadsheet view with Streetwear finds and Clothing finds for browsing without endless scrolling — or return to the main LitBuy spreadsheet for all categories.",
         ],
         links: [
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
           { href: "/hoodie-finds", label: "Hoodie finds" },
           { href: "/litbuy-spreadsheet", label: "Complete LitBuy spreadsheet" },
@@ -393,10 +390,9 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/top-streetwear-finds", label: "Top streetwear" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Top streetwear" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/best-hoodies", label: "Best hoodies" },
+      { href: "/best-litbuy-hoodies", label: "Best hoodies" },
       { href: "/litbuy-spreadsheet", label: "Spreadsheet hub" },
       { href: "/latest-finds", label: "Latest finds" },
     ],
@@ -705,8 +701,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
     filter: { freshness: "bestValue" },
     productLimit: 24,
     relatedLinks: [
-      { href: "/best-under-20", label: "Best under $20" },
-      { href: "/top-budget-finds", label: "Top budget finds" },
+      { href: "/collections/best-under-20", label: "Best under $20" },
       { href: "/collections/best-budget-finds", label: "Budget collection" },
     ],
     faqs: [

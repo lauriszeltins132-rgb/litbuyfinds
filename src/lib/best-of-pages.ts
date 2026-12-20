@@ -66,7 +66,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedBrandSlugs: ["nike", "jordan", "moncler", "adidas"],
     relatedCategorySlugs: ["shoes", "coats-and-jackets", "hoodies-and-pants"],
     relatedGuideHrefs: [
-      { href: "/best-litbuy-finds", label: "Best finds guide" },
+      { href: "/litbuy-finds", label: "Best finds guide" },
       ...GUIDE_CLUSTER,
     ],
     relatedBestOfHrefs: [
@@ -102,7 +102,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["shoes", "hoodies-and-pants"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-finds", label: "All best finds" },
+      { href: "/best-litbuy-finds-2026", label: "All best finds" },
       { href: "/best-finds-this-month", label: "This month" },
     ],
     faqs: [
@@ -129,7 +129,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/best-finds-this-week", label: "This week" },
-      { href: "/best-finds", label: "All best finds" },
+      { href: "/best-litbuy-finds-2026", label: "All best finds" },
     ],
     faqs: [],
   },
@@ -176,7 +176,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["hoodies-and-pants", "shoes"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-under-20", label: "Under $20" },
+      { href: "/collections/best-under-20", label: "Under $20" },
       { href: "/best-under-50", label: "Under $50" },
     ],
     faqs: [],
@@ -198,7 +198,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/best-under-30", label: "Under $30" },
-      { href: "/best-under-100", label: "Under $100" },
+      { href: "/collections/best-under-100", label: "Under $100" },
     ],
     faqs: [
       {
@@ -224,7 +224,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/best-under-50", label: "Under $50" },
-      { href: "/best-jackets", label: "Best jackets" },
+      { href: "/collections/best-jackets", label: "Best jackets" },
     ],
     faqs: [],
   },
@@ -272,11 +272,11 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedBrandSlugs: ["moncler", "canada-goose", "arcteryx", "stone-island"],
     relatedCategorySlugs: ["coats-and-jackets"],
     relatedGuideHrefs: [
-      { href: "/litbuy-jackets", label: "LitBuy jackets guide" },
+      { href: "/collections/best-jackets", label: "LitBuy jackets guide" },
       ...GUIDE_CLUSTER,
     ],
     relatedBestOfHrefs: [
-      { href: "/best-under-100", label: "Under $100" },
+      { href: "/collections/best-under-100", label: "Under $100" },
       { href: "/best-qc-items", label: "QC outerwear" },
     ],
     faqs: [],
@@ -298,7 +298,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/best-under-50", label: "Under $50" },
-      { href: "/best-finds", label: "All best finds" },
+      { href: "/best-litbuy-finds-2026", label: "All best finds" },
     ],
     faqs: [],
   },
@@ -328,11 +328,11 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedBrandSlugs: ["louis-vuitton", "gucci", "goyard", "dior"],
     relatedCategorySlugs: ["accessories"],
     relatedGuideHrefs: [
-      { href: "/best-litbuy-bags-2026", label: "Bags 2026" },
+      { href: "/collections/best-bags", label: "Bags 2026" },
       ...GUIDE_CLUSTER,
     ],
     relatedBestOfHrefs: [
-      { href: "/best-accessories", label: "All accessories" },
+      { href: "/categories/accessories", label: "All accessories" },
       { href: "/best-qc-items", label: "QC bags" },
     ],
     faqs: [],
@@ -353,7 +353,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["accessories"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-bags", label: "Best bags" },
+      { href: "/collections/best-bags", label: "Best bags" },
       { href: "/best-under-30", label: "Under $30" },
     ],
     faqs: [],
@@ -377,8 +377,8 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
       { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
     ],
     relatedBestOfHrefs: [
-      { href: "/best-sneakers", label: "Best sneakers" },
-      { href: "/best-jackets", label: "Best jackets" },
+      { href: "/litbuy-sneakers", label: "Best sneakers" },
+      { href: "/collections/best-jackets", label: "Best jackets" },
     ],
     faqs: [
       {
@@ -442,12 +442,12 @@ export function getContextualBestOfLinks(context: {
   maxPrice?: number;
 }): { href: string; label: string }[] {
   const links: { href: string; label: string }[] = [
-    { href: "/best-finds", label: "Best Finds" },
+    { href: "/best-litbuy-finds-2026", label: "Best Finds" },
     { href: "/collections", label: "Collections" },
   ];
 
   const brandCollections: Record<string, string> = {
-    nike: "/collections/best-nike-finds",
+    nike: "/brands/nike",
     jordan: "/collections/best-jordan-finds",
     moncler: "/collections/best-moncler-finds",
     stussy: "/collections/best-stussy-finds",
@@ -462,20 +462,16 @@ export function getContextualBestOfLinks(context: {
   }
 
   if (context.categorySlug === "shoes" || context.brandSlug === "nike" || context.brandSlug === "jordan") {
-    links.push({ href: "/collections/best-sneakers", label: "Best Sneakers" });
-    links.push({ href: "/best-sneakers", label: "Sneakers list" });
+    links.push({ href: "/litbuy-sneakers", label: "Best Sneakers" });
   }
   if (context.categorySlug === "coats-and-jackets" || context.brandSlug === "moncler") {
     links.push({ href: "/collections/best-jackets", label: "Best Jackets" });
-    links.push({ href: "/best-jackets", label: "Jackets list" });
   }
   if (context.categorySlug === "hoodies-and-pants") {
-    links.push({ href: "/collections/best-hoodies", label: "Best Hoodies" });
-    links.push({ href: "/best-hoodies", label: "Hoodies list" });
+    links.push({ href: "/best-litbuy-hoodies", label: "Best Hoodies" });
   }
   if (context.categorySlug === "accessories") {
     links.push({ href: "/collections/best-bags", label: "Best Bags" });
-    links.push({ href: "/best-bags", label: "Bags list" });
   }
 
   if (context.maxPrice !== undefined && context.maxPrice <= 30) {
@@ -486,7 +482,7 @@ export function getContextualBestOfLinks(context: {
     links.push({ href: "/collections/best-under-50", label: "Under $50" });
   }
 
-  links.push({ href: "/collections/top-qc-finds", label: "Top QC Finds" });
+  links.push({ href: "/litbuy-qc", label: "Top QC Finds" });
   links.push({ href: "/collections/trending-this-week", label: "Trending Week" });
 
   const seen = new Set<string>();

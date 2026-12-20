@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   staticPageGenerationTimeout: 300,
   async redirects() {
+    // Older redirects whose target was later consolidated go straight to the final page (no chains).
+    const finalTarget = new Map(consolidatedPageRedirects.map((r) => [r.source, r.destination]));
     return [
       ...findSlugRedirects,
       ...consolidatedPageRedirects,
@@ -203,7 +205,7 @@ const nextConfig: NextConfig = {
       { source: "/usfans-discord", destination: "/discord-usfans", permanent: true },
       { source: "/gtbuy-discord", destination: "/discord-gtbuy", permanent: true },
       { source: "/boonbuy-discord", destination: "/discord-boonbuy", permanent: true },
-    ];
+    ].map((r) => ({ ...r, destination: finalTarget.get(r.destination) ?? r.destination }));
   },
   images: {
     remotePatterns: [

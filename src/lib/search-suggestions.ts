@@ -78,7 +78,7 @@ const GENERIC_BAG_SUGGESTIONS: {
   { label: "Designer Bags", query: "designer bag", priority: 90 },
   { label: "Crossbody Bags", query: "crossbody", priority: 88 },
   { label: "Travel Bags", query: "travel bag", priority: 85 },
-  { label: "Popular Bags", query: "bag", href: "/best-bags", priority: 92 },
+  { label: "Popular Bags", query: "bag", href: "/collections/best-bags", priority: 92 },
 ];
 
 function countBrandMatches(brandName: string, query: string): number {

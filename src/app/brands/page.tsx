@@ -89,7 +89,7 @@ export default function BrandsPage() {
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
-              href="/collections/best-nike-finds"
+              href="/brands/nike"
               className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
             >
               Best Nike finds

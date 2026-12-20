@@ -434,7 +434,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
               { href: agentFindsPath(agent), label: `${name} finds` },
               { href: "/sneaker-finds", label: "Sneaker finds" },
               { href: "/clothing-finds", label: "Clothing finds" },
-              { href: "/streetwear-finds", label: "Streetwear finds" },
+              { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
               { href: "/jacket-finds", label: "Jacket finds" },
               { href: "/rep-finds", label: "Rep finds hub" },
             ],

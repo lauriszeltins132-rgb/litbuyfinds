@@ -147,7 +147,7 @@ export default async function AiPage({ searchParams }: AiPageProps) {
                 { href: "/guides", label: "Guides" },
                 { href: "/telegram-litbuy", label: "Telegram" },
                 { href: "/litbuy-coupons", label: "LitBuy coupons" },
-                { href: "/best-shoes", label: "Best shoes" },
+                { href: "/categories/shoes", label: "Best shoes" },
               ].map((link) => (
                 <li key={link.href}>
                   <SmartLink

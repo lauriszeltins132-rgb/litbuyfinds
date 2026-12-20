@@ -367,7 +367,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           { href: "/litbuy-spreadsheet", label: "Complete LitBuy spreadsheet" },
           { href: "/latest-finds", label: "Latest spreadsheet additions" },
           { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
-          { href: "/best-budget-finds", label: "Budget finds" },
+          { href: "/collections/best-budget-finds", label: "Budget finds" },
           { href: "/trending", label: "Trending finds" },
           { href: "/brands", label: "Brand index" },
         ],

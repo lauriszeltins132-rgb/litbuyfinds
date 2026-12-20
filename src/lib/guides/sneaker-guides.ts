@@ -21,7 +21,6 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/top-rep-sneakers", label: "Top rep sneakers" },
-          { href: "/best-rep-sneakers", label: "Best rep sneakers" },
         ],
       },
       {
@@ -83,7 +82,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Top Nike finds surfaces listings tagged or titled with Nike across shoes and apparel. Good when you want inspiration without picking a single model first.",
         ],
-        links: [{ href: "/top-nike-finds", label: "Top Nike finds" }],
+        links: [{ href: "/brands/nike", label: "Top Nike finds" }],
       },
       {
         heading: "Filter the full Nike brand page",

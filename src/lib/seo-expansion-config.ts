@@ -88,8 +88,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/sneaker-finds", label: "All sneaker finds" },
-          { href: "/nike-finds", label: "Nike finds" },
-          { href: "/jordan-finds", label: "Jordan finds" },
+          { href: "/brands/nike", label: "Nike finds" },
+          { href: "/brands/jordan", label: "Jordan finds" },
           { href: "/top-rep-sneakers", label: "Top rep sneakers list" },
         ],
       },
@@ -109,7 +109,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/sneaker-finds", label: "Sneaker category" },
       { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
-      { href: "/guides/best-rep-sneakers", label: "Sneaker buying guide" },
+      { href: "/top-rep-sneakers", label: "Sneaker buying guide" },
       ...HUB.slice(0, 3),
     ],
     faqs: [
@@ -161,7 +161,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           { href: "/clothing-finds", label: "All clothing finds" },
           { href: "/hoodie-finds", label: "Hoodie finds" },
           { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
         ],
       },
       {
@@ -180,7 +180,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/clothing-finds", label: "Clothing category" },
       { href: "/cheap-finds", label: "Budget finds" },
-      { href: "/guides/best-streetwear-finds", label: "Streetwear guide" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear guide" },
       ...CATEGORIES.filter((l) => l.href !== "/clothing-finds").slice(0, 3),
     ],
     faqs: [
@@ -246,9 +246,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Outerwear from Moncler and Stone Island, bags from Prada and Louis Vuitton, and Chrome Hearts jewelry each have dedicated brand find pages. This hub ranks cross-brand designer picks when you want a single starting point.",
         ],
         links: [
-          { href: "/moncler-finds", label: "Moncler finds" },
-          { href: "/prada-finds", label: "Prada finds" },
-          { href: "/chrome-hearts-finds", label: "Chrome Hearts finds" },
+          { href: "/brands/moncler", label: "Moncler finds" },
+          { href: "/brands/prada", label: "Prada finds" },
+          { href: "/brands/chrome-hearts", label: "Chrome Hearts finds" },
           { href: "/stone-island-finds", label: "Stone Island finds" },
         ],
       },
@@ -269,8 +269,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/best-rep-finds", label: "Best rep finds" },
       { href: "/top-designer-bags", label: "Designer bags list" },
-      { href: "/guides/best-moncler-finds", label: "Moncler guide" },
-      { href: "/guides/best-prada-finds", label: "Prada guide" },
+      { href: "/brands/moncler", label: "Moncler guide" },
+      { href: "/brands/prada", label: "Prada guide" },
     ],
     faqs: [
       {
@@ -322,7 +322,6 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           { href: "/brands/nike", label: "Nike finds" },
           { href: "/brands/jordan", label: "Jordan finds" },
           { href: "/best-sneaker-finds", label: "Best sneaker finds" },
-          { href: "/best-nike-finds", label: "Best Nike" },
           { href: "/top-rep-sneakers", label: "Top rep sneakers" },
         ],
       },
@@ -400,7 +399,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Streetwear hoodies, puffer jackets, graphic tees, cargos, and designer fashion layers from Moncler, Stone Island, Ralph Lauren, Stussy, and more. Each listing links to agent checkout.",
         ],
         links: [
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
           { href: "/hoodie-finds", label: "Hoodie finds" },
           { href: "/jacket-finds", label: "Jacket finds" },
           { href: "/best-clothing-finds", label: "Best clothing finds" },
@@ -414,7 +413,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/hoodie-finds", label: "Hoodie finds" },
           { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
           { href: "/best-clothing-finds", label: "Best clothing finds" },
         ],
       },
@@ -437,7 +436,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/hoodie-finds", label: "Hoodie finds" },
       { href: "/jacket-finds", label: "Jacket finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/finds", label: "Finds hub" },
       { href: "/litbuy-qc", label: "QC database" },
       ...CATEGORIES.filter((l) => l.href !== "/clothing-finds").slice(0, 3),
@@ -508,7 +507,6 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/brands/stussy", label: "Stussy" },
           { href: "/brands/corteiz", label: "Corteiz" },
-          { href: "/top-streetwear-finds", label: "Top streetwear list" },
           { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
         ],
       },
@@ -579,7 +577,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Louis Vuitton and Gucci lead designer bag searches. Goyard totes and Prada nylon bags are frequent haul picks. Budget street bags appear under accessories with lower price points.",
         ],
         links: [
-          { href: "/litbuy-bags", label: "LitBuy bags hub" },
+          { href: "/collections/best-bags", label: "LitBuy bags hub" },
           { href: "/top-designer-bags", label: "Designer bags list" },
           { href: "/categories/accessories", label: "Accessories category" },
           { href: "/guides/best-bag-finds", label: "Bag buying guide" },
@@ -609,7 +607,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-bags", label: "Best bags collection" },
+      { href: "/collections/best-bags", label: "Best bags collection" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
@@ -661,8 +659,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Moncler and Canada Goose lead premium outerwear clicks. The North Face and Arc'teryx-style technical shells are popular mid-budget picks. Always compare batch QC before shipping heavy jackets.",
         ],
         links: [
-          { href: "/litbuy-jackets", label: "LitBuy jackets hub" },
-          { href: "/best-jackets", label: "Best jackets" },
+          { href: "/collections/best-jackets", label: "LitBuy jackets hub" },
           { href: "/brands/moncler", label: "Moncler finds" },
           { href: "/brands/canada-goose", label: "Canada Goose finds" },
         ],
@@ -704,12 +701,12 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     relatedLinks: [
       { href: "/hoodie-finds", label: "Hoodie finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-qc", label: "QC database" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/best-jackets", label: "Best jackets" },
+      { href: "/collections/best-jackets", label: "Best jackets" },
     ],
     faqs: [
       {
@@ -757,9 +754,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Graphic streetwear hoodies, minimalist Essentials layers, and Nike Tech Fleece-style zip-ups lead search volume. Compare photos and QC threads on Discord before committing to a batch — hoodies vary in weight, embroidery, and fit between sellers.",
         ],
         links: [
-          { href: "/litbuy-hoodies", label: "LitBuy hoodies hub" },
-          { href: "/best-hoodies", label: "Best hoodies" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/best-litbuy-hoodies", label: "LitBuy hoodies hub" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
         ],
       },
       {
@@ -786,7 +782,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     ],
     relatedLinks: [
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/jacket-finds", label: "Jacket finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
@@ -844,9 +840,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Combine cheap basics with one or two premium pieces per haul to balance shipping cost. Tees, caps, and accessories often ship light — sneakers and jackets add weight fast.",
         ],
         links: [
-          { href: "/best-under-20", label: "Under $20" },
+          { href: "/collections/best-under-20", label: "Under $20" },
           { href: "/best-under-30", label: "Under $30" },
-          { href: "/top-budget-finds", label: "Top budget list" },
+          { href: "/collections/best-budget-finds", label: "Top budget list" },
         ],
       },
     ],
@@ -944,7 +940,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-      { href: "/best-litbuy-finds", label: "Best LitBuy finds" },
+      { href: "/litbuy-finds", label: "Best LitBuy finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
@@ -1031,7 +1027,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/sneaker-finds", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
           { href: "/jacket-finds", label: "Jacket finds" },
           { href: "/bag-finds", label: "Bag finds" },
         ],
@@ -1168,7 +1164,6 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Weidian is popular for sneakers and streetwear. Taobao covers a wider fashion mix. Agents like LitBuy handle payment, warehouse storage, QC photos, and international shipping.",
         ],
         links: [
-          { href: "/litbuy-weidian", label: "Weidian guide" },
           { href: "/litbuy-taobao", label: "Taobao guide" },
           { href: "/best-weidian-finds", label: "Best Weidian finds" },
         ],
@@ -1355,7 +1350,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/sneaker-finds", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
           { href: "/hoodie-finds", label: "Hoodie finds" },
           { href: "/jacket-finds", label: "Jacket finds" },
           { href: "/best-rep-finds", label: "Best rep finds" },
@@ -1391,10 +1386,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/litbuy-finds", label: "LitBuy finds catalog" },
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
       { href: "/rep-finds", label: "Rep finds" },
-      { href: "/best-litbuy-finds", label: "Best LitBuy finds" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/best-rep-finds", label: "Best rep finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
       { href: "/brands", label: "Brand finds" },
@@ -1459,11 +1453,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["shoes"],
     relatedLinks: [
       { href: "/best-sneaker-finds", label: "Best sneaker finds" },
-      { href: "/best-nike-finds", label: "Best Nike finds" },
-      { href: "/nike-spreadsheet", label: "Nike spreadsheet" },
+      { href: "/brands/nike", label: "Best Nike finds" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/guides/best-nike-finds", label: "Nike buying guide" },
     ],
     sections: [
       {
@@ -1473,7 +1465,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/brands/nike", label: "Nike brand hub" },
-          { href: "/jordan-finds", label: "Jordan finds" },
+          { href: "/brands/jordan", label: "Jordan finds" },
           { href: "/how-to-buy-reps", label: "How to buy reps" },
         ],
       },
@@ -1483,7 +1475,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Nike rows in LitBuy spreadsheets become searchable Nike find pages here. Check QC badges for toe box, swoosh placement, and midsole shape before warehouse approval.",
         ],
         links: [
-          { href: "/nike-spreadsheet", label: "Nike spreadsheet" },
+          { href: "/brands/nike", label: "Nike spreadsheet" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/litbuy-qc", label: "QC database" },
           { href: "/latest-finds", label: "Latest finds" },
@@ -1538,11 +1530,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["shoes"],
     relatedLinks: [
       { href: "/best-sneaker-finds", label: "Best sneaker finds" },
-      { href: "/best-jordan-finds", label: "Best Jordan finds" },
-      { href: "/nike-finds", label: "Nike finds" },
+      { href: "/brands/jordan", label: "Best Jordan finds" },
+      { href: "/brands/nike", label: "Nike finds" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/guides/best-jordan-finds", label: "Jordan buying guide" },
     ],
     sections: [
       {
@@ -1561,7 +1552,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Jordan rows from LitBuy spreadsheets map to this finds page. Check wings logo, hourglass shape on Jordan 1 highs, and sole shape in warehouse QC before shipping.",
         ],
         links: [
-          { href: "/jordan-spreadsheet", label: "Jordan spreadsheet" },
+          { href: "/brands/jordan", label: "Jordan spreadsheet" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/litbuy-qc", label: "QC database" },
           { href: "/sneaker-finds", label: "Sneaker finds" },
@@ -1604,11 +1595,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     brandLinks: ["stussy"],
     relatedLinks: [
       { href: "/best-clothing-finds", label: "Best clothing finds" },
-      { href: "/best-stussy-finds", label: "Best Stussy finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/brands/stussy", label: "Best Stussy finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/hoodie-finds", label: "Hoodie finds" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/guides/best-streetwear-finds", label: "Streetwear guide" },
     ],
     sections: [
       {
@@ -1652,7 +1642,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/collections/best-moncler-finds", label: "Moncler collection" },
       { href: "/jacket-finds", label: "Jacket finds" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/guides/best-moncler-finds", label: "Moncler guide" },
+      { href: "/brands/moncler", label: "Moncler guide" },
     ],
     sections: [
       {
@@ -1692,10 +1682,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     brandLinks: ["chrome-hearts"],
     relatedLinks: [
       { href: "/best-designer-finds", label: "Best designer finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/categories/accessories", label: "Accessories" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/guides/best-chrome-hearts-finds", label: "Chrome Hearts guide" },
+      { href: "/brands/chrome-hearts", label: "Chrome Hearts guide" },
     ],
     sections: [
       {
@@ -1777,7 +1767,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/moncler-finds", label: "Moncler finds" },
+          { href: "/brands/moncler", label: "Moncler finds" },
         ],
       },
     ],
@@ -1806,7 +1796,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     filter: { keywords: ["canada goose", "goose"] },
     relatedLinks: [
       { href: "/jacket-finds", label: "Jacket finds" },
-      { href: "/moncler-finds", label: "Moncler finds" },
+      { href: "/brands/moncler", label: "Moncler finds" },
       { href: "/finds", label: "Finds hub" },
     ],
     faqs: [

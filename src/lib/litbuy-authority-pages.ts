@@ -760,8 +760,8 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-sneakers", label: "Sneakers" },
-          { href: "/best-litbuy-bags-2026", label: "Bags" },
-          { href: "/litbuy-jackets", label: "Jackets" },
+          { href: "/collections/best-bags", label: "Bags" },
+          { href: "/collections/best-jackets", label: "Jackets" },
         ],
       },
     ],

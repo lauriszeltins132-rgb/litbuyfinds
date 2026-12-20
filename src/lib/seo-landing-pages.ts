@@ -214,7 +214,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       { href: "/rep-finds", label: "Rep finds" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
       { href: "/hoodie-finds", label: "Hoodie finds" },
       { href: "/jacket-finds", label: "Jacket finds" },
       { href: "/best-rep-finds", label: "Best rep finds" },
@@ -278,7 +277,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
-          { href: "/litbuy-jackets", label: "Jacket finds" },
+          { href: "/collections/best-jackets", label: "Jacket finds" },
         ],
       },
       {
@@ -289,7 +288,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/collections/best-qc-approved-finds", label: "QC collection" },
-          { href: "/top-qc-finds", label: "Top QC finds" },
+          { href: "/litbuy-qc", label: "Top QC finds" },
           { href: "/latest-finds", label: "Latest finds" },
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
           { href: "/sneaker-finds", label: "Sneaker finds hub" },
@@ -313,8 +312,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "LitBuy Finds surfaces QC-linked listings in dedicated rails and on this page's product grid so you can build a haul with fewer surprises.",
         ],
         links: [
-          { href: "/best-litbuy-sneakers-2026", label: "Best sneakers 2026" },
-          { href: "/best-litbuy-jackets-2026", label: "Best jackets 2026" },
+          { href: "/litbuy-sneakers", label: "Best sneakers 2026" },
+          { href: "/collections/best-jackets", label: "Best jackets 2026" },
           { href: "/rep-finds", label: "Rep finds hub" },
         ],
       },
@@ -349,7 +348,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       { href: "/litbuy-qc-photos", label: "QC photos guide" },
       { href: "/what-are-qc-photos", label: "What are QC photos" },
       { href: "/rep-finds", label: "Rep finds" },
-      { href: "/top-qc-finds", label: "Top QC finds" },
+      { href: "/litbuy-qc", label: "Top QC finds" },
       { href: "/discord-litbuy", label: "LitBuy Discord" },
       ...RESOURCE_LINKS.filter((l) => l.href !== "/litbuy-finds"),
     ],
@@ -424,7 +423,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         links: [
           { href: "/litbuy-guide", label: "LitBuy guide" },
           { href: "/how-to-buy", label: "How to buy" },
-          { href: "/best-litbuy-finds", label: "Best LitBuy finds" },
+          { href: "/litbuy-finds", label: "Best LitBuy finds" },
         ],
       },
       {
@@ -433,7 +432,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Most listings originate from Weidian or Taobao sellers. Agents let you pay in familiar currencies and ship to your country. Browse Weidian and Taobao guides for marketplace-specific tips.",
         ],
         links: [
-          { href: "/litbuy-weidian", label: "Weidian guide" },
+          { href: "/best-weidian-finds", label: "Weidian guide" },
           { href: "/litbuy-taobao", label: "Taobao guide" },
         ],
       },
@@ -490,7 +489,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-      { href: "/best-litbuy-finds", label: "Best LitBuy finds" },
+      { href: "/litbuy-finds", label: "Best LitBuy finds" },
       { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
       { href: "/hoodie-finds", label: "Hoodie finds" },
@@ -499,7 +498,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       { href: "/litbuy-qc", label: "QC database" },
       { href: "/litbuy-products", label: "All LitBuy products" },
       { href: "/litbuy-finds-under-20", label: "Finds under $20" },
-      { href: "/litbuy-finds-under-50", label: "Finds under $50" },
+      { href: "/best-litbuy-finds-under-50", label: "Finds under $50" },
       { href: "/telegram-usfans", label: "USFans Telegram" },
       { href: "/telegram-litbuy", label: "LitBuy Telegram" },
     ],
@@ -538,7 +537,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC guide" },
-          { href: "/guides/best-rep-sneakers", label: "Sneaker guide" },
+          { href: "/top-rep-sneakers", label: "Sneaker guide" },
         ],
       },
       {
@@ -549,8 +548,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/categories/shoes", label: "All shoes" },
-          { href: "/best-litbuy-sneakers-2026", label: "Best sneakers 2026" },
-          { href: "/top-nike-finds", label: "Top Nike finds" },
+          { href: "/litbuy-sneakers", label: "Best sneakers 2026" },
+          { href: "/brands/nike", label: "Top Nike finds" },
         ],
       },
       {
@@ -569,7 +568,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-litbuy-sneakers-2026", label: "Best sneakers 2026" },
+      { href: "/litbuy-sneakers", label: "Best sneakers 2026" },
       { href: "/litbuy-finds", label: "All finds" },
     ],
     getProducts: TOP_LISTS["top-rep-sneakers"].getProducts,
@@ -613,7 +612,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Consolidate multiple items in one haul to amortize cost. LitBuy Finds helps you plan the haul before you pay.",
         ],
         links: [
-          { href: "/best-litbuy-jackets-2026", label: "Best jackets 2026" },
+          { href: "/collections/best-jackets", label: "Best jackets 2026" },
           { href: "/collections/best-moncler-finds", label: "Moncler collection" },
         ],
       },
@@ -637,7 +636,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-litbuy-jackets-2026", label: "Best jackets 2026" },
+      { href: "/collections/best-jackets", label: "Best jackets 2026" },
       { href: "/litbuy-finds", label: "LitBuy finds" },
     ],
     getProducts: () => filterFeaturedEligible(byCategory("coats-and-jackets")).slice(0, 72),
@@ -662,7 +661,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Product pages on LitBuy Finds show the source when available. Always confirm the live listing on LitBuy before paying.",
         ],
         links: [
-          { href: "/guides/litbuy-weidian-finds", label: "Weidian guide" },
+          { href: "/best-weidian-finds", label: "Weidian guide" },
           { href: "/guides/how-to-buy-from-weidian", label: "How to buy Weidian" },
         ],
       },
@@ -723,7 +722,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/litbuy-weidian", label: "Weidian finds" },
+      { href: "/best-weidian-finds", label: "Weidian finds" },
       { href: "/litbuy-products", label: "All products" },
     ],
     getProducts: () => filterFeaturedEligible(byCategory("shoes", "hoodies-and-pants")).slice(0, 72),
@@ -761,8 +760,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           { href: "/litbuy-spreadsheet", label: "Spreadsheet" },
           { href: "/litbuy-qc", label: "QC photos" },
           { href: "/litbuy-sneakers", label: "Sneakers" },
-          { href: "/litbuy-jackets", label: "Jackets" },
-          { href: "/litbuy-weidian", label: "Weidian" },
+          { href: "/collections/best-jackets", label: "Jackets" },
+          { href: "/best-weidian-finds", label: "Weidian" },
           { href: "/litbuy-taobao", label: "Taobao" },
         ],
       },
@@ -776,7 +775,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     ],
     relatedLinks: [
       { href: "/guides", label: "All guides" },
-      { href: "/best-litbuy-finds", label: "Best finds" },
+      { href: "/litbuy-finds", label: "Best finds" },
     ],
     getProducts: () => getEditorsPicks(36),
     productSectionTitle: "Recommended finds for new users",
@@ -801,7 +800,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/most-popular-finds-now", label: "Popular today" },
-          { href: "/collections/best-litbuy-finds-2026", label: "2026 collection" },
           { href: "/best-litbuy-finds-2026", label: "Best finds 2026 landing" },
           { href: "/litbuy-finds", label: "LitBuy finds catalog" },
         ],
@@ -970,7 +968,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Moncler and Canada Goose lead jacket searches. Budget for shipping weight and always QC before you approve warehouse photos.",
         ],
         links: [
-          { href: "/litbuy-jackets", label: "LitBuy jackets" },
+          { href: "/collections/best-jackets", label: "LitBuy jackets" },
           { href: "/collections/best-moncler-finds", label: "Moncler finds" },
         ],
       },
@@ -1069,7 +1067,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Mix budget tees and accessories with one higher-value sneaker or jacket to optimize shipping. Confirm live LitBuy prices at checkout.",
         ],
         links: [
-          { href: "/top-budget-finds", label: "Budget list" },
+          { href: "/collections/best-budget-finds", label: "Budget list" },
           { href: "/deals", label: "Deals page" },
         ],
       },
@@ -1081,7 +1079,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "List prices sync from the catalog. Confirm the live LitBuy price at checkout before paying.",
       },
     ],
-    relatedLinks: [{ href: "/best-litbuy-finds", label: "Best finds" }],
+    relatedLinks: [{ href: "/litbuy-finds", label: "Best finds" }],
     getProducts: TOP_LISTS["top-products-under-50"].getProducts,
     productSectionTitle: "Finds under $50",
   },
@@ -1106,7 +1104,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         links: [
           { href: "/categories/hoodies", label: "Hoodie category" },
           { href: "/brands/stussy", label: "Stussy finds" },
-          { href: "/best-hoodies", label: "Best hoodies list" },
+          { href: "/best-litbuy-hoodies", label: "Best hoodies list" },
         ],
       },
     ],
@@ -1118,7 +1116,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-litbuy-finds", label: "Best finds" },
       { href: "/litbuy-finds", label: "All finds" },
     ],
     getProducts: () =>
@@ -1152,7 +1149,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Many of the best Weidian finds include QC reference links from previous buyers — compare before you order.",
         ],
         links: [
-          { href: "/litbuy-weidian", label: "Weidian guide" },
+          { href: "/best-weidian-finds", label: "Weidian guide" },
           { href: "/guides/how-to-buy-from-weidian", label: "How to buy from Weidian" },
         ],
       },
@@ -1166,7 +1163,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     ],
     relatedLinks: [
       { href: "/litbuy-finds", label: "LitBuy finds" },
-      { href: "/best-litbuy-finds", label: "Best finds" },
     ],
     getProducts: () =>
       filterFeaturedEligible(
@@ -1192,7 +1188,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Under-$20 items are great for testing LitBuy workflow before bigger purchases. Bundle several budget pieces to spread shipping cost.",
         ],
         links: [
-          { href: "/best-under-20", label: "Under $20 list" },
+          { href: "/collections/best-under-20", label: "Under $20 list" },
           { href: "/deals", label: "Deals" },
         ],
       },
@@ -1226,13 +1222,13 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "The under-$100 lane covers most sneakers and many jackets. Compare QC references and confirm live LitBuy prices at checkout.",
         ],
         links: [
-          { href: "/best-under-100", label: "Under $100 list" },
-          { href: "/best-sneakers", label: "Best sneakers" },
+          { href: "/collections/best-under-100", label: "Under $100 list" },
+          { href: "/litbuy-sneakers", label: "Best sneakers" },
         ],
       },
     ],
     faqs: [],
-    relatedLinks: [{ href: "/best-litbuy-finds", label: "Best finds" }],
+    relatedLinks: [{ href: "/litbuy-finds", label: "Best finds" }],
     getProducts: TOP_LISTS["top-products-under-100"].getProducts,
     productSectionTitle: "Finds under $100",
   },
@@ -1303,7 +1299,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-litbuy-finds", label: "Best finds" },
+      { href: "/litbuy-finds", label: "Best finds" },
       { href: "/best-finds-this-week", label: "This week" },
     ],
     getProducts: () => filterFeaturedEligible(priced(getTrendingProducts())).slice(0, 96),
@@ -1341,8 +1337,8 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "This page highlights the strongest catalog entries for 2026 — sneakers, outerwear, and designer accessories with the best photos and QC coverage from the LitBuy spreadsheet import.",
         ],
         links: [
-          { href: "/collections/best-litbuy-finds-2026", label: "2026 collection" },
-          { href: "/best-litbuy-sneakers-2026", label: "Sneakers 2026" },
+          { href: "/best-litbuy-finds-2026", label: "2026 collection" },
+          { href: "/litbuy-sneakers", label: "Sneakers 2026" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet guide" },
           { href: "/latest-finds", label: "Latest spreadsheet additions" },
         ],
@@ -1377,8 +1373,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-budget-finds", label: "Budget LitBuy finds" },
-      { href: "/best-litbuy-finds", label: "Best finds hub" },
+      { href: "/collections/best-budget-finds", label: "Budget LitBuy finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-finds", label: "All finds" },
@@ -1455,7 +1450,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/clothing-finds", label: "Clothing finds" },
           { href: "/latest-finds", label: "Latest finds" },
-          { href: "/streetwear-finds", label: "Streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
         ],
       },
     ],
@@ -1479,7 +1474,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     relatedLinks: [
       { href: "/hoodie-finds", label: "Hoodie finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-finds", label: "Streetwear finds" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-finds", label: "LitBuy Finds" },
       { href: "/latest-finds", label: "Latest finds" },
@@ -1506,7 +1501,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Louis Vuitton, Gucci, and Goyard lead bag searches. Use brand pages for focused browsing and request warehouse QC for hardware and lining.",
         ],
         links: [
-          { href: "/best-litbuy-bags-2026", label: "Best bags 2026" },
           { href: "/bag-finds", label: "Bag finds" },
           { href: "/collections/best-bags", label: "Bag collection" },
         ],
@@ -1542,7 +1536,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     ],
     relatedLinks: [
       { href: "/bag-finds", label: "Bag finds" },
-      { href: "/litbuy-accessories", label: "LitBuy accessories" },
+      { href: "/categories/accessories", label: "LitBuy accessories" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-qc", label: "QC database" },
       { href: "/litbuy-finds", label: "LitBuy Finds" },
@@ -1597,7 +1591,6 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Browse the accessories category for the full grid or use this curated page for popular picks with photos and LitBuy links.",
         ],
         links: [
-          { href: "/best-litbuy-accessories-2026", label: "Best accessories 2026" },
           { href: "/categories/accessories", label: "Accessories category" },
           { href: "/bag-finds", label: "Bag finds" },
         ],
@@ -1673,7 +1666,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
     ],
     relatedLinks: [
       { href: "/trending-litbuy-finds", label: "Trending" },
-      { href: "/best-litbuy-finds", label: "Best finds" },
+      { href: "/litbuy-finds", label: "Best finds" },
     ],
     getProducts: latestFinds,
     productSectionTitle: "Latest additions",
@@ -1696,7 +1689,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
           "Great for first haul tests, sock/tee fillers, and trying a new seller. Do not expect premium materials at this tier.",
         ],
         links: [
-          { href: "/best-litbuy-under-20", label: "Best under $20 list" },
+          { href: "/collections/best-under-20", label: "Best under $20 list" },
           { href: "/deals", label: "Deals page" },
         ],
       },
@@ -1730,7 +1723,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     faqs: [],
-    relatedLinks: [{ href: "/litbuy-finds-under-50", label: "Under $50" }],
+    relatedLinks: [{ href: "/best-litbuy-finds-under-50", label: "Under $50" }],
     getProducts: () => byMaxPrice(30),
     productSectionTitle: "Under $30",
   },

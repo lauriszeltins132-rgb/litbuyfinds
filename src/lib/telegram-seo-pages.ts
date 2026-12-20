@@ -523,7 +523,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
           `Popular searches include LitBuy sneaker finds, MuleBuy sneaker finds, and Kakobuy sneaker QC. RN Finds supports ${AGENT_LIST_TEXT}, so you can follow shoe links even if you switch agents between hauls.`,
         ],
         links: [
-          { href: "/best-rep-sneakers", label: "Best rep sneakers" },
+          { href: "/top-rep-sneakers", label: "Best rep sneakers" },
           { href: "/categories/shoes", label: "Shoe catalog" },
         ],
       },
@@ -579,7 +579,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
           "Streetwear finds Telegram posts spike before colder months — jackets and hoodies dominate, then bags and belts follow. Members flag when a seller restocks a popular fleece or when QC for a new batch lands.",
         ],
         links: [
-          { href: "/top-streetwear-finds", label: "Streetwear catalog" },
+          { href: "/streetwear-spreadsheet", label: "Streetwear catalog" },
           { href: "/categories/jackets", label: "Jacket finds" },
         ],
       },
@@ -602,7 +602,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     faqs: baseFaqs(),
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: "Join for fashion drops" },
-      { href: "/top-streetwear-finds", label: "Streetwear catalog" },
+      { href: "/streetwear-spreadsheet", label: "Streetwear catalog" },
       { href: "/telegram-litbuy", label: "Telegram hub" },
     ],
   },

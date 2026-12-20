@@ -23,7 +23,7 @@ const GUIDE_LINKS = [
   { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
   { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
   { href: "/how-to-buy", label: "How to buy" },
-  { href: "/best-rep-sneakers", label: "Best rep sneakers" },
+  { href: "/top-rep-sneakers", label: "Best rep sneakers" },
   { href: "/trending", label: "Trending finds" },
   { href: "/categories/shoes", label: "Shoe finds" },
 ];
@@ -393,7 +393,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
           { href: "/deals", label: "Deals under $30" },
-          { href: "/best-budget-finds", label: "Best budget finds" },
+          { href: "/collections/best-budget-finds", label: "Best budget finds" },
         ],
       },
       {
@@ -496,7 +496,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/collections/best-budget-finds", label: "Budget collection" },
-          { href: "/best-under-20", label: "Under $20 finds" },
+          { href: "/collections/best-under-20", label: "Under $20 finds" },
           { href: "/deals", label: "Deals under $30" },
         ],
       },

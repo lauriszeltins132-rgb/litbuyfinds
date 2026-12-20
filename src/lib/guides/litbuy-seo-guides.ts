@@ -176,7 +176,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/guides/litbuy-weidian-finds", label: "Weidian finds" },
+      { href: "/best-weidian-finds", label: "Weidian finds" },
       { href: "/guides/litbuy-taobao-finds", label: "Taobao finds" },
       ...CORE_LINKS,
     ],
@@ -212,7 +212,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
     ],
     relatedLinks: [
       { href: "/guides/litbuy-taobao-finds", label: "Taobao finds" },
-      { href: "/collections/best-sneakers", label: "Best sneakers" },
+      { href: "/litbuy-sneakers", label: "Best sneakers" },
       ...CORE_LINKS,
     ],
   }),
@@ -246,7 +246,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/guides/litbuy-weidian-finds", label: "Weidian finds" },
+      { href: "/best-weidian-finds", label: "Weidian finds" },
       { href: "/collections/best-jackets", label: "Best jackets" },
       ...CORE_LINKS,
     ],

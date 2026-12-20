@@ -12,9 +12,9 @@ const SECTIONS = [
   {
     title: "Top collections",
     links: [
-      { href: "/collections/best-nike-finds", label: "Best Nike finds" },
+      { href: "/brands/nike", label: "Best Nike finds" },
       { href: "/collections/best-jordan-finds", label: "Best Jordan finds" },
-      { href: "/collections/best-sneakers", label: "Best sneakers" },
+      { href: "/litbuy-sneakers", label: "Best sneakers" },
       { href: "/collections/best-qc-approved-finds", label: "QC approved" },
       { href: "/collections/trending-this-week", label: "Trending this week" },
       { href: "/collections/best-under-50", label: "Under $50" },
@@ -89,8 +89,8 @@ const SECTIONS = [
       { href: "/best-designer-finds", label: "Best designer finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/trending", label: "Trending" },
-      { href: "/nike-finds", label: "Nike finds" },
-      { href: "/moncler-finds", label: "Moncler finds" },
+      { href: "/brands/nike", label: "Nike finds" },
+      { href: "/brands/moncler", label: "Moncler finds" },
     ],
   },
 ] as const;

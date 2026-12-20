@@ -27,9 +27,7 @@ const GUIDE_LINKS = [
 
 const COLLECTION_LINKS = [
   { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
-  { href: "/best-budget-finds", label: "Budget finds" },
-  { href: "/collections/best-litbuy-finds-2026", label: "2026 collection" },
-  { href: "/collections/best-nike-finds", label: "Best Nike finds" },
+  { href: "/brands/nike", label: "Best Nike finds" },
   { href: "/collections/best-qc-approved-finds", label: "QC finds" },
   { href: "/collections/best-budget-finds", label: "Budget collection" },
 ];

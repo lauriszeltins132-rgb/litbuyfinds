@@ -150,7 +150,7 @@ export default function CategorySeoBlock({
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               <li>
-                <Link href="/best-finds" className="rounded-full border border-border px-3 py-1 text-xs font-bold hover:border-accent/40 hover:text-accent">
+                <Link href="/best-litbuy-finds-2026" className="rounded-full border border-border px-3 py-1 text-xs font-bold hover:border-accent/40 hover:text-accent">
                   Best finds
                 </Link>
               </li>

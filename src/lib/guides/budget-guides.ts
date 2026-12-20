@@ -20,7 +20,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
           "Top budget lists curate lower-priced rows from spreadsheet imports. They save time compared to mentally filtering a 3,000-item catalog.",
           "Treat these pages as entry points — when something catches your eye, open the product page and confirm price and size before buying through LitBuy.",
         ],
-        links: [{ href: "/top-budget-finds", label: "Top budget finds" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Top budget finds" }],
       },
       {
         heading: "Use the under-$30 deals lane",
@@ -85,7 +85,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "The top budget list overlaps with deals but may include slightly different rows depending on import timing. Browse both when you want maximum coverage under $30.",
         ],
-        links: [{ href: "/top-budget-finds", label: "Top budget finds" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Top budget finds" }],
       },
       {
         heading: "Prioritize item types that work at $30",

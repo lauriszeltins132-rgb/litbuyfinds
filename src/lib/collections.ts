@@ -40,7 +40,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
       "The newest LitBuy finds — recently added products across sneakers, streetwear, accessories, and electronics.",
     intro:
       "Fresh drops land here first. Browse the latest additions with photos, pricing, and outbound LitBuy purchase links.",
-    href: "/new-finds",
+    href: "/latest-finds",
     getProducts: getLatestProducts,
   },
   "best-under-30": {

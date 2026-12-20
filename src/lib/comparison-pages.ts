@@ -48,7 +48,7 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/top-nike-finds", label: "Top Nike" },
+      { href: "/brands/nike", label: "Top Nike" },
       { href: "/brands/adidas", label: "All Adidas" },
       { href: "/top-rep-sneakers", label: "Top sneakers" },
     ],
@@ -79,8 +79,8 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
       ).slice(0, 48),
     relatedLinks: [
       { href: "/top-designer-bags", label: "Top designer bags" },
-      { href: "/top-louis-vuitton-finds", label: "Louis Vuitton" },
-      { href: "/top-gucci-finds", label: "Gucci" },
+      { href: "/brands/louis-vuitton", label: "Louis Vuitton" },
+      { href: "/brands/gucci", label: "Gucci" },
     ],
     clusterLinks: [
       { href: "/brands/goyard", label: "Goyard" },

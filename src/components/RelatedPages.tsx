@@ -75,7 +75,7 @@ const FEATURED_HUB_PATHS = [
   { href: "/jacket-finds", label: "Jacket finds" },
   { href: "/best-sneaker-finds", label: "Best sneakers" },
   { href: "/best-clothing-finds", label: "Best clothing" },
-  { href: "/nike-finds", label: "Nike finds" },
+  { href: "/brands/nike", label: "Nike finds" },
   { href: "/brands", label: "Brand directory" },
   { href: "/categories", label: "Category database" },
   { href: "/guides", label: "Guides hub" },

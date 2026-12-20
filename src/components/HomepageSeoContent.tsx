@@ -75,7 +75,7 @@ export default function HomepageSeoContent() {
                 Clothing finds
               </Link>
               <Link
-                href="/streetwear-finds"
+                href="/streetwear-spreadsheet"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 Streetwear finds

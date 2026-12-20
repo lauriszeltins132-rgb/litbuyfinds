@@ -20,7 +20,7 @@ export const BRAND_GUIDES: Record<string, GuidePage> = {
           "The Louis Vuitton top list surfaces stronger catalog rows without scrolling the entire brand page. Start there when you know you want LV but not which silhouette yet.",
           "Note which product types repeat — bags, card holders, belts — then jump to the brand page for depth in that lane.",
         ],
-        links: [{ href: "/top-louis-vuitton-finds", label: "Top Louis Vuitton finds" }],
+        links: [{ href: "/brands/louis-vuitton", label: "Top Louis Vuitton finds" }],
       },
       {
         heading: "Drill into the brand page for full catalog",
@@ -76,7 +76,7 @@ export const BRAND_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "The Gucci top list highlights catalog entries that are actively browsed or recently imported. Good for spotting trending belts, bags, and graphic pieces without keyword guessing.",
         ],
-        links: [{ href: "/top-gucci-finds", label: "Top Gucci finds" }],
+        links: [{ href: "/brands/gucci", label: "Top Gucci finds" }],
       },
       {
         heading: "Open the brand page for depth",
@@ -368,7 +368,7 @@ export const BRAND_GUIDES: Record<string, GuidePage> = {
           "Trending Supreme rows often surface in streetwear collections before you find them on a long brand scroll. Cross-check when hunting current graphics.",
         ],
         links: [
-          { href: "/top-streetwear-finds", label: "Top streetwear finds" },
+          { href: "/streetwear-spreadsheet", label: "Top streetwear finds" },
           { href: "/trending", label: "Trending finds" },
         ],
       },

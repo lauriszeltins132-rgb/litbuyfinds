@@ -7,7 +7,7 @@ export const LITBUY_AUTHORITY_LINKS = [
   { href: "/rep-finds", label: "Rep finds" },
   { href: "/sneaker-finds", label: "Sneaker finds" },
   { href: "/clothing-finds", label: "Clothing finds" },
-  { href: "/streetwear-finds", label: "Streetwear finds" },
+  { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
   { href: "/hoodie-finds", label: "Hoodie finds" },
   { href: "/jacket-finds", label: "Jacket finds" },
   { href: "/best-rep-finds", label: "Best rep finds" },

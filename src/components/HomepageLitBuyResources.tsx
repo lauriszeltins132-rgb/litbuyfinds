@@ -7,7 +7,7 @@ const RESOURCES = [
     description: "Curated editor picks with QC photos and agent links",
   },
   {
-    href: "/best-budget-finds",
+    href: "/collections/best-budget-finds",
     label: "Budget LitBuy Finds",
     description: "Affordable rep picks under $30 from the spreadsheet catalog",
   },
@@ -33,12 +33,12 @@ const RESOURCES = [
     description: "Nike, Jordan, Adidas and New Balance picks",
   },
   {
-    href: "/litbuy-jackets",
+    href: "/collections/best-jackets",
     label: "Best LitBuy Jackets",
     description: "Puffers, shells and streetwear outerwear",
   },
   {
-    href: "/best-litbuy-finds",
+    href: "/litbuy-finds",
     label: "Best LitBuy Finds",
     description: "Editor picks from the LitBuy finds database",
   },

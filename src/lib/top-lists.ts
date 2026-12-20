@@ -50,7 +50,7 @@ const CLUSTER_BUYING = [
 ];
 
 const CLUSTER_SNEAKERS = [
-  { href: "/top-nike-finds", label: "Top Nike finds" },
+  { href: "/brands/nike", label: "Top Nike finds" },
   { href: "/brands/jordan", label: "Jordan finds" },
   { href: "/brands/yeezy", label: "Yeezy finds" },
   { href: "/top-rep-sneakers", label: "Top rep sneakers" },
@@ -134,8 +134,8 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
       ).slice(0, 72),
     relatedLinks: [
       { href: "/best-bag-brands-on-litbuy", label: "Best bag brands" },
-      { href: "/top-louis-vuitton-finds", label: "Louis Vuitton" },
-      { href: "/top-gucci-finds", label: "Gucci finds" },
+      { href: "/brands/louis-vuitton", label: "Louis Vuitton" },
+      { href: "/brands/gucci", label: "Gucci finds" },
     ],
     clusterLinks: CLUSTER_FASHION,
   },
@@ -153,7 +153,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     relatedLinks: [
       { href: "/deals", label: "Deals page" },
       { href: "/top-products-under-20", label: "Under $20" },
-      { href: "/best-budget-finds", label: "Budget guide" },
+      { href: "/collections/best-budget-finds", label: "Budget guide" },
     ],
     clusterLinks: CLUSTER_BUYING,
   },
@@ -199,7 +199,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     getProducts: () => sortByQuality(filterFeaturedEligible(byMaxPrice(20))).slice(0, 96),
     relatedLinks: [
       { href: "/top-products-under-50", label: "Under $50" },
-      { href: "/top-budget-finds", label: "Budget finds" },
+      { href: "/collections/best-budget-finds", label: "Budget finds" },
     ],
     clusterLinks: CLUSTER_BUYING,
   },
@@ -251,7 +251,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
       sortByQuality(filterFeaturedEligible(byBrand("Louis Vuitton"))).slice(0, 72),
     relatedLinks: [
       { href: "/brands/louis-vuitton", label: "All LV" },
-      { href: "/top-gucci-finds", label: "Gucci finds" },
+      { href: "/brands/gucci", label: "Gucci finds" },
       { href: "/top-designer-bags", label: "Designer bags" },
     ],
     clusterLinks: CLUSTER_FASHION,
@@ -269,7 +269,7 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
     getProducts: () => sortByQuality(filterFeaturedEligible(byBrand("Gucci"))).slice(0, 72),
     relatedLinks: [
       { href: "/brands/gucci", label: "All Gucci" },
-      { href: "/top-louis-vuitton-finds", label: "Louis Vuitton" },
+      { href: "/brands/louis-vuitton", label: "Louis Vuitton" },
       { href: "/top-designer-bags", label: "Designer bags" },
     ],
     clusterLinks: CLUSTER_FASHION,
@@ -293,9 +293,8 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
         )
       ).slice(0, 96),
     relatedLinks: [
-      { href: "/guides/best-jordan-finds", label: "Jordan guide" },
       { href: "/brands/jordan", label: "All Jordan" },
-      { href: "/top-nike-finds", label: "Nike finds" },
+      { href: "/brands/nike", label: "Nike finds" },
     ],
     clusterLinks: CLUSTER_SNEAKERS,
   },

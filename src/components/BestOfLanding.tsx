@@ -40,7 +40,7 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Best of", href: "/best-finds" },
+          { label: "Best of", href: "/best-litbuy-finds-2026" },
           { label: config.h1 },
         ]}
         currentPath={config.path}

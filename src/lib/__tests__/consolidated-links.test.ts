@@ -59,3 +59,22 @@ test("Phase 3: the 36 coupon/Telegram/Discord look-alike pages redirect to one p
     assert.ok(redirects.every((r) => r.permanent), "permanent");
   }
 });
+
+test("topic duplicates redirect to one page per topic; older redirects resolve to the final page", async () => {
+  const { default: redirects } = await import("@/data/consolidated-page-redirects.json");
+  const map = new Map(redirects.map((r) => [r.source, r.destination]));
+  const sample: Record<string, string> = {
+    "/nike-spreadsheet": "/brands/nike",
+    "/collections/best-nike-finds": "/brands/nike",
+    "/guides/best-moncler-finds": "/brands/moncler",
+    "/best-litbuy-finds": "/litbuy-finds",
+    "/best-litbuy-bags-2026": "/collections/best-bags",
+  };
+  for (const [source, destination] of Object.entries(sample)) assert.equal(map.get(source), destination, source);
+  for (const kept of ["/litbuy-spreadsheet", "/litbuy-finds", "/brands/nike", "/collections/best-moncler-finds", "/finds", "/latest-finds"]) {
+    assert.ok(!map.has(kept), `${kept} must stay live`);
+  }
+  const { default: nextConfig } = await import("../../../next.config");
+  const all = await nextConfig.redirects!();
+  for (const r of all) assert.ok(!map.has(r.destination), `chain: ${r.source} → ${r.destination}`);
+});

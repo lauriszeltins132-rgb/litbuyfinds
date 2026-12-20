@@ -19,7 +19,7 @@ export const FINDS_DATABASE_LINKS = [
   { href: "/rep-finds", label: "Rep finds" },
   { href: "/sneaker-finds", label: "Sneaker finds" },
   { href: "/clothing-finds", label: "Clothing finds" },
-  { href: "/streetwear-finds", label: "Streetwear finds" },
+  { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
   { href: "/hoodie-finds", label: "Hoodie finds" },
   { href: "/jacket-finds", label: "Jacket finds" },
   { href: "/best-rep-finds", label: "Best rep finds" },
@@ -39,7 +39,7 @@ export const SPREADSHEET_CLUSTER_LINKS = [
   { href: "/boonbuy-spreadsheet", label: "BoonBuy spreadsheet" },
   { href: "/mulebuy-spreadsheet", label: "MuleBuy spreadsheet" },
   { href: "/acbuy-spreadsheet", label: "ACBuy spreadsheet" },
-  { href: "/nike-spreadsheet", label: "Nike spreadsheet" },
+  { href: "/brands/nike", label: "Nike spreadsheet" },
   { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
 ] as const;
 
@@ -80,7 +80,7 @@ export const CATEGORY_FINDS_LINKS = [
   { href: "/best-designer-finds", label: "Best designer finds" },
   { href: "/sneaker-finds", label: "Sneaker finds" },
   { href: "/clothing-finds", label: "Clothing finds" },
-  { href: "/streetwear-finds", label: "Streetwear finds" },
+  { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
   { href: "/hoodie-finds", label: "Hoodie finds" },
   { href: "/jacket-finds", label: "Jacket finds" },
   { href: "/bag-finds", label: "Bag finds" },
@@ -90,12 +90,12 @@ export const CATEGORY_FINDS_LINKS = [
 ] as const;
 
 export const BRAND_FINDS_LINKS = [
-  { href: "/nike-finds", label: "Nike finds" },
-  { href: "/jordan-finds", label: "Jordan finds" },
-  { href: "/stussy-finds", label: "Stussy finds" },
-  { href: "/moncler-finds", label: "Moncler finds" },
+  { href: "/brands/nike", label: "Nike finds" },
+  { href: "/brands/jordan", label: "Jordan finds" },
+  { href: "/brands/stussy", label: "Stussy finds" },
+  { href: "/brands/moncler", label: "Moncler finds" },
   { href: "/stone-island-finds", label: "Stone Island finds" },
-  { href: "/chrome-hearts-finds", label: "Chrome Hearts finds" },
+  { href: "/brands/chrome-hearts", label: "Chrome Hearts finds" },
 ] as const;
 
 export const GUIDE_AUTHORITY_LINKS = [
