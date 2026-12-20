@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import sitemap from "@/app/sitemap";
 import findCanonicalMap from "@/data/find-canonical-map.json";
-import { products, isUnavailableListing } from "@/lib/products";
+import { products, isNoindexListing, isUnavailableListing } from "@/lib/products";
 import { getCanonicalProduct, getProductSlug } from "@/lib/slugs";
 import { SITE_URL } from "@/lib/site";
 
@@ -28,7 +28,8 @@ test("sitemap lists canonical targets and drops their duplicates", () => {
   const urls = new Set(sitemap().map((entry) => entry.url));
   for (const [dupId, targetId] of Object.entries(targets)) {
     assert.ok(!urls.has(findUrl(dupId)), `duplicate ${dupId} still in sitemap`);
-    assert.ok(urls.has(findUrl(targetId)), `target ${targetId} missing from sitemap`);
+    // A thin listing (no QC link, never shown in Google) is noindex as a whole group.
+    if (!isNoindexListing(targetId)) assert.ok(urls.has(findUrl(targetId)), `target ${targetId} missing from sitemap`);
   }
 });
 

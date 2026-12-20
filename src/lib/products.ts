@@ -10,6 +10,8 @@ import { auditCatalogPrices, hasExactPrice } from "./pricing";
 import { isDeadImageUrl } from "./dead-images";
 import { validateImageUrl } from "./image-url";
 import unavailableListings from "@/data/unavailable-listings.json";
+import findSearchEvidence from "@/data/find-search-evidence.json";
+import findCanonicalMap from "@/data/find-canonical-map.json";
 
 function normalizeProduct(product: Product): Product {
   const validation = validateImageUrl(product.image);
@@ -62,9 +64,29 @@ export function isUnavailableListing(id: string): boolean {
   return UNAVAILABLE_LISTING_IDS.has(id);
 }
 
-/** Unavailable listings are noindex and out of the sitemap, except those that still get search traffic. */
+/** Pages with no QC link that never had a Google impression: thin, so kept out of the index. */
+// Duplicate rows of one seller listing share a canonical page, so the listing is judged as a group.
+const SEARCH_EVIDENCE_IDS = new Set<string>(findSearchEvidence.ids);
+const CANONICAL_TARGETS = findCanonicalMap.targets as Record<string, string>;
+const groupOf = (id: string) => CANONICAL_TARGETS[id] ?? id;
+const GROUPS_WITH_EVIDENCE = new Set(
+  (productsData as Product[])
+    .filter((product) => product.qc_link?.trim() || SEARCH_EVIDENCE_IDS.has(product.id))
+    .map((product) => groupOf(product.id))
+);
+const THIN_IDS = new Set(
+  (productsData as Product[])
+    .map((product) => product.id)
+    .filter((id) => !GROUPS_WITH_EVIDENCE.has(groupOf(id)))
+);
+
+/**
+ * Noindex and out of the sitemap: unavailable listings (except those that still get search
+ * traffic) and thin pages. The page stays reachable for visitors and links either way.
+ */
 export function isNoindexListing(id: string): boolean {
-  return UNAVAILABLE_LISTING_IDS.has(id) && !KEEP_INDEXED_IDS.has(id);
+  if (UNAVAILABLE_LISTING_IDS.has(id)) return !KEEP_INDEXED_IDS.has(id);
+  return THIN_IDS.has(id);
 }
 
 /**
