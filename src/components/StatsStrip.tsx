@@ -1,4 +1,4 @@
-import { formatDatasetAge } from "@/lib/catalog-meta";
+import { formatDatasetDate } from "@/lib/catalog-meta";
 import { getCatalogStats } from "@/lib/products";
 
 export default function StatsStrip() {
@@ -10,7 +10,7 @@ export default function StatsStrip() {
     { label: "Categories", value: String(stats.categories) },
     { label: "QC linked", value: stats.withQc.toLocaleString() },
     { label: "With photos", value: stats.withImages.toLocaleString() },
-    { label: "Updated", value: formatDatasetAge() },
+    { label: "Updated", value: formatDatasetDate() },
   ];
 
   return (

@@ -11,7 +11,7 @@ import {
 } from "@/lib/best-of-pages";
 import RelatedPages from "@/components/RelatedPages";
 import { DISCOVERY_PRODUCT_LIMIT } from "@/lib/catalog-page-size";
-import { formatDatasetAge } from "@/lib/catalog-meta";
+import { formatDatasetDate } from "@/lib/catalog-meta";
 import { buildCollectionPageSchema, buildFaqSchema } from "@/lib/schema";
 
 type BestOfLandingProps = {
@@ -56,7 +56,7 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
             {config.intro}
           </p>
           <p className="mt-3 text-sm text-muted">
-            {products.length.toLocaleString()} products · Updated {formatDatasetAge()}
+            {products.length.toLocaleString()} products · Updated {formatDatasetDate()}
           </p>
         </div>
       </section>

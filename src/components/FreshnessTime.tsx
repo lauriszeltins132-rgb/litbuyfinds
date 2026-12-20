@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatDatasetAge, formatSyncedTimestamp, getDatasetSyncedIso } from "@/lib/catalog-meta";
+import { formatSyncedTimestamp, getDatasetSyncedIso } from "@/lib/catalog-meta";
 import {
   getLatestFindsUpdatedLabel,
   getWeeklyAddedLabel,
@@ -19,7 +19,7 @@ function getFreshnessText(variant: ContentFreshnessVariant, now = new Date()): s
     case "weekly-added":
       return getWeeklyAddedLabel(now);
     case "catalog-sync":
-      return `Catalog synced ${formatDatasetAge()} · Last sync ${formatSyncedTimestamp()}`;
+      return `Last catalog sync ${formatSyncedTimestamp()}`;
   }
 }
 

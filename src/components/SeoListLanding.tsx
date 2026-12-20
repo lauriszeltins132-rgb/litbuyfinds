@@ -5,7 +5,7 @@ import CatalogPanel from "@/components/CatalogPanel";
 import ProductGrid from "@/components/ProductGrid";
 import RelatedPages from "@/components/RelatedPages";
 import SchemaScript from "@/components/SchemaScript";
-import { formatDatasetAge } from "@/lib/catalog-meta";
+import { formatDatasetDate } from "@/lib/catalog-meta";
 import { getBrandsFromProducts } from "@/lib/brands";
 import { getCategories } from "@/lib/products";
 import { buildCollectionPageSchema, buildFaqSchema } from "@/lib/schema";
@@ -68,7 +68,7 @@ export default function SeoListLanding({ config }: SeoListLandingProps) {
           ) : null}
           <p className="mt-3 text-sm text-muted">
             {products.length.toLocaleString()} products shown · Dataset updated{" "}
-            {formatDatasetAge()}
+            {formatDatasetDate()}
           </p>
         </div>
       </section>
