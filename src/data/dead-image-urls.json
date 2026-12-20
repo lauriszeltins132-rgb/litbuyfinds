@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-01T20:43:51.764Z",
+  "generatedAt": "2026-12-20T22:33:06.912Z",
   "probed": 3521,
   "deadCount": 9,
+  "status": "applied",
+  "reasons": [],
+  "stats": {
+    "probed": 3521,
+    "ok": 3512,
+    "dead": 9,
+    "unknown": 0,
+    "newlyDead": 0,
+    "previousDead": 9
+  },
   "urls": [
     "https://i.postimg.cc/KY1d3rvG/13.png",
     "https://i.postimg.cc/KvbXC3r0/5.png",

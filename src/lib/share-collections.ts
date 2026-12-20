@@ -1,3 +1,4 @@
+import { consolidatedPath } from "@/lib/consolidated-links";
 import type { SeoListConfig } from "./top-lists";
 import { TOP_LISTS } from "./top-lists";
 import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
@@ -433,7 +434,11 @@ export const SHARE_COLLECTION_SLUGS = Object.keys(SHARE_COLLECTIONS);
  * Collections that claim visitor activity the site can't back with data yet ("most saved").
  * The URL keeps working, but the page is noindex, out of the sitemap, the hub and link lists.
  */
-export const HIDDEN_COLLECTION_SLUGS = new Set(["most-saved-finds"]);
+// Not listed anywhere: most-saved-finds, and collections that now permanently redirect.
+export const HIDDEN_COLLECTION_SLUGS = new Set([
+  "most-saved-finds",
+  ...SHARE_COLLECTION_SLUGS.filter((slug) => consolidatedPath(`/collections/${slug}`) !== `/collections/${slug}`),
+]);
 
 export function getShareCollection(slug: string): SeoListConfig | undefined {
   return SHARE_COLLECTIONS[slug];

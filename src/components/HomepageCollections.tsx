@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "@/lib/share-collections";
+import { HIDDEN_COLLECTION_SLUGS, SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "@/lib/share-collections";
 
 const FEATURED_COLLECTION_SLUGS = [
   "best-nike-finds",
@@ -16,7 +16,9 @@ const FEATURED_COLLECTION_SLUGS = [
 ];
 
 export default function HomepageCollections() {
-  const collections = FEATURED_COLLECTION_SLUGS.map((slug) => SHARE_COLLECTIONS[slug]).filter(
+  const collections = FEATURED_COLLECTION_SLUGS.filter((slug) => !HIDDEN_COLLECTION_SLUGS.has(slug))
+    .map((slug) => SHARE_COLLECTIONS[slug])
+    .filter(
     Boolean
   );
 

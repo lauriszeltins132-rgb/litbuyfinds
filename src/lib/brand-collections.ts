@@ -1,3 +1,5 @@
+import { consolidatedPath } from "@/lib/consolidated-links";
+
 /** Maps brand slugs to shareable SEO collection pages. */
 export const BRAND_COLLECTION_SLUGS: Record<string, string> = {
   nike: "best-nike-finds",
@@ -18,7 +20,7 @@ export const BRAND_COLLECTION_SLUGS: Record<string, string> = {
 
 export function getBrandCollectionHref(brandSlug: string): string | undefined {
   const slug = BRAND_COLLECTION_SLUGS[brandSlug];
-  return slug ? `/collections/${slug}` : undefined;
+  return slug ? consolidatedPath(`/collections/${slug}`) : undefined;
 }
 
 export function getBrandCollectionLabel(brandName: string): string {

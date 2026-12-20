@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAllGuides } from "@/lib/guides";
 import { getCategories, getAllProducts } from "@/lib/products";
 import { getBrandsFromProducts } from "@/lib/brands";
-import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS } from "@/lib/share-collections";
+import { SHARE_COLLECTION_SLUGS, SHARE_COLLECTIONS, HIDDEN_COLLECTION_SLUGS } from "@/lib/share-collections";
 
 const FEATURED_BRAND_SLUGS = [
   "nike",
@@ -129,7 +129,8 @@ export default function RelatedPages({
     })
     .slice(0, 5);
 
-  const collections = FEATURED_COLLECTION_SLUGS.map((slug) => SHARE_COLLECTIONS[slug])
+  const collections = FEATURED_COLLECTION_SLUGS.filter((slug) => !HIDDEN_COLLECTION_SLUGS.has(slug))
+    .map((slug) => SHARE_COLLECTIONS[slug])
     .filter((c) => c.path !== currentPath)
     .slice(0, 5);
 

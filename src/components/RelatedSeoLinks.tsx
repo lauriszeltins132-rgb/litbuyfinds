@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { COLLECTION_SLUGS, COLLECTIONS } from "@/lib/collections";
 import { CATEGORY_ALIAS_SLUGS } from "@/lib/category-aliases";
-import { SHARE_COLLECTIONS } from "@/lib/share-collections";
+import { SHARE_COLLECTIONS, HIDDEN_COLLECTION_SLUGS } from "@/lib/share-collections";
 import { BEST_OF_SLUGS, BEST_OF_PAGES } from "@/lib/best-of-pages";
 
 const FEATURED_BRANDS = [
@@ -23,7 +23,9 @@ const SHARE_COLLECTION_LINKS = [
   "best-jackets",
   "best-qc-approved-finds",
   "trending-this-week",
-].map((slug) => {
+]
+  .filter((slug) => !HIDDEN_COLLECTION_SLUGS.has(slug))
+  .map((slug) => {
   const page = SHARE_COLLECTIONS[slug];
   return { href: page.path, label: page.h1 };
 });

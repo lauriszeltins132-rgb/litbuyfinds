@@ -1,6 +1,6 @@
 import { createSeoLandingConfigPage } from "@/lib/seo-landing-config-page";
 
-const page = createSeoLandingConfigPage("mulebuy-spreadsheet");
+const { generateMetadata, Page } = createSeoLandingConfigPage("mulebuy-spreadsheet");
 
-export const { generateMetadata, revalidate } = page;
-export default page.Page;
+export { generateMetadata };
+export default Page;

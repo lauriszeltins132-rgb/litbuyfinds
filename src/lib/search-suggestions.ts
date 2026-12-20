@@ -184,7 +184,7 @@ function buildIndex(): SearchSuggestion[] {
         stussy: "best-stussy-finds",
         corteiz: "best-corteiz-finds",
       }[brand.slug];
-      if (collectionSlug) {
+      if (collectionSlug && !HIDDEN_COLLECTION_SLUGS.has(collectionSlug)) {
         items.push({
           label: `Best ${brand.name} Finds`,
           href: `/collections/${collectionSlug}`,

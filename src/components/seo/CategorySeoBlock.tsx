@@ -1,3 +1,4 @@
+import { consolidatedPath } from "@/lib/consolidated-links";
 import Link from "next/link";
 import SchemaScript from "@/components/SchemaScript";
 import type { BrandInfo } from "@/lib/brands";
@@ -155,7 +156,7 @@ export default function CategorySeoBlock({
                 </Link>
               </li>
               <li>
-                <Link href={`/best-${categorySlug === "shoes" ? "sneakers" : categorySlug === "coats-and-jackets" ? "jackets" : categorySlug === "hoodies-and-pants" ? "hoodies" : "accessories"}`} className="rounded-full border border-border px-3 py-1 text-xs font-bold hover:border-accent/40 hover:text-accent">
+                <Link href={consolidatedPath(`/best-${categorySlug === "shoes" ? "sneakers" : categorySlug === "coats-and-jackets" ? "jackets" : categorySlug === "hoodies-and-pants" ? "hoodies" : "accessories"}`)} className="rounded-full border border-border px-3 py-1 text-xs font-bold hover:border-accent/40 hover:text-accent">
                   Best in category
                 </Link>
               </li>

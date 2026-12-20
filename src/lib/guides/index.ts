@@ -1,3 +1,4 @@
+import { consolidatedPath } from "@/lib/consolidated-links";
 import { BEGINNER_GUIDES } from "./beginner-guides";
 import { BUYING_GUIDES } from "./buying-guides";
 import { QC_GUIDES } from "./qc-guides";
@@ -33,7 +34,8 @@ export function getGuide(slug: string): GuidePage | undefined {
 }
 
 export function getAllGuides(): GuidePage[] {
-  return GUIDE_SLUGS.map((slug) => GUIDE_PAGES[slug]);
+  // Guides that now permanently redirect are not listed.
+  return GUIDE_SLUGS.map((slug) => GUIDE_PAGES[slug]).filter((guide) => consolidatedPath(guide.path) === guide.path);
 }
 
 export function getGuidesByCategory(category: GuideCategory): GuidePage[] {

@@ -1,3 +1,4 @@
+import { consolidatedPath } from "@/lib/consolidated-links";
 import { extractBrand, getBrandsFromProducts } from "./brands";
 import { getEditorsPicks } from "./discovery";
 import { getMonthlyHighlights } from "./popular-picks";
@@ -390,7 +391,10 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
   },
 };
 
-export const BEST_OF_SLUGS = Object.keys(BEST_OF_PAGES);
+/** Best-of pages that still serve (others permanently redirect; see consolidated-page-redirects.json). */
+export const BEST_OF_SLUGS = Object.keys(BEST_OF_PAGES).filter(
+  (slug) => consolidatedPath(BEST_OF_PAGES[slug].path) === BEST_OF_PAGES[slug].path
+);
 
 export function getBestOfPage(slug: string): BestOfPageConfig | undefined {
   return BEST_OF_PAGES[slug];
