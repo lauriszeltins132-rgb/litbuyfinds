@@ -37,7 +37,7 @@ const BENEFITS = [
 export default function TelegramSeoLayout({ config }: TelegramSeoLayoutProps) {
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Telegram", href: "/telegram" },
+    { label: "Telegram", href: "/telegram-litbuy" },
     { label: config.h1 },
   ];
 

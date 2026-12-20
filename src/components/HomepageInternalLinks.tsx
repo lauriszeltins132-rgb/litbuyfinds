@@ -60,14 +60,9 @@ const SECTIONS = [
   {
     title: "Community & coupons",
     links: [
-      { href: "/litbuy-discord", label: "LitBuy Discord" },
+      { href: "/discord-litbuy", label: "LitBuy Discord" },
       { href: "/telegram-litbuy", label: "LitBuy Telegram" },
-      { href: "/telegram", label: "Telegram agents hub" },
       { href: "/telegram-usfans", label: "USFans Telegram" },
-      { href: "/telegram-oopbuy", label: "OopBuy Telegram" },
-      { href: "/telegram-kakobuy", label: "Kakobuy Telegram" },
-      { href: "/telegram-hipobuy", label: "HipoBuy Telegram" },
-      { href: "/telegram-gtbuy", label: "GTBuy Telegram" },
       { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
     ],

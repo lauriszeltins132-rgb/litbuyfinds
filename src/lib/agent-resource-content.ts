@@ -10,6 +10,7 @@ import {
   SPREADSHEET_CLUSTER_LINKS,
 } from "./seo-internal-links";
 import type { AgentResourceDefinition } from "./agent-resource-agents";
+import { consolidatedPath } from "./consolidated-links";
 import type { DiscoveryPageActionLink } from "@/components/discovery/DiscoveryPageShell";
 import type { ContentFreshnessVariant } from "./freshness-dates";
 
@@ -29,11 +30,11 @@ function agentReviewPath(agent: AgentResourceDefinition): string {
 }
 
 function agentTelegramPath(agent: AgentResourceDefinition): string {
-  return `/telegram-${agent.slug}`;
+  return consolidatedPath(`/telegram-${agent.slug}`);
 }
 
 function agentDiscordPath(agent: AgentResourceDefinition): string {
-  return `/discord-${agent.slug}`;
+  return consolidatedPath(`/discord-${agent.slug}`);
 }
 
 function resourceLinks(agent: AgentResourceDefinition) {
@@ -74,7 +75,7 @@ export function buildAgentTelegramSections(
         { href: agentFindsPath(agent), label: `Browse ${name} finds` },
         { href: agentSpreadsheetPath(agent), label: `${name} spreadsheet` },
         { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-        { href: "/telegram", label: "Telegram finds hub" },
+        { href: "/telegram-litbuy", label: "Telegram finds hub" },
       ],
     },
     {
@@ -112,7 +113,7 @@ export function buildAgentTelegramSections(
         { href: "/litbuy-qc", label: "QC database" },
         { href: "/collections/best-qc-approved-finds", label: "QC Finds" },
         { href: "/guides/how-to-check-qc-photos", label: "How to read QC photos" },
-        { href: "/qc-finds-telegram", label: "QC finds on Telegram" },
+        { href: "/telegram-litbuy", label: "QC finds on Telegram" },
       ],
     },
     {
@@ -124,7 +125,7 @@ export function buildAgentTelegramSections(
       links: [
         { href: agentSpreadsheetPath(agent), label: `${name} spreadsheet` },
         { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-        { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram guide" },
+        { href: "/telegram-litbuy", label: "Spreadsheet Telegram guide" },
       ],
     },
     {
@@ -160,7 +161,7 @@ export function buildAgentTelegramSections(
       ],
       links: [
         { href: agentDiscordPath(agent), label: `${name} Discord guide` },
-        { href: "/telegram", label: "All Telegram agent guides" },
+        { href: "/telegram-litbuy", label: "All Telegram agent guides" },
         { href: "/how-to-buy", label: "How to buy" },
       ],
     },
@@ -200,7 +201,7 @@ export function buildAgentDiscordSections(
       links: [
         { href: agentTelegramPath(agent), label: `${name} Telegram guide` },
         { href: agentSpreadsheetPath(agent), label: `${name} spreadsheet` },
-        { href: "/litbuy-discord", label: "LitBuy Discord hub" },
+        { href: "/discord-litbuy", label: "LitBuy Discord hub" },
       ],
     },
     {
@@ -484,7 +485,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
           { href: agentReviewPath(agent), label: `${name} review` },
           ...(isBoonBuy
             ? [{ href: "/boonbuy-coupon-code", label: "BoonBuy coupons" }]
-            : [{ href: "/spreadsheet-telegram", label: "Spreadsheet Telegram guide" }]),
+            : [{ href: "/telegram-litbuy", label: "LitBuy Telegram" }]),
         ],
       },
     ],
@@ -682,7 +683,7 @@ export function buildBoonbuySpreadsheetSupportPages() {
         { href: "/boonbuy-spreadsheet-2026", label: "BoonBuy spreadsheet 2026" },
         { href: "/boonbuy-finds", label: "BoonBuy finds" },
         { href: "/boonbuy-coupon-code", label: "BoonBuy coupons" },
-        { href: "/discord-boonbuy", label: "BoonBuy Discord" },
+        { href: "/discord-litbuy", label: "LitBuy Discord" },
         { href: "/boonbuy-review", label: "BoonBuy review" },
       ],
       faqs: [

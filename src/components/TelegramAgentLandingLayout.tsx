@@ -17,7 +17,7 @@ export default function TelegramAgentLandingLayout({
 }: TelegramAgentLandingLayoutProps) {
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Telegram", href: "/telegram" },
+    { label: "Telegram", href: "/telegram-litbuy" },
     { label: config.h1 },
   ];
 

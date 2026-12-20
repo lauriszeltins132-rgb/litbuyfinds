@@ -111,7 +111,7 @@ export default function HomepageSeoContent() {
                 Finds hub
               </Link>
               <Link
-                href="/litbuy-discord"
+                href="/discord-litbuy"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 LitBuy Discord

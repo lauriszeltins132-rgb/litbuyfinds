@@ -109,7 +109,7 @@ export const ADVERTISE_SECTIONS = [
       "LitBuy Finds (this website) stays focused on searchable product pages. Telegram is the live community layer where sponsored Telegram posts and collaborations appear.",
     ],
     links: [
-      { href: "/telegram", label: "About RN Finds Telegram" },
+      { href: "/telegram-litbuy", label: "About RN Finds Telegram" },
       { href: "/rn-finds", label: "RN Finds community" },
     ],
   },

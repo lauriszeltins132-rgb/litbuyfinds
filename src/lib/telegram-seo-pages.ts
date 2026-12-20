@@ -40,23 +40,15 @@ export const TELEGRAM_SUPPORTED_AGENTS = [
 const AGENT_LIST_TEXT = TELEGRAM_SUPPORTED_AGENTS.join(", ");
 
 const HUB_LINKS = [
-  { href: "/telegram", label: "Telegram finds hub" },
+  { href: "/telegram-litbuy", label: "Telegram finds hub" },
   { href: "/rn-finds", label: "RN Finds community" },
-  { href: "/agent-finds-telegram", label: "Agent finds Telegram" },
-  { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram" },
-  { href: "/qc-finds-telegram", label: "QC finds Telegram" },
 ];
 
 // Merged pages (consolidated-page-redirects.json) are dropped or pointed at their target.
 const AGENT_TELEGRAM_LINKS = consolidateLinks([
   { href: "/telegram-litbuy", label: "LitBuy Telegram" },
-  { href: "/telegram-oopbuy", label: "OopBuy Telegram" },
-  { href: "/telegram-kakobuy", label: "Kakobuy Telegram" },
-  { href: "/telegram-hipobuy", label: "HipoBuy Telegram" },
   { href: "/telegram-usfans", label: "USFans Telegram" },
-  { href: "/telegram-gtbuy", label: "GTBuy Telegram" },
   { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
-  { href: "/telegram-mulebuy", label: "MuleBuy Telegram" },
   { href: "/acbuy-telegram", label: "ACBuy Telegram" },
 ]);
 
@@ -113,7 +105,7 @@ function agentSections(
       ],
       links: [
         { href: findsPath, label: `Browse ${agentName} finds on site` },
-        { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram guide" },
+        { href: "/telegram-litbuy", label: "Spreadsheet Telegram guide" },
       ],
     },
     {
@@ -123,7 +115,7 @@ function agentSections(
         `Use ${agentName} QC photo finds as reference — not a guarantee — then open the product on your agent to confirm the live listing before you pay.`,
       ],
       links: [
-        { href: "/qc-finds-telegram", label: "QC finds Telegram" },
+        { href: "/telegram-litbuy", label: "QC finds Telegram" },
         { href: "/guides/how-to-check-qc-photos", label: "How to read QC photos" },
       ],
     },
@@ -134,8 +126,7 @@ function agentSections(
         `Whether you care about streetwear finds, clothing finds, or shoe finds, the channel mixes spreadsheet rows with short commentary so you know why a link is worth opening.`,
       ],
       links: [
-        { href: "/sneaker-finds-telegram", label: "Sneaker finds Telegram" },
-        { href: "/fashion-finds-telegram", label: "Fashion finds Telegram" },
+        { href: "/telegram-litbuy", label: "Sneaker finds Telegram" },
       ],
     },
     {
@@ -145,8 +136,7 @@ function agentSections(
         `That makes RN Finds useful if you want daily finds Telegram updates without joining separate single-agent channels for every platform.`,
       ],
       links: [
-        { href: "/agent-finds-telegram", label: "Best shopping agent Telegram" },
-        { href: "/telegram", label: "All Telegram guides" },
+        { href: "/telegram-litbuy", label: "Best shopping agent Telegram" },
       ],
     },
   ];
@@ -232,7 +222,7 @@ const HUB_PAGE: TelegramSeoPageConfig = {
       ],
       links: [
         { href: "/rn-finds", label: "About RN Finds" },
-        { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram" },
+        { href: "/telegram-litbuy", label: "Spreadsheet Telegram" },
         { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
       ],
     },
@@ -304,8 +294,7 @@ const RN_FINDS_PAGE: TelegramSeoPageConfig = {
         "Treat the channel as a discovery accelerator — not a replacement for reading listing details on your agent checkout page.",
       ],
       links: [
-        { href: "/sneaker-finds-telegram", label: "Sneaker finds" },
-        { href: "/fashion-finds-telegram", label: "Fashion finds" },
+        { href: "/telegram-litbuy", label: "Sneaker finds" },
       ],
     },
     {
@@ -315,7 +304,7 @@ const RN_FINDS_PAGE: TelegramSeoPageConfig = {
         "We built RN Finds SEO pages separately so Google can surface Telegram-related searches without turning the homepage into a community landing page.",
       ],
       links: [
-        { href: "/telegram", label: "Telegram hub" },
+        { href: "/telegram-litbuy", label: "Telegram hub" },
         { href: "/litbuy-finds", label: "LitBuy finds catalog" },
       ],
     },
@@ -323,9 +312,9 @@ const RN_FINDS_PAGE: TelegramSeoPageConfig = {
   faqs: baseFaqs(),
   relatedLinks: [
     { href: SOCIAL_LINKS.telegram, label: "Join on Telegram" },
-    { href: "/telegram", label: "Telegram guides hub" },
+    { href: "/telegram-litbuy", label: "Telegram guides hub" },
     ...AGENT_TELEGRAM_LINKS,
-    { href: "/agent-finds-telegram", label: "Agent finds Telegram" },
+    { href: "/telegram-litbuy", label: "Agent finds Telegram" },
   ],
 };
 
@@ -362,8 +351,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
           "That social proof is especially valuable for sneaker finds and fashion finds where small batch differences matter.",
         ],
         links: [
-          { href: "/spreadsheet-telegram", label: "Spreadsheet Telegram" },
-          { href: "/qc-finds-telegram", label: "QC finds Telegram" },
+          { href: "/telegram-litbuy", label: "Spreadsheet Telegram" },
         ],
       },
       {
@@ -386,7 +374,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: `Join ${TELEGRAM_MEMBER_LABEL}` },
       ...AGENT_TELEGRAM_LINKS,
-      { href: "/telegram", label: "Telegram hub" },
+      { href: "/telegram-litbuy", label: "Telegram hub" },
     ],
   },
   "spreadsheet-telegram": {
@@ -437,8 +425,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
           "Sneaker spreadsheet rows and fashion spreadsheet rows tend to get the most engagement — Jordans, Dunks, puffers, hoodies, and crossbody bags. RN Finds mixes categories so the feed stays useful even if you are not a sneakerhead.",
         ],
         links: [
-          { href: "/sneaker-finds-telegram", label: "Sneaker finds" },
-          { href: "/fashion-finds-telegram", label: "Fashion finds" },
+          { href: "/telegram-litbuy", label: "Sneaker finds" },
         ],
       },
     ],
@@ -446,8 +433,6 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: "Join for spreadsheet updates" },
       { href: "/telegram-litbuy", label: "LitBuy spreadsheet Telegram" },
-      { href: "/telegram-mulebuy", label: "MuleBuy spreadsheet Telegram" },
-      { href: "/telegram", label: "Telegram hub" },
     ],
   },
   "qc-finds-telegram": {
@@ -505,7 +490,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: "Join for QC updates" },
       { href: "/litbuy-qc", label: "LitBuy QC guide" },
-      { href: "/telegram", label: "Telegram hub" },
+      { href: "/telegram-litbuy", label: "Telegram hub" },
     ],
   },
   "sneaker-finds-telegram": {
@@ -562,7 +547,6 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: "Join for sneaker drops" },
       { href: "/telegram-litbuy", label: "LitBuy sneaker Telegram" },
-      { href: "/telegram", label: "Telegram hub" },
     ],
   },
   "fashion-finds-telegram": {
@@ -619,7 +603,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
     relatedLinks: [
       { href: SOCIAL_LINKS.telegram, label: "Join for fashion drops" },
       { href: "/top-streetwear-finds", label: "Streetwear catalog" },
-      { href: "/telegram", label: "Telegram hub" },
+      { href: "/telegram-litbuy", label: "Telegram hub" },
     ],
   },
 };

@@ -104,7 +104,7 @@ export default function LitbuyCouponsPage() {
 
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Community coupon and shipping updates are also posted in the{" "}
-              <Link href="/litbuy-discord" className="font-semibold text-accent hover:underline">
+              <Link href="/discord-litbuy" className="font-semibold text-accent hover:underline">
                 LitBuy Discord
               </Link>
               .
@@ -396,7 +396,7 @@ export default function LitbuyCouponsPage() {
               the last check date is shown above. Rows we couldn&apos;t confirm are
               marked &quot;Check at checkout&quot;. For community shipping and coupon
               chatter, check the{" "}
-              <Link href="/litbuy-discord" className="font-semibold text-accent hover:underline">
+              <Link href="/discord-litbuy" className="font-semibold text-accent hover:underline">
                 LitBuy Discord
               </Link>{" "}
               page as well.
@@ -688,7 +688,7 @@ export default function LitbuyCouponsPage() {
               ) : null}
               <li>
                 <strong className="text-foreground">Still missing?</strong> Tell us in the{" "}
-                <Link href="/litbuy-discord" className="font-semibold text-accent hover:underline">
+                <Link href="/discord-litbuy" className="font-semibold text-accent hover:underline">
                   LitBuy Discord
                 </Link>
                 , and we&apos;ll re-check the offer on a new account before changing this page.
@@ -737,15 +737,7 @@ export default function LitbuyCouponsPage() {
               registration offer, not four separate discounts. LitBuy Finds does
               not have a different influencer code. The verified invite code is{" "}
               {LITBUY_INVITE_CODE}, and it is attached when you register at{" "}
-              {LITBUY_COUPON_SIGNUP_URL}. For how that code is applied at signup,
-              see the{" "}
-              <Link
-                href="/litbuy-invite-code"
-                className="font-semibold text-accent hover:underline"
-              >
-                current LitBuy invite code
-              </Link>
-              .
+              {LITBUY_COUPON_SIGNUP_URL}.
             </p>
           </section>
 

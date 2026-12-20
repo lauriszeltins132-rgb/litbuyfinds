@@ -178,11 +178,6 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/telegram" className="text-foreground/75 transition hover:text-accent">
-                  All Telegram guides
-                </Link>
-              </li>
-              <li>
                 <Link href="/advertise" className="text-foreground/75 transition hover:text-accent">
                   Advertise
                 </Link>

@@ -42,7 +42,7 @@ const FEATURED_GUIDE_PATHS = [
   "/best-clothing-finds",
   "/best-designer-finds",
   "/sneaker-finds",
-  "/litbuy-discord",
+  "/discord-litbuy",
   "/guides/how-to-buy-from-weidian",
   "/guides/how-to-find-good-reps",
   "/guides/how-to-check-qc-photos",

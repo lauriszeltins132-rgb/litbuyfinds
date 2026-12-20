@@ -17,7 +17,7 @@ export default function DiscordAgentLandingLayout({
 }: DiscordAgentLandingLayoutProps) {
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Discord", href: "/litbuy-discord" },
+    { label: "Discord", href: "/discord-litbuy" },
     { label: config.h1 },
   ];
 

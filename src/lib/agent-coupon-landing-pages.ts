@@ -214,7 +214,7 @@ const LITBUY_COUPON_SECTIONS: StaticPageSection[] = [
     links: [
       { href: LITBUY_COUPONS_PATH, label: "Canonical LitBuy coupons" },
       { href: "/how-to-save-on-shipping", label: "Save on shipping guide" },
-      { href: "/litbuy-shipping-coupon", label: "Shipping coupon guide" },
+      { href: "/litbuy-coupons", label: "Shipping coupon guide" },
     ],
   },
   {
@@ -292,7 +292,7 @@ const BOONBUY_COUPON_SECTIONS: StaticPageSection[] = [
       { href: "/boonbuy-finds", label: "BoonBuy finds catalog" },
       { href: "/boonbuy-spreadsheet", label: "BoonBuy spreadsheet" },
       { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
-      { href: "/discord-boonbuy", label: "BoonBuy Discord" },
+      { href: "/discord-litbuy", label: "LitBuy Discord" },
       { href: "/boonbuy-review", label: "BoonBuy review" },
     ],
   },
@@ -456,7 +456,7 @@ function buildPageConfig(
               { href: "/boonbuy-coupons", label: "BoonBuy coupons hub" },
               { href: "/boonbuy-spreadsheet", label: "BoonBuy spreadsheet" },
               { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
-              { href: "/discord-boonbuy", label: "BoonBuy Discord" },
+              { href: "/discord-litbuy", label: "LitBuy Discord" },
             ]
           : [
               { href: `/telegram-${agent.slug}`, label: `${agent.name} Telegram` },

@@ -755,7 +755,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
           "Join LitBuy Discord for QC threads and find alerts. Coupon offers change seasonally — verify registration promos on each agent's site before paying.",
         ],
         links: [
-          { href: "/litbuy-discord", label: "LitBuy Discord" },
+          { href: "/discord-litbuy", label: "LitBuy Discord" },
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
         ],
       },
@@ -815,7 +815,7 @@ export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/best-shopping-agent", label: "Agent guide" },
-          { href: "/telegram-hipobuy", label: "HipoBuy Telegram" },
+          { href: "/telegram-litbuy", label: "LitBuy Telegram" },
         ],
       },
     ],

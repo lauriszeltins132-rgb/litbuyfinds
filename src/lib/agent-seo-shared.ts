@@ -96,8 +96,8 @@ export function getSeoAgentBySlug(slug: string): SeoAgentDefinition | undefined 
 
 export function getAgentPlatformPaths(agent: SeoAgentDefinition) {
   return {
-    telegram: `/telegram-${agent.slug}`,
-    discord: `/discord-${agent.slug}`,
+    telegram: consolidatedPath(`/telegram-${agent.slug}`),
+    discord: consolidatedPath(`/discord-${agent.slug}`),
     spreadsheet: `/${agent.slug}-spreadsheet`,
     review: `/${agent.slug}-review`,
     coupons: consolidatedPath(`/${agent.slug}-coupons`),
@@ -116,7 +116,7 @@ export function buildTelegramFooterLinks(currentSlug: string) {
     { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
     { href: "/litbuy-qc", label: "QC database" },
     ...SEO_AGENTS.filter((entry) => entry.slug !== currentSlug).map((entry) => ({
-      href: `/telegram-${entry.slug}`,
+      href: consolidatedPath(`/telegram-${entry.slug}`),
       label: `${entry.name} Telegram`,
     })),
   ];
@@ -131,8 +131,8 @@ export function buildTelegramFooterLinks(currentSlug: string) {
     );
   }
 
-  links.push({ href: "/telegram", label: "Telegram finds hub" });
-  return links;
+  links.push({ href: "/telegram-litbuy", label: "Telegram finds hub" });
+  return consolidateLinks(links, paths?.telegram);
 }
 
 export function buildDiscordFooterLinks(currentSlug: string) {
@@ -146,7 +146,7 @@ export function buildDiscordFooterLinks(currentSlug: string) {
     { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
     { href: "/litbuy-qc", label: "QC database" },
     ...SEO_AGENTS.filter((entry) => entry.slug !== currentSlug).map((entry) => ({
-      href: `/discord-${entry.slug}`,
+      href: consolidatedPath(`/discord-${entry.slug}`),
       label: `${entry.name} Discord`,
     })),
   ];
@@ -161,7 +161,7 @@ export function buildDiscordFooterLinks(currentSlug: string) {
     );
   }
 
-  return links;
+  return consolidateLinks(links, paths?.discord);
 }
 
 export function buildCouponFooterLinks(

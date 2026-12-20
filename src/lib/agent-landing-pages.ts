@@ -21,12 +21,8 @@ const AGENT_LINKS = [
   { href: "/hipobuy-spreadsheet", label: "HipoBuy spreadsheet" },
   { href: "/kakobuy-spreadsheet", label: "Kakobuy spreadsheet" },
   { href: "/telegram-usfans", label: "USFans Telegram" },
-  { href: "/telegram-oopbuy", label: "OopBuy Telegram" },
-  { href: "/telegram-gtbuy", label: "GTBuy Telegram" },
+  { href: "/telegram-litbuy", label: "LitBuy Telegram" },
   { href: "/telegram-boonbuy", label: "BoonBuy Telegram" },
-  { href: "/telegram-hipobuy", label: "HipoBuy Telegram" },
-  { href: "/telegram-kakobuy", label: "Kakobuy Telegram" },
-  { href: "/telegram", label: "Telegram agents hub" },
 ];
 
 function featuredProducts(limit = 72) {

@@ -209,7 +209,7 @@ export default function AdvertisePageLayout() {
             <ul className="mt-4 flex flex-wrap gap-2">
               <li>
                 <Link
-                  href="/telegram"
+                  href="/telegram-litbuy"
                   className="rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground/80 hover:border-accent/40 hover:text-accent"
                 >
                   RN Finds Telegram hub

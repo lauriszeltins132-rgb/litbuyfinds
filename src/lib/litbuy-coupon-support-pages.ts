@@ -37,10 +37,9 @@ const COUPON_PARENT = {
 
 const SUPPORT_RELATED = [
   { href: LITBUY_COUPONS_PATH, label: "LitBuy coupons hub" },
-  { href: "/litbuy-invite-code", label: "LitBuy invite code" },
+  { href: "/litbuy-coupons", label: "LitBuy invite code" },
   { href: "/telegram-litbuy", label: "LitBuy Telegram" },
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-  { href: "/litbuy-shipping-coupon", label: "Shipping coupon guide" },
   { href: "/how-to-save-on-shipping", label: "Save on shipping" },
   { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
 ] as const;
@@ -83,7 +82,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "Full LitBuy coupons table" },
-          { href: "/litbuy-coupons-2026", label: "LitBuy coupons 2026" },
+          { href: "/litbuy-coupons", label: "LitBuy coupons 2026" },
         ],
       },
       {
@@ -115,7 +114,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
           "Lists of dozens of LitBuy free coupons pasted without a registration path are usually outdated. LitBuy Finds only highlights offers we can re-check against registration and checkout behavior. If a code does not change your live total, treat it as inactive and return to the verified hub.",
         ],
         links: [
-          { href: "/litbuy-coupon-code-reddit", label: "Reddit-style coupon questions" },
+          { href: "/litbuy-coupons", label: "Reddit-style coupon questions" },
           { href: "/is-litbuy-safe", label: "Is LitBuy safe" },
         ],
       },
@@ -172,7 +171,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "LitBuy coupons hub" },
-          { href: "/litbuy-shipping-coupon", label: "Shipping coupon overview" },
+          { href: "/litbuy-coupons", label: "Shipping coupon overview" },
         ],
       },
       {
@@ -271,7 +270,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "Main LitBuy coupons page" },
-          { href: "/litbuy-coupon-codes", label: "Coupon codes guide" },
+          { href: "/litbuy-coupons", label: "Coupon codes guide" },
         ],
       },
       {
@@ -281,8 +280,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
           "Seasonal LitBuy promos may appear inside the LitBuy app in addition to the registration bundle. Treat in-app flash codes as temporary; the registration path remains the durable starting point for new buyers.",
         ],
         links: [
-          { href: "/litbuy-free-shipping-coupons", label: "Free shipping coupons" },
-          { href: "/best-litbuy-coupons", label: "Best LitBuy coupons" },
+          { href: "/litbuy-coupons", label: "Free shipping coupons" },
         ],
       },
       {
@@ -349,7 +347,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "Verified LitBuy coupons hub" },
-          { href: "/litbuy-coupon-codes", label: "How to apply codes" },
+          { href: "/litbuy-coupons", label: "How to apply codes" },
         ],
       },
       {
@@ -373,7 +371,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "Official coupons resource on LitBuy Finds" },
-          { href: "/litbuy-coupons-2026", label: "2026 coupon update" },
+          { href: "/litbuy-coupons", label: "2026 coupon update" },
         ],
       },
       {
@@ -441,7 +439,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "LitBuy coupons hub" },
-          { href: "/litbuy-coupon-code", label: "LitBuy coupon code" },
+          { href: "/litbuy-coupons", label: "LitBuy coupon code" },
         ],
       },
       {
@@ -452,7 +450,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/litbuy-coupons-2026", label: "LitBuy coupons 2026" },
+          { href: "/litbuy-coupons", label: "LitBuy coupons 2026" },
         ],
       },
       {
@@ -463,8 +461,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: LITBUY_COUPONS_PATH, label: "All LitBuy coupons" },
-          { href: "/litbuy-coupon-codes", label: "How to apply coupon codes" },
-          { href: "/litbuy-shipping-coupon", label: "Shipping coupon guide" },
+          { href: "/litbuy-coupons", label: "How to apply coupon codes" },
         ],
       },
       {
@@ -510,11 +507,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
     ],
     relatedLinks: [
       { href: LITBUY_COUPONS_PATH, label: "LitBuy coupons hub" },
-      { href: "/best-litbuy-coupons", label: "Best LitBuy coupons" },
-      { href: "/litbuy-coupon-code", label: "LitBuy coupon code" },
-      { href: "/litbuy-coupon-codes", label: "Coupon codes guide" },
-      { href: "/litbuy-coupons-2026", label: "LitBuy coupons 2026" },
-      { href: "/litbuy-shipping-coupon", label: "Shipping coupon" },
+      { href: "/litbuy-coupons", label: "Best LitBuy coupons" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/telegram-litbuy", label: "LitBuy Telegram" },
     ],

@@ -274,7 +274,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
-          { href: "/litbuy-shipping-coupon", label: "Shipping coupons" },
+          { href: "/litbuy-coupons", label: "Shipping coupons" },
         ],
       },
       {
@@ -661,7 +661,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Choose shipping lines appropriate for your country and risk tolerance. Declared values and customs fees are your responsibility as the recipient. LitBuy Finds does not provide customs advice.",
         ],
         links: [
-          { href: "/litbuy-shipping-coupon", label: "Shipping coupons" },
+          { href: "/litbuy-coupons", label: "Shipping coupons" },
           { href: "/guides/how-shipping-works-with-agents", label: "How shipping works" },
         ],
       },
@@ -1146,7 +1146,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Express lines are faster but expensive. Economy or postal-style lines cost less but take longer. Match the line to your budget and how quickly you need delivery — check LitBuy's line calculator for your country.",
         ],
         links: [
-          { href: "/litbuy-shipping-coupon", label: "Shipping coupons" },
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
         ],
       },

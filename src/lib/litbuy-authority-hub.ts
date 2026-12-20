@@ -27,7 +27,6 @@ export const LITBUY_AUTHORITY_LINKS = [
   { href: "/is-litbuy-safe", label: "Is LitBuy safe" },
   { href: "/litbuy-coupons", label: "LitBuy coupons" },
   { href: "/telegram-litbuy", label: "LitBuy Telegram" },
-  { href: "/litbuy-discord", label: "LitBuy Discord" },
   { href: "/discord-litbuy", label: "Join Discord" },
 ] as const;
 

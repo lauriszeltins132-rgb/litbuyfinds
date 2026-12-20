@@ -169,5 +169,5 @@ export const FINDS_HUB_CATEGORY_LINKS = [
   { href: "/litbuy-qc", label: "QC photos" },
   { href: "/litbuy-spreadsheet", label: "Spreadsheet" },
   { href: "/litbuy-coupons", label: "LitBuy coupons" },
-  { href: "/litbuy-discord", label: "Discord" },
+  { href: "/discord-litbuy", label: "Discord" },
 ] as const;
