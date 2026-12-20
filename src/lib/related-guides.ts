@@ -1,5 +1,6 @@
 import { extractBrand } from "./brands";
 import { getGuide, getAllGuides } from "./guides";
+import { consolidatedPath } from "./consolidated-links";
 import type { Product } from "./types";
 
 const CATEGORY_GUIDES: Record<string, string[]> = {
@@ -47,7 +48,7 @@ function resolveGuideSlugs(slugs: string[]): { href: string; label: string }[] {
   for (const slug of slugs) {
     if (seen.has(slug)) continue;
     const guide = getGuide(slug);
-    if (!guide) continue;
+    if (!guide || consolidatedPath(guide.path) !== guide.path) continue; // missing, or now redirects
     seen.add(slug);
     links.push({ href: guide.path, label: guide.title });
   }
