@@ -318,7 +318,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
 
   "how-to-buy": {
     path: "/how-to-buy",
-    title: "How to Buy on LitBuy",
+    title: "How to Buy From LitBuy: Order, QC & Shipping Steps",
     metaDescription:
       "Step-by-step guide to buying finds through LitBuy — register, add to cart, QC checks, shipping, and customs tips for new users.",
     badge: "Buying guide",

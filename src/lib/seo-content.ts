@@ -435,7 +435,7 @@ const CATEGORY_FAQS: Record<string, { question: string; answer: string }[]> = {
 
 const BRAND_CATEGORY_LINES: Record<string, string> = {
   nike: "sneakers, hoodies, tech fleece and jackets",
-  jordan: "sneakers, retros and QC-approved pairs",
+  jordan: "sneakers and retros",
   adidas: "Campus, Samba, sneakers and streetwear",
   moncler: "jackets, vests and outerwear",
   stussy: "hoodies, tees and streetwear",

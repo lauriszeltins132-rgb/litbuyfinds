@@ -301,11 +301,11 @@ export const TOP_LISTS: Record<string, SeoListConfig> = {
   "best-qc-approved-finds": {
     slug: "best-qc-approved-finds",
     path: "/best-qc-approved-finds",
-    title: "Best QC Approved Finds",
+    title: "Best QC Finds",
     metaDescription:
-      "QC-approved LitBuy finds with Telegram QC references — sneakers, fashion, and accessories with photo checks.",
-    badge: "QC approved",
-    h1: "Best QC approved finds",
+      "LitBuy finds with Telegram QC photo references — sneakers, fashion, and accessories with photo checks.",
+    badge: "QC photos",
+    h1: "Best QC finds",
     intro:
       "Listings with QC photo links attached. Use these references to compare batches, then request warehouse QC on your order before shipping.",
     getProducts: () =>

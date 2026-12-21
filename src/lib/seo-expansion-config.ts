@@ -1304,9 +1304,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     slug: "latest-finds",
     type: "freshness",
     freshnessDisplay: "latestFinds",
-    title: "Latest LitBuy Finds | 2026 Spreadsheet Products & QC Photos",
+    title: "Latest LitBuy Finds | Newest Products From the Spreadsheet",
     description:
-      "Latest LitBuy finds updated weekly — new rep sneakers, clothing, streetwear, and QC-linked products from the LitBuy spreadsheet catalog with agent buy buttons.",
+      "Latest LitBuy finds from each catalog sync — new rep sneakers, clothing, streetwear, and QC-linked products from the LitBuy spreadsheet catalog with agent buy buttons.",
     h1: "Latest LitBuy finds",
     intro:
       `Latest LitBuy finds are the newest rows in the LitBuy Finds product database — ${FINDS_STATS.totalFindsLabel} LitBuy finds (${FINDS_STATS.qcFindsLabel} with QC photos) updated from the LitBuy Spreadsheet. Browse new LitBuy rep finds with photos, prices, QC references, and trusted agent links after each sync.`,
@@ -1376,7 +1376,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/litbuy-qc", label: "QC product database" },
           { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved collection" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds collection" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC photos" },
         ],
       },
@@ -1497,7 +1497,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       {
         question: "How do I find Nike batches with QC?",
         answer:
-          "Filter Nike finds with QC badges on product pages, or browse the QC-approved collection for reference photos.",
+          "Filter Nike finds with QC badges on product pages, or browse the QC finds collection for reference photos.",
       },
       {
         question: "Are Nike finds the same as spreadsheet rows?",

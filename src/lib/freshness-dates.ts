@@ -92,14 +92,13 @@ export function getFreshnessSchemaDates(
   display?: FreshnessDisplayKind,
   now = new Date()
 ): FreshnessSchemaDates | undefined {
+  // Latest finds only change when the catalog syncs, so they carry the sync date, not today's.
+  if (display === "latestFinds") return getCatalogFreshnessSchemaDates();
   if (display === "dailyFinds" || frequency === "daily") {
     return getDailyFreshnessSchemaDates(now);
   }
   if (display === "weeklyFinds" || frequency === "weekly") {
     return getWeeklyFreshnessSchemaDates(now);
-  }
-  if (display === "latestFinds") {
-    return getDailyFreshnessSchemaDates(now);
   }
   if (frequency === "monthly") {
     return getCatalogFreshnessSchemaDates();
@@ -116,8 +115,6 @@ export function resolveFreshnessH1(
       return getDailyFindsTitle(now);
     case "weeklyFinds":
       return getWeeklyFindsTitle(now);
-    case "latestFinds":
-      return `Latest LitBuy Finds — ${formatFreshnessDate(now)}`;
     default:
       return entry.h1;
   }
@@ -132,8 +129,6 @@ export function resolveFreshnessPageTitle(
       return `${getDailyFindsTitle(now)} | LitBuy Finds`;
     case "weeklyFinds":
       return `${getWeeklyFindsTitle(now)} | LitBuy Finds`;
-    case "latestFinds":
-      return `LitBuy Finds — Latest Rep Products | ${formatFreshnessDate(now)}`;
     default:
       return entry.title;
   }
@@ -148,8 +143,6 @@ export function resolveFreshnessDescription(
       return `Daily finds for ${formatFreshnessDate(now)} — trending sneakers, jackets, and streetwear with QC photos and agent links on LitBuy Finds.`;
     case "weeklyFinds":
       return `Weekly finds for the week of ${formatContentDate(getUtcWeekStart(now).toISOString())} — trending rep picks updated weekly on LitBuy Finds.`;
-    case "latestFinds":
-      return `Latest LitBuy finds updated ${formatFreshnessDate(now)} — new rep sneakers, clothing, QC photos, spreadsheet drops, and agent links on LitBuy Finds.`;
     default:
       return entry.description;
   }

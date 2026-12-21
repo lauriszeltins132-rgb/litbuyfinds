@@ -104,7 +104,7 @@ export default function BrandsPage() {
               href="/collections/best-qc-approved-finds"
               className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
             >
-              QC-approved finds
+              QC finds
             </Link>
             <Link
               href="/guides/beginner-guide-to-litbuy"

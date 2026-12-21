@@ -60,7 +60,7 @@ export const QC_GUIDES: Record<string, GuidePage> = {
   }),
 
   "how-to-check-qc-photos": buildGuide("how-to-check-qc-photos", "qc", {
-    title: "How to Check QC Photos",
+    title: "How to Check QC Photos: What to Look For Before Shipping",
     metaDescription:
       "A practical walkthrough for reviewing QC photos — lighting, angles, common flaws, and when to approve, exchange, or ask for more pictures.",
     badge: "QC guide",

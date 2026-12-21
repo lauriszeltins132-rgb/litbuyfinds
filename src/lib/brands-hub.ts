@@ -75,7 +75,7 @@ export const BRANDS_HUB_FAQS = [
   {
     question: "Which brands have QC photos?",
     answer:
-      "Many Nike, Jordan, Moncler, Gucci, and designer bag listings include QC reference links. Open any brand page and filter for products with QC badges, or visit our QC-approved collections for pre-filtered picks.",
+      "Many Nike, Jordan, Moncler, Gucci, and designer bag listings include QC reference links. Open any brand page and filter for products with QC badges, or visit the QC finds collection for pre-filtered picks.",
   },
   {
     question: "How do I buy branded products through LitBuy?",
@@ -178,7 +178,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
     heading: "How to use brand pages",
     paragraphs: [
       "Start with Most Popular Brands if you are unsure where to begin — Nike, Jordan, and Moncler typically lead search volume. Luxury shoppers can jump to Gucci, Louis Vuitton, Dior, or Prada lanes. Streetwear browsers should check Stussy, Corteiz, Supreme, and Bape. Sportswear buyers will find Nike, Adidas, and New Balance sneakers organized with filters for price and category.",
-      "Each brand page shows product cards first: top finds, trending picks, recently added listings, QC-approved products, and budget options under $50. Open any product to see photos, price, and a direct LitBuy checkout link.",
+      "Each brand page shows product cards first: top finds, trending picks, recently added listings, products with QC photos, and budget options under $50. Open any product to see photos, price, and a direct LitBuy checkout link.",
     ],
   },
   {
@@ -205,7 +205,7 @@ export const BRANDS_HUB_SEO_SECTIONS = [
   {
     heading: "Brand pages, collections, and guides",
     paragraphs: [
-      "Beyond individual brand hubs, LitBuy Finds groups related picks into shareable collections — best Nike finds, Moncler jackets under budget, QC-approved sneakers, and seasonal roundups. Collections complement brand pages when you want a curated shortlist instead of scrolling the full catalog.",
+      "Beyond individual brand hubs, LitBuy Finds groups related picks into shareable collections — best Nike finds, Moncler jackets under budget, sneakers with QC photos, and seasonal roundups. Collections complement brand pages when you want a curated shortlist instead of scrolling the full catalog.",
       "New to agent shopping? Read our beginner guide to LitBuy for registration, warehouse QC, shipping lines, and customs basics. Return to the LitBuy Finds homepage for the full catalog, or use this directory when you need a brand-specific filter on the same indexed finds.",
     ],
   },

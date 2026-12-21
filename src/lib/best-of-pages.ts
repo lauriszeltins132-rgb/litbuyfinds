@@ -188,7 +188,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     path: "/best-under-50",
     title: "Best LitBuy Finds Under $50",
     metaDescription:
-      "Discover the best LitBuy finds under $50 including sneakers, hoodies, jackets, bags and QC-approved products.",
+      "Discover the best LitBuy finds under $50 including sneakers, hoodies, jackets, bags and listings with QC photos.",
     badge: "Under $50",
     h1: "Best finds under $50",
     intro:
@@ -363,10 +363,10 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
   "best-qc-items": {
     slug: "best-qc-items",
     path: "/best-qc-items",
-    title: "Best QC Approved LitBuy Finds",
+    title: "Best LitBuy Finds With QC Photos",
     metaDescription:
-      "Best QC-approved LitBuy finds — sneakers, jackets, bags with reference photos and warehouse QC tips.",
-    badge: "QC approved",
+      "Best LitBuy finds with QC photos — sneakers, jackets, bags with reference photos and warehouse QC tips.",
+    badge: "QC photos",
     h1: "Best QC items",
     intro:
       "Products with QC reference links — the safest lane for international shipping when you review photos carefully.",

@@ -283,7 +283,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         heading: "Finding QC-linked products",
         paragraphs: [
-          "Use the Top QC Finds rail on the homepage or browse QC-approved collection pages. Products with QC references are marked on their listing pages.",
+          "Use the Top QC Finds rail on the homepage or browse the QC finds collection. Products with QC references are marked on their listing pages.",
           "Popular sneakers and designer bags tend to have the most community QC threads — search by brand for the best results. Connect QC pages → product pages → Latest Finds → LitBuy Spreadsheet when you want the full discovery path.",
         ],
         links: [
@@ -353,7 +353,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       ...RESOURCE_LINKS.filter((l) => l.href !== "/litbuy-finds"),
     ],
     getProducts: withQc,
-    productSectionTitle: "QC-approved LitBuy finds",
+    productSectionTitle: "LitBuy finds with QC photos",
   },
 
   "litbuy-finds": {
@@ -907,7 +907,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       {
         question: "Are all products QC approved?",
         answer:
-          "Not every listing has QC references, but QC-approved products are marked on their pages.",
+          "Not every listing has QC references, but products with QC references are marked on their pages.",
       },
     ],
     relatedLinks: [

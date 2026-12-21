@@ -15,7 +15,7 @@ const TOP_LIST_LINKS = [
   { href: "/top-rep-sneakers", label: "Top rep sneakers" },
   { href: "/streetwear-spreadsheet", label: "Top streetwear" },
   { href: "/top-designer-bags", label: "Designer bags" },
-  { href: "/best-qc-approved-finds", label: "QC approved" },
+  { href: "/best-qc-approved-finds", label: "QC finds" },
   { href: "/most-popular-finds-now", label: "Popular now" },
   { href: "/top-litbuy-finds-this-month", label: "Top this month" },
 ];

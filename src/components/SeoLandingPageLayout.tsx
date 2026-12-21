@@ -69,7 +69,7 @@ export default function SeoLandingPageLayout({ entry }: SeoLandingPageLayoutProp
     entry.freshnessVariant !== undefined
       ? entry.freshnessVariant
       : entry.freshnessDisplay === "latestFinds"
-        ? "latest-updated"
+        ? "catalog-sync"
         : getUpdateFrequencyFreshnessVariant(entry.updateFrequency);
 
   const breadcrumbItems = [

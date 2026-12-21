@@ -28,7 +28,7 @@ export const COLLECTION_SEO_BODIES: Record<string, string[]> = {
   "best-jackets": [
     "Jackets and outerwear — Moncler, shell layers, puffers, and streetwear coats — are grouped here from the coats-and-jackets category plus premium brand signals. Ideal for seasonal haul planning and Pinterest boards.",
     "Outerwear is high stakes for shipping weight and QC. Compare badge, zipper, and lining photos carefully; rehearsal packing helps avoid overweight parcels.",
-    "Related collections: Best Moncler Finds, Best QC Approved Finds, and the coats-and-jackets category hub.",
+    "Related collections: Best Moncler Finds, Best QC Finds, and the coats-and-jackets category hub.",
   ],
   "best-hoodies": [
     "Hoodies and sweatshirts from Stussy, Corteiz, Nike tech fleece, Supreme, and independent sellers make up most streetwear hauls. This collection filters hoodies from across the catalog with an emphasis on presentation.",

@@ -623,7 +623,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
   "is-litbuy-safe": {
     slug: "is-litbuy-safe",
     path: "/is-litbuy-safe",
-    title: "Is LitBuy Safe? What to Check Before You Pay (2026)",
+    title: "Is LitBuy Safe and Legit? What to Check Before You Pay",
     metaDescription:
       "Is LitBuy safe? It's an active shopping agent, but risk depends on the seller, QC and shipping. What to check before you pay and how to protect your order.",
     badge: "Safety",

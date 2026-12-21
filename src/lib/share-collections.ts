@@ -123,11 +123,11 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     ],
   }),
   "best-qc-approved-finds": wrap("best-qc-approved-finds", {
-    title: "QC Finds 2026: QC-Approved LitBuy Finds with QC Photos",
+    title: "QC Finds: LitBuy Finds with QC Photo References",
     metaDescription:
       "Browse QC finds: LitBuy listings with QC photo references — sneakers, jackets, bags and more. Compare the QC set, then request warehouse QC on your own order.",
     badge: "Collection",
-    h1: "Best QC approved finds",
+    h1: "QC finds with photo references",
     intro:
       "QC finds are LitBuy listings that come with QC photo references — photos other buyers received from the same link. Use them to compare batches and shortlist lower-risk picks, then request warehouse QC of your own item before it ships.",
     getProducts: TOP_LISTS["best-qc-approved-finds"].getProducts,
@@ -198,7 +198,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
   "best-litbuy-finds-2026": wrap("best-litbuy-finds-2026", {
     title: "Best LitBuy Finds 2026 | QC Photos & Spreadsheet Picks",
     metaDescription:
-      "The best LitBuy finds in 2026 — editor picks, QC-approved products, and trending sneakers and fashion from the spreadsheet catalog.",
+      "The best LitBuy finds in 2026 — editor picks, finds with QC photos, and trending sneakers and fashion from the spreadsheet catalog.",
     badge: "Collection",
     h1: "Best LitBuy finds 2026",
     intro:
@@ -385,7 +385,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       { href: "/guides/how-to-check-qc-photos", label: "QC guide" },
     ],
     clusterLinks: [
-      { href: "/collections/best-qc-approved-finds", label: "QC approved" },
+      { href: "/collections/best-qc-approved-finds", label: "QC finds" },
       { href: "/litbuy-sneakers", label: "Sneakers" },
     ],
   }),
