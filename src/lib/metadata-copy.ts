@@ -165,7 +165,7 @@ const PREMIUM_BRAND_SLUGS = new Set([
 export function buildBrandMetaTitle(name: string, slug: string, hasQc = true): string {
   const qc = hasQc ? "QC Photos, " : "";
   if (PREMIUM_BRAND_SLUGS.has(slug)) {
-    return truncateMetaTitle(`${name} Rep Finds | ${qc}Spreadsheet & Agent Links`);
+    return truncateMetaTitle(`${name} Rep Finds on LitBuy | ${qc}Spreadsheet`);
   }
   return truncateMetaTitle(`${name} LitBuy Finds | ${hasQc ? "QC Photos & " : ""}Agent Links`);
 }
