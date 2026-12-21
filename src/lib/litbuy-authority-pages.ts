@@ -61,7 +61,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/how-to-buy", label: "How to buy overview" },
           { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
         ],
       },
@@ -271,6 +270,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         heading: "Step 4 — Ship your haul",
         paragraphs: [
           "Select an international shipping line based on your country, budget, and how fast you need delivery. Pay freight and tracking fees on LitBuy. Customs and import rules are your responsibility as the recipient.",
+          "Items wait in your LitBuy warehouse until you submit a parcel, so you can combine several items into one parcel to save on international shipping. Keep your tracking number handy once it ships.",
         ],
         links: [
           { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
@@ -912,7 +912,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
-          { href: "/how-to-buy", label: "How to buy" },
+          { href: "/how-to-use-litbuy", label: "How to buy" },
         ],
       },
       {
@@ -989,7 +989,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         links: [
           { href: "/litbuy-qc-photos", label: "LitBuy QC photos" },
           { href: "/litbuy-qc", label: "QC authority hub" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {

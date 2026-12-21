@@ -466,7 +466,7 @@ const TOPIC_PAGES: Record<string, TelegramSeoPageConfig> = {
           "LitBuy Finds marks catalog items with QC references when available; Telegram adds real-time discussion around those references.",
         ],
         links: [
-          { href: "/best-qc-approved-finds", label: "QC-approved catalog" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
         ],
       },

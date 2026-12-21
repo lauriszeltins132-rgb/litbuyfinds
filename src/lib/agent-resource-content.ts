@@ -137,7 +137,7 @@ export function buildAgentTelegramSections(
       links: [
         { href: agentReviewPath(agent), label: `${name} review` },
         { href: "/finds", label: "Finds database hub" },
-        { href: "/how-to-buy", label: "How to buy" },
+        { href: "/how-to-use-litbuy", label: "How to buy" },
       ],
     },
     {
@@ -162,7 +162,7 @@ export function buildAgentTelegramSections(
       links: [
         { href: agentDiscordPath(agent), label: `${name} Discord guide` },
         { href: "/telegram-litbuy", label: "All Telegram agent guides" },
-        { href: "/how-to-buy", label: "How to buy" },
+        { href: "/how-to-use-litbuy", label: "How to buy" },
       ],
     },
     ...buildLitBuyCrossSell(agent),
@@ -400,7 +400,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
             ],
         links: [
           { href: "/latest-finds", label: "Latest finds" },
-          { href: "/how-to-buy", label: "How to buy" },
+          { href: "/how-to-use-litbuy", label: "How to buy" },
           { href: agentTelegramPath(agent), label: `${name} Telegram` },
           ...(isBoonBuy
             ? [{ href: "/boonbuy-coupon-code", label: "BoonBuy coupons" }]
@@ -455,7 +455,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
         links: [
           { href: "/litbuy-qc", label: "QC finds database" },
           { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {

@@ -49,7 +49,7 @@ export default function BrandProductRails({
         <DiscoveryRail
           title={`Best QC ${brandName} Finds (${rails.stats.bestQcCount})`}
           subtitle="Listings with QC reference photos"
-          href="/best-qc-approved-finds"
+          href="/collections/best-qc-approved-finds"
           products={rails.bestQcProducts}
         />
       ) : null}

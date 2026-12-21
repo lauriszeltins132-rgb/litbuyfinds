@@ -23,7 +23,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/litbuy-finds", label: "LitBuy finds guide" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {
@@ -90,7 +90,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/litbuy-qc-photos", label: "LitBuy QC photos" },
-          { href: "/how-to-buy", label: "How to buy" },
+          { href: "/how-to-use-litbuy", label: "How to buy" },
         ],
       },
     ],
@@ -142,7 +142,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
     ],
     relatedLinks: [
       { href: "/guides/litbuy-finds", label: "LitBuy finds" },
-      { href: "/best-qc-approved-finds", label: "Best QC finds" },
+      { href: "/collections/best-qc-approved-finds", label: "Best QC finds" },
       ...CORE_LINKS,
     ],
   }),

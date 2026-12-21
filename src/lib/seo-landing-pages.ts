@@ -129,7 +129,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         links: [
           { href: "/litbuy-qc", label: "QC finds database" },
           { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {
@@ -266,7 +266,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-qc-photos", label: "LitBuy QC photos guide" },
-          { href: "/best-qc-approved-finds", label: "QC-approved list" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds list" },
         ],
       },
       {
@@ -401,7 +401,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC database" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
           { href: "/what-are-qc-photos", label: "What are QC photos" },
         ],
       },
@@ -422,7 +422,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-guide", label: "LitBuy guide" },
-          { href: "/how-to-buy", label: "How to buy" },
+          { href: "/how-to-use-litbuy", label: "How to buy" },
           { href: "/litbuy-finds", label: "Best LitBuy finds" },
         ],
       },
@@ -747,7 +747,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
-          { href: "/how-to-buy", label: "How to buy" },
+          { href: "/how-to-use-litbuy", label: "How to buy" },
           { href: "/litbuy-finds", label: "Browse finds" },
         ],
       },
@@ -824,7 +824,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC database" },
-          { href: "/collections/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {
@@ -1263,7 +1263,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingConfig> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-qc-items", label: "Best QC items" },
+      { href: "/litbuy-qc", label: "Best QC items" },
       { href: "/collections/best-qc-approved-finds", label: "QC collection" },
     ],
     getProducts: () => withQc(96),

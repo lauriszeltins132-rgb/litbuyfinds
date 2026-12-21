@@ -91,7 +91,7 @@ function pathFor(slug: string): string {
 const BUYING_LINKS = [
   { href: "/guides/how-to-use-litbuy-finds", label: "How to use LitBuy Finds" },
   { href: "/guides/how-to-check-qc-photos", label: "QC photo guide" },
-  { href: "/how-to-buy", label: "How to buy" },
+  { href: "/how-to-use-litbuy", label: "How to buy" },
 ];
 
 export const SEO_LANDING_CONFIG: Record<string, SeoLandingPageEntry> = {

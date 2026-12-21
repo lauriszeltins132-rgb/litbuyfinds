@@ -22,7 +22,7 @@ const GUIDE_LINKS = [
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
   { href: "/litbuy-qc-photos", label: "LitBuy QC photos" },
   { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
-  { href: "/how-to-buy", label: "How to buy" },
+  { href: "/how-to-use-litbuy", label: "How to buy" },
 ];
 
 const COLLECTION_LINKS = [

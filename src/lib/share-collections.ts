@@ -132,7 +132,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "QC finds are LitBuy listings that come with QC photo references — photos other buyers received from the same link. Use them to compare batches and shortlist lower-risk picks, then request warehouse QC of your own item before it ships.",
     getProducts: TOP_LISTS["best-qc-approved-finds"].getProducts,
     relatedLinks: [
-      { href: "/best-qc-approved-finds", label: "QC list page" },
+      { href: "/collections/best-qc-approved-finds", label: "QC list page" },
       { href: "/litbuy-qc-photos", label: "LitBuy QC photos" },
       { href: "/guides/how-to-check-qc-photos", label: "How to check QC photos" },
     ],

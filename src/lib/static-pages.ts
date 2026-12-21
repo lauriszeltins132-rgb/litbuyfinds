@@ -22,7 +22,7 @@ const GUIDE_LINKS = [
   { href: "/guides", label: "All guides" },
   { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
   { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
-  { href: "/how-to-buy", label: "How to buy" },
+  { href: "/how-to-use-litbuy", label: "How to buy" },
   { href: "/top-rep-sneakers", label: "Best rep sneakers" },
   { href: "/trending", label: "Trending finds" },
   { href: "/categories/shoes", label: "Shoe finds" },
@@ -81,7 +81,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/guides/what-are-qc-photos", label: "What are QC photos?" },
-          { href: "/best-qc-approved-finds", label: "QC-approved finds" },
+          { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
       {
@@ -401,7 +401,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         paragraphs: [
           "QC means quality check photos taken at the warehouse. Compare them to retail photos and community reviews. Small flaws might be acceptable; major flaws are not.",
         ],
-        links: [{ href: "/how-to-buy", label: "Full buying guide" }],
+        links: [{ href: "/how-to-use-litbuy", label: "Full buying guide" }],
       },
       {
         heading: "Use categories and brands",

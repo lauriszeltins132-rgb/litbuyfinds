@@ -44,7 +44,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/how-to-build-your-first-haul", label: "Build a haul" },
-          { href: "/how-to-buy", label: "How to buy hub" },
+          { href: "/how-to-use-litbuy", label: "How to buy hub" },
         ],
       },
     ],
@@ -290,7 +290,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/how-to-save-money-on-shipping", label: "Shipping savings" },
-          { href: "/how-to-buy", label: "How to buy hub" },
+          { href: "/how-to-use-litbuy", label: "How to buy hub" },
         ],
       },
     ],

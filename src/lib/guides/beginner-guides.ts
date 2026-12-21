@@ -22,7 +22,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/what-is-a-shopping-agent", label: "What is a shopping agent?" },
-          { href: "/how-to-buy", label: "How to buy overview" },
+          { href: "/how-to-use-litbuy", label: "How to buy overview" },
         ],
       },
       {
@@ -306,7 +306,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/how-to-build-your-first-haul", label: "First haul tips" },
-          { href: "/how-to-buy", label: "How to buy hub" },
+          { href: "/how-to-use-litbuy", label: "How to buy hub" },
         ],
       },
     ],
@@ -439,7 +439,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           "When a listing looks right, use the agent link on the product page. LitBuy opens with that product context. Confirm variant and pay there — not on LitBuy Finds.",
         ],
         links: [
-          { href: "/how-to-buy", label: "How to buy hub" },
+          { href: "/how-to-use-litbuy", label: "How to buy hub" },
           { href: "/guides/how-to-use-litbuy-agent-links", label: "Agent link guide" },
         ],
       },

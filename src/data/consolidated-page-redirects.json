@@ -111,5 +111,8 @@
   { "source": "/litbuy-shoes", "destination": "/categories/shoes", "permanent": true },
   { "source": "/best-shoes", "destination": "/categories/shoes", "permanent": true },
   { "source": "/best-stussy-finds", "destination": "/brands/stussy", "permanent": true },
-  { "source": "/stussy-finds", "destination": "/brands/stussy", "permanent": true }
+  { "source": "/stussy-finds", "destination": "/brands/stussy", "permanent": true },
+  { "source": "/how-to-buy", "destination": "/how-to-use-litbuy", "permanent": true },
+  { "source": "/best-qc-approved-finds", "destination": "/collections/best-qc-approved-finds", "permanent": true },
+  { "source": "/best-qc-items", "destination": "/litbuy-qc", "permanent": true }
 ]

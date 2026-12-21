@@ -1,5 +1,4 @@
 import { getDatasetSyncedIso } from "./catalog-meta";
-import { formatContentDate } from "./content-dates";
 import type {
   SeoLandingPageEntry,
   SeoLandingUpdateFrequency,
@@ -92,8 +91,8 @@ export function getFreshnessSchemaDates(
   display?: FreshnessDisplayKind,
   now = new Date()
 ): FreshnessSchemaDates | undefined {
-  // Latest finds only change when the catalog syncs, so they carry the sync date, not today's.
-  if (display === "latestFinds") return getCatalogFreshnessSchemaDates();
+  // These pages are built per deploy and only change with the catalog, so they carry the sync date, not today's.
+  if (display) return getCatalogFreshnessSchemaDates();
   if (display === "dailyFinds" || frequency === "daily") {
     return getDailyFreshnessSchemaDates(now);
   }
@@ -107,42 +106,27 @@ export function getFreshnessSchemaDates(
 }
 
 export function resolveFreshnessH1(
-  entry: SeoLandingPageEntry,
-  now = new Date()
+  entry: SeoLandingPageEntry
 ): string {
   switch (entry.freshnessDisplay) {
-    case "dailyFinds":
-      return getDailyFindsTitle(now);
-    case "weeklyFinds":
-      return getWeeklyFindsTitle(now);
     default:
       return entry.h1;
   }
 }
 
 export function resolveFreshnessPageTitle(
-  entry: SeoLandingPageEntry,
-  now = new Date()
+  entry: SeoLandingPageEntry
 ): string {
   switch (entry.freshnessDisplay) {
-    case "dailyFinds":
-      return `${getDailyFindsTitle(now)} | LitBuy Finds`;
-    case "weeklyFinds":
-      return `${getWeeklyFindsTitle(now)} | LitBuy Finds`;
     default:
       return entry.title;
   }
 }
 
 export function resolveFreshnessDescription(
-  entry: SeoLandingPageEntry,
-  now = new Date()
+  entry: SeoLandingPageEntry
 ): string {
   switch (entry.freshnessDisplay) {
-    case "dailyFinds":
-      return `Daily finds for ${formatFreshnessDate(now)} — trending sneakers, jackets, and streetwear with QC photos and agent links on LitBuy Finds.`;
-    case "weeklyFinds":
-      return `Weekly finds for the week of ${formatContentDate(getUtcWeekStart(now).toISOString())} — trending rep picks updated weekly on LitBuy Finds.`;
     default:
       return entry.description;
   }

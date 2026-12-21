@@ -21,7 +21,6 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "LitBuy QC guide" },
-          { href: "/best-qc-items", label: "Top QC finds" },
         ],
       },
       {
@@ -99,7 +98,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Many buyers choose based on shipping lines, fees, and UI preference. LitBuy Finds helps you discover products before opening LitBuy to purchase.",
         ],
-        links: [{ href: "/how-to-buy", label: "How to buy" }],
+        links: [{ href: "/how-to-use-litbuy", label: "How to buy" }],
       },
     ],
     faqs: [],

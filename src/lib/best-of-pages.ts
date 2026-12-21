@@ -49,7 +49,7 @@ function withQc() {
 const GUIDE_CLUSTER = [
   { href: "/litbuy-guide", label: "LitBuy guide" },
   { href: "/litbuy-qc", label: "LitBuy QC guide" },
-  { href: "/how-to-buy", label: "How to buy" },
+  { href: "/how-to-use-litbuy", label: "How to buy" },
 ];
 
 export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
@@ -72,7 +72,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     ],
     relatedBestOfHrefs: [
       { href: "/best-finds-this-week", label: "This week" },
-      { href: "/best-qc-items", label: "QC items" },
+      { href: "/litbuy-qc", label: "QC items" },
     ],
     faqs: [
       {
@@ -249,7 +249,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     ],
     relatedBestOfHrefs: [
       { href: "/best-under-50", label: "Sneakers under $50" },
-      { href: "/best-qc-items", label: "QC sneakers" },
+      { href: "/litbuy-qc", label: "QC sneakers" },
     ],
     faqs: [
       {
@@ -278,7 +278,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     ],
     relatedBestOfHrefs: [
       { href: "/collections/best-under-100", label: "Under $100" },
-      { href: "/best-qc-items", label: "QC outerwear" },
+      { href: "/litbuy-qc", label: "QC outerwear" },
     ],
     faqs: [],
   },
@@ -334,7 +334,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     ],
     relatedBestOfHrefs: [
       { href: "/categories/accessories", label: "All accessories" },
-      { href: "/best-qc-items", label: "QC bags" },
+      { href: "/litbuy-qc", label: "QC bags" },
     ],
     faqs: [],
   },
