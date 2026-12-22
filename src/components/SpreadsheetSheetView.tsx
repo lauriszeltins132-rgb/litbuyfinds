@@ -8,7 +8,7 @@ import { getCardDisplayProps } from "@/lib/card-props";
 import { formatProductPrice, getPriceStatus } from "@/lib/pricing";
 import { getDisplayProductName } from "@/lib/product-validation";
 import { getProductImageAlt } from "@/lib/product-details";
-import { getProductHref } from "@/lib/slugs";
+import { getProductHref } from "@/lib/product-href";
 import { safeHref } from "@/lib/security/url-policy";
 import { trackProductContext } from "@/lib/analytics-events";
 import { EMPTY_IMAGE_FALLBACKS } from "@/hooks/useProductImageLoader";

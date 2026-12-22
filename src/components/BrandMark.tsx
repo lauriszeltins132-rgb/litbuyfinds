@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getBrandLogoPath } from "@/lib/brand-logos";
-import { slugify } from "@/lib/slugs";
+import { slugify } from "@/lib/product-href";
 
 type BrandMarkProps = {
   name: string;

@@ -8,7 +8,7 @@ import { getProductImageAlt } from "@/lib/product-details";
 import { formatProductPrice, getPriceStatus } from "@/lib/pricing";
 import { getCardDisplayProps } from "@/lib/card-props";
 import { getProductSource } from "@/lib/affiliate-source";
-import { getProductHref } from "@/lib/slugs";
+import { getProductHref } from "@/lib/product-href";
 import { EMPTY_IMAGE_FALLBACKS } from "@/hooks/useProductImageLoader";
 import BrandMark from "./BrandMark";
 import { usePreferences } from "@/context/PreferencesContext";

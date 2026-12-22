@@ -1,4 +1,4 @@
-import { getEditorsPicks } from "./discovery";
+import { getCardDisplayProps } from "./card-props";
 import { hasExactPrice } from "./pricing";
 import { getProductQualityBreakdown } from "./product-quality-score";
 import { BADGE_LABELS, badgeClassName } from "./product-badge-ui";
@@ -12,13 +12,12 @@ export type ProductBadge = {
 
 export { badgeClassName };
 
-let editorsPickIds: Set<string> | null = null;
-
-function getEditorsPickIds(): Set<string> {
-  if (!editorsPickIds) {
-    editorsPickIds = new Set(getEditorsPicks(48).map((product) => product.id));
-  }
-  return editorsPickIds;
+// Same editor's-pick list as the product cards (built with card props), so card and modal agree
+// and the client bundle does not need the whole catalog.
+function isEditorsPick(productId: string): boolean {
+  return Boolean(
+    getCardDisplayProps(productId)?.badges.some((badge) => badge.kind === "editors-pick")
+  );
 }
 
 type BadgeOptions = {
@@ -50,7 +49,7 @@ export function getProductBadges(
     }
   }
 
-  if (getEditorsPickIds().has(product.id)) {
+  if (isEditorsPick(product.id)) {
     badges.push({
       kind: "editors-pick",
       label: BADGE_LABELS["editors-pick"],

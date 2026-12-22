@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import type { Product } from "@/lib/types";
-import { getProductHref } from "@/lib/slugs";
+import { getProductHref } from "@/lib/product-href";
 import { getDisplayBrand, getDisplayProductName } from "@/lib/product-validation";
 import { getProductImageAlt } from "@/lib/product-details";
 import { formatProductPrice } from "@/lib/pricing";

@@ -17,7 +17,7 @@ import { getProductBadges } from "@/lib/product-badges";
 import { getProductFreshnessLabel } from "@/lib/product-freshness";
 import { getRnScore } from "@/lib/rn-score";
 import { getProductSource } from "@/lib/filters";
-import { getProductHref, slugify } from "@/lib/slugs";
+import { getProductHref, slugify } from "@/lib/product-href";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { trackProductContext, trackSaveClick } from "@/lib/analytics-events";

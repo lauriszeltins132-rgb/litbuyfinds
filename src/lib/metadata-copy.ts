@@ -1,5 +1,5 @@
 import { PUBLIC_CATALOG_COUNT, PUBLIC_QC_COUNT } from "./catalog-count-public";
-import { getFindsAuthorityStats } from "./finds-authority";
+import { formatSyncedTimestamp } from "./catalog-meta";
 
 export const META_SCALE = PUBLIC_CATALOG_COUNT;
 
@@ -46,14 +46,13 @@ export function truncateMetaTitle(text: string, max = TITLE_MAX): string {
 }
 
 export function getHomepageMetadataCopy() {
-  const stats = getFindsAuthorityStats();
   return {
     title: truncateMetaTitle(
       `LitBuy Finds: 2026 Spreadsheet, Products & QC Photos`,
       72
     ),
     description: truncateMetaDescription(
-      `Browse ${stats.totalFindsLabel} LitBuy finds and rep products — spreadsheet-synced catalog, ${stats.qcFindsLabel} with QC references, trusted agent links, category discovery and weekly updates.`
+      `Browse ${PUBLIC_CATALOG_COUNT} LitBuy finds and rep products — spreadsheet-synced catalog, ${PUBLIC_QC_COUNT} with QC references, trusted agent links, category discovery and weekly updates.`
     ),
   };
 }
@@ -106,13 +105,12 @@ export function getCollectionsHubMetadataCopy() {
 }
 
 export function getSpreadsheetMetadataCopy() {
-  const stats = getFindsAuthorityStats();
   return {
     title: truncateMetaTitle(
       `LitBuy Spreadsheet 2026: Finds, QC Photos & Product Links`
     ),
     description: truncateMetaDescription(
-      `Browse the LitBuy Spreadsheet — ${stats.totalFindsLabel} searchable product finds with QC photos where available, real categories, latest sync (${stats.lastSyncLabel}), and a direct Google Sheet link.`
+      `Browse the LitBuy Spreadsheet — ${PUBLIC_CATALOG_COUNT} searchable product finds with QC photos where available, real categories, latest sync (${formatSyncedTimestamp()}), and a direct Google Sheet link.`
     ),
   };
 }

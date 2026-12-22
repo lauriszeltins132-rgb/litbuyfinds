@@ -1,4 +1,4 @@
-import catalogData from "@/data/products.json";
+import catalogListings from "@/data/mobile-catalog-listings.json";
 import mobilePriority from "@/data/spreadsheet-mobile-priority.json";
 import type { Product } from "./types";
 
@@ -8,11 +8,9 @@ function listingKey(affiliateLink: string | undefined): string | null {
   return match ? `${match[1].toLowerCase()}/${match[2]}` : null;
 }
 
+// Built at deploy from products.json for the Mobile-tab ids only (scripts/generate-mobile-catalog-listings.mjs).
 const catalogListingById = new Map(
-  (catalogData as Product[]).map((product) => [
-    product.id,
-    listingKey(product.affiliate_link),
-  ])
+  Object.entries(catalogListings as Record<string, string | null>)
 );
 
 /**

@@ -1,28 +1,14 @@
 import type { Product } from "./types";
-import { getEffectiveProductTitle } from "./product-title-quality";
 import { isUnavailableListing, products } from "./products";
 import findCanonicalMap from "@/data/find-canonical-map.json";
 import { spreadsheetMobileExtras } from "./spreadsheet-mobile-order";
+import { getProductSlug } from "./product-href";
 
 const mobileProductsById = new Map(
   spreadsheetMobileExtras().map((product) => [product.id, product])
 );
 
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-export function getProductSlug(product: Product): string {
-  const base = slugify(getEffectiveProductTitle(product)).slice(0, 55) || "find";
-  return `${base}-${product.id}`;
-}
-
-export function getProductHref(product: Product): string {
-  return `/find/${getProductSlug(product)}`;
-}
+export { slugify, getProductSlug, getProductHref } from "./product-href";
 
 export function getProductBySlug(slug: string): Product | undefined {
   const id = slug.split("-").pop();

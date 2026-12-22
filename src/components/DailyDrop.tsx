@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { formatProductPrice } from "@/lib/pricing";
-import { getProductHref } from "@/lib/slugs";
+import { getProductHref } from "@/lib/product-href";
 import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
 import ProductImage from "./ProductImage";
 import BuyWithAgentButton from "./agents/BuyWithAgentButton";
