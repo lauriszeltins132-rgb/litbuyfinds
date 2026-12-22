@@ -17,6 +17,7 @@ export default function DiscoveryBrowseRails({
 }: DiscoveryBrowseRailsProps) {
   const rails = getDiscoveryBrowseRails({
     slug,
+    path,
     primaryProducts,
     categories,
   });

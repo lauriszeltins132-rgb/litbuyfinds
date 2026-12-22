@@ -73,15 +73,24 @@ function excludePrimary(
 }
 
 /**
+ * Frozen pages (and BoonBuy, owned by its own session) keep the site-wide
+ * "Latest finds" / "Daily picks" rails; every other page shows only rails that
+ * match its own categories, so topic pages stop sharing the same product block.
+ */
+const GENERIC_RAIL_PATHS = new Set(["/litbuy-finds", "/litbuy-spreadsheet", "/boonbuy-finds"]);
+
+/**
  * Contextual browse rails shown below the primary product grid.
  * Uses existing homepage rails — never fabricates listings.
  */
 export function getDiscoveryBrowseRails(options: {
   slug: string;
+  path: string;
   primaryProducts: Product[];
   categories?: string[];
 }): DiscoveryBrowseRail[] {
-  const { slug, primaryProducts, categories = [] } = options;
+  const { slug, path, primaryProducts, categories = [] } = options;
+  const showGenericRails = GENERIC_RAIL_PATHS.has(path);
   const primaryIds = new Set(primaryProducts.map((product) => product.id));
   const rails = getHomepageRails(16);
   const result: DiscoveryBrowseRail[] = [];
@@ -96,7 +105,7 @@ export function getDiscoveryBrowseRails(options: {
     slug === "trending-litbuy-finds" ||
     slug === "trending";
 
-  if (!isLatestPage) {
+  if (showGenericRails && !isLatestPage) {
     const latest = excludePrimary(rails.latestFinds, primaryIds);
     if (latest.length >= 4) {
       result.push({
@@ -110,7 +119,7 @@ export function getDiscoveryBrowseRails(options: {
     }
   }
 
-  if (!isTrendingPage) {
+  if (showGenericRails && !isTrendingPage) {
     const trending = excludePrimary(rails.popularToday, primaryIds);
     if (trending.length >= 4) {
       result.push({
