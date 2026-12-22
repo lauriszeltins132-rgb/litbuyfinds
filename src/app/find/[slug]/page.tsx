@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductDetailView from "@/components/ProductDetailView";
+import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
+import { getProductBadges } from "@/lib/product-badges";
+import { getRnScore } from "@/lib/rn-score";
 import ProductGrid from "@/components/ProductGrid";
 import { getDisplayBrand } from "@/lib/product-validation";
 import {
@@ -130,6 +133,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryFindsHref = getCategoryFindsPagePath(product.category_slug);
   const facts = getProductFacts(product, categoryHref);
   const unavailable = isUnavailableListing(product.id);
+  // A removed listing keeps only its QC badge: Trending/New/Editor's pick would advertise a dead item.
+  const allBadges = getProductBadges(product, { maxBadges: 3 });
+  const badges = unavailable ? allBadges.filter((badge) => badge.kind === "qc") : allBadges;
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -157,6 +163,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         brand={brand}
         categoryHref={categoryHref}
         unavailable={unavailable}
+        displayImage={resolveProductDisplayImage(product)}
+        badges={badges}
+        rnScore={getRnScore(product)}
       />
 
       {similar.length > 0 ? (

@@ -13,15 +13,15 @@ import ProductPurchaseSignals from "@/components/ProductPurchaseSignals";
 import ProductMobileStickyBuy from "@/components/ProductMobileStickyBuy";
 import QcAccessGate from "@/components/conversion/QcAccessGate";
 import { formatProductPrice, getPriceStatus } from "@/lib/pricing";
-import { getProductBadges } from "@/lib/product-badges";
+import type { ProductBadge } from "@/lib/product-badges";
 import { getProductFreshnessLabel } from "@/lib/product-freshness";
-import { getRnScore } from "@/lib/rn-score";
+import type { RnScoreResult } from "@/lib/rn-score";
 import { getProductSource } from "@/lib/filters";
 import { getProductHref, slugify } from "@/lib/product-href";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { trackProductContext, trackSaveClick } from "@/lib/analytics-events";
-import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
+import type { ResolvedProductImage } from "@/lib/product-image-presentation";
 import HowToBuySteps from "./HowToBuySteps";
 import ProductImage from "./ProductImage";
 import ProductAiActions from "./ai/ProductAiActions";
@@ -39,6 +39,10 @@ type ProductDetailViewProps = {
   categoryHref: string;
   /** Listing deleted at the seller: no buy actions, show a notice instead. */
   unavailable?: boolean;
+  /** Image, badges and score are computed on the server so the image tables stay out of the browser bundle. */
+  displayImage: ResolvedProductImage | null;
+  badges: ProductBadge[];
+  rnScore: RnScoreResult;
 };
 
 export default function ProductDetailView({
@@ -49,6 +53,9 @@ export default function ProductDetailView({
   brand,
   categoryHref,
   unavailable = false,
+  displayImage,
+  badges,
+  rnScore,
 }: ProductDetailViewProps) {
   const { currency } = usePreferences();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -58,14 +65,7 @@ export default function ProductDetailView({
   const saved = isInWishlist(product.id);
   const source = getProductSource(product.affiliate_link);
   const qcHref = safeHref(product.qc_link, "qc");
-  const displayImage = resolveProductDisplayImage(product);
   const imageAlt = getProductImageAlt(product);
-  // A removed listing keeps only its QC badge: Trending/New/Editor's pick would advertise a dead item.
-  const badges = useMemo(() => {
-    const all = getProductBadges(product, { maxBadges: 3 });
-    return unavailable ? all.filter((badge) => badge.kind === "qc") : all;
-  }, [product, unavailable]);
-  const rnScore = useMemo(() => getRnScore(product), [product]);
   const freshnessLabel = useMemo(() => getProductFreshnessLabel(product), [product]);
 
   useEffect(() => {

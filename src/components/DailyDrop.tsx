@@ -5,20 +5,23 @@ import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { formatProductPrice } from "@/lib/pricing";
 import { getProductHref } from "@/lib/product-href";
-import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
+import type { ResolvedProductImage } from "@/lib/product-image-presentation";
 import ProductImage from "./ProductImage";
 import BuyWithAgentButton from "./agents/BuyWithAgentButton";
 
 export default function DailyDrop() {
   const [product, setProduct] = useState<Product | null>(null);
+  const [displayImage, setDisplayImage] = useState<ResolvedProductImage | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     fetch("/api/daily-drop")
       .then((res) => res.json())
-      .then((data: { product: Product }) => {
-        if (!cancelled) setProduct(data.product);
+      .then((data: { product: Product; displayImage: ResolvedProductImage | null }) => {
+        if (cancelled) return;
+        setDisplayImage(data.displayImage);
+        setProduct(data.product);
       })
       .catch(() => {
         if (!cancelled) setProduct(null);
@@ -38,8 +41,6 @@ export default function DailyDrop() {
       </section>
     );
   }
-
-  const displayImage = resolveProductDisplayImage(product);
 
   return (
     <section className="px-4 py-4 sm:px-6">

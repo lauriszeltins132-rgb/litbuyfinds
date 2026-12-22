@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDailyDrop, getUtcDayIndex } from "@/lib/discovery";
+import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
 import {
   checkRouteRateLimit,
   getClientKeyFromRequest,
@@ -21,6 +22,7 @@ export async function GET(request: Request) {
   const product = getDailyDrop();
   return NextResponse.json({
     product,
+    displayImage: resolveProductDisplayImage(product),
     dayIndex: getUtcDayIndex(),
   });
 }
