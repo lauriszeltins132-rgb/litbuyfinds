@@ -1,8 +1,6 @@
 import { PUBLIC_CATALOG_COUNT } from "./catalog-count-public";
 import { } from "./constants";
 import {
-  getDailyFindsTitle,
-  getWeeklyFindsTitle,
   type ContentFreshnessVariant,
 } from "./freshness-dates";
 import { getHomepageRails } from "./homepage-rails";
@@ -75,25 +73,23 @@ export function getFindsHubSections(): FindsHubSection[] {
       description: "Newest catalog additions synced from community spreadsheets — fresh drops land here first.",
       href: "/latest-finds",
       linkLabel: "All latest finds →",
-      freshness: "latest-updated",
+      freshness: "catalog-sync",
       getProducts: () => rails.latestFinds,
     },
     {
       id: "daily",
-      title: getDailyFindsTitle(),
-      description: "A daily rotation of catalog picks with verified photos and prices.",
+      title: "Daily finds",
+      description: "A daily rotation of catalog picks with photos and prices.",
       href: "/trending-today",
       linkLabel: "All daily finds →",
-      freshness: "updated-daily",
       getProducts: () => rails.popularToday,
     },
     {
       id: "weekly",
-      title: getWeeklyFindsTitle(),
+      title: "Weekly finds",
       description: "Momentum picks from the past week — sneakers, outerwear, and streetwear with agent links.",
       href: "/trending-this-week",
       linkLabel: "All weekly finds →",
-      freshness: "updated-weekly",
       getProducts: () => rails.popularWeek,
     },
     {

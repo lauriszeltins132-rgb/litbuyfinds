@@ -57,49 +57,21 @@ export function getWeeklyAddedLabel(now = new Date()): string {
 }
 
 export type FreshnessSchemaDates = {
-  datePublished: string;
+  /** Omitted until the real first-published dates are confirmed (owner item C6). */
+  datePublished?: string;
   dateModified: string;
 };
 
-function laterIso(a: string, b: string): string {
-  return a > b ? a : b;
-}
-
-export function getDailyFreshnessSchemaDates(
-  now = new Date()
-): FreshnessSchemaDates {
-  const datePublished = getUtcDayStart(now).toISOString();
-  const dateModified = laterIso(getDatasetSyncedIso(), now.toISOString());
-  return { datePublished, dateModified };
-}
-
-export function getWeeklyFreshnessSchemaDates(
-  now = new Date()
-): FreshnessSchemaDates {
-  const datePublished = getUtcWeekStart(now).toISOString();
-  const dateModified = laterIso(getDatasetSyncedIso(), now.toISOString());
-  return { datePublished, dateModified };
-}
-
+/** Every catalog page changes only when the catalog syncs, so the sync time is its real "last modified". */
 export function getCatalogFreshnessSchemaDates(): FreshnessSchemaDates {
-  const syncIso = getDatasetSyncedIso();
-  return { datePublished: syncIso, dateModified: syncIso };
+  return { dateModified: getDatasetSyncedIso() };
 }
 
 export function getFreshnessSchemaDates(
   frequency: SeoLandingUpdateFrequency,
-  display?: FreshnessDisplayKind,
-  now = new Date()
+  display?: FreshnessDisplayKind
 ): FreshnessSchemaDates | undefined {
-  // These pages are built per deploy and only change with the catalog, so they carry the sync date, not today's.
-  if (display) return getCatalogFreshnessSchemaDates();
-  if (display === "dailyFinds" || frequency === "daily") {
-    return getDailyFreshnessSchemaDates(now);
-  }
-  if (display === "weeklyFinds" || frequency === "weekly") {
-    return getWeeklyFreshnessSchemaDates(now);
-  }
-  if (frequency === "monthly") {
+  if (display || frequency === "daily" || frequency === "weekly" || frequency === "monthly") {
     return getCatalogFreshnessSchemaDates();
   }
   return undefined;
