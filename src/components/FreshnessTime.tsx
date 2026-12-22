@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { formatSyncedTimestamp, getDatasetSyncedIso } from "@/lib/catalog-meta";
 import {
-  getLatestFindsUpdatedLabel,
   getWeeklyAddedLabel,
   type ContentFreshnessVariant,
 } from "@/lib/freshness-dates";
@@ -14,10 +13,9 @@ function getFreshnessText(variant: ContentFreshnessVariant, now = new Date()): s
       return "Updated daily";
     case "updated-weekly":
       return "Updated weekly";
-    case "latest-updated":
-      return getLatestFindsUpdatedLabel(now);
     case "weekly-added":
       return getWeeklyAddedLabel(now);
+    case "latest-updated": // latest finds only change when the catalog syncs
     case "catalog-sync":
       return `Last catalog sync ${formatSyncedTimestamp()}`;
   }

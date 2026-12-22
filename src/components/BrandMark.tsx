@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { getBrandLogoPath } from "@/lib/brand-logos";
 import { slugify } from "@/lib/slugs";
 
@@ -19,6 +22,9 @@ export default function BrandMark({
   const slug = slugify(name);
   const logo = getBrandLogoPath(slug);
   const px = size === "sm" ? 16 : 20;
+  const href = `/brands/${slug}`;
+  // On the brand's own page the link would point at itself.
+  const isCurrentPage = usePathname() === href;
 
   const content = (
     <span className={`brand-mark brand-mark--${size} ${className}`.trim()}>
@@ -36,10 +42,10 @@ export default function BrandMark({
     </span>
   );
 
-  if (!linked) return content;
+  if (!linked || isCurrentPage) return content;
 
   return (
-    <Link href={`/brands/${slug}`} className="brand-mark__link">
+    <Link href={href} className="brand-mark__link">
       {content}
     </Link>
   );

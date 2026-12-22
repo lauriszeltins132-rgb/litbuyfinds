@@ -48,10 +48,6 @@ export function getWeeklyFindsTitle(now = new Date()): string {
   return `Weekly Finds - Week of ${formatFreshnessDate(getUtcWeekStart(now))}`;
 }
 
-export function getLatestFindsUpdatedLabel(now = new Date()): string {
-  return `Latest finds updated ${formatFreshnessDate(now)}`;
-}
-
 export function getWeeklyAddedLabel(now = new Date()): string {
   return `New products added this week`;
 }
