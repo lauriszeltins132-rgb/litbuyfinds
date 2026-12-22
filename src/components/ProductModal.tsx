@@ -7,7 +7,6 @@ import { getProductHref } from "@/lib/product-href";
 import { getDisplayBrand, getDisplayProductName } from "@/lib/product-validation";
 import { getProductImageAlt } from "@/lib/product-details";
 import { formatProductPrice } from "@/lib/pricing";
-import { getProductBadges } from "@/lib/product-badges";
 import { getProductSource } from "@/lib/filters";
 import {
   getProductDescription,
@@ -18,7 +17,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import { useRecentlyViewed } from "@/context/RecentlyViewedContext";
 import { useConversion } from "@/context/ConversionContext";
 import { trackProductContext, trackSaveClick } from "@/lib/analytics-events";
-import { resolveProductDisplayImage } from "@/lib/product-image-presentation";
+import { getCardDisplayProps } from "@/lib/card-props";
 import ProductBadges from "./ProductBadges";
 import ProductImage from "./ProductImage";
 import BuyWithAgentButton from "./agents/BuyWithAgentButton";
@@ -48,17 +47,16 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     };
   }, [product, onClose, recordProductView, addViewed]);
 
-  const badges = useMemo(
-    () => (product ? getProductBadges(product, { maxBadges: 2 }) : []),
-    [product]
-  );
+  // Same image and badges as the product card; keeps the image tables out of the browser.
+  const cardProps = useMemo(() => (product ? getCardDisplayProps(product.id) : null), [product]);
+  const badges = cardProps?.badges ?? [];
 
   if (!product) return null;
 
   const displayName = getDisplayProductName(product);
   const brand = getDisplayBrand(product);
   const source = getProductSource(product.affiliate_link);
-  const displayImage = resolveProductDisplayImage(product);
+  const displayImage = cardProps;
   const imageAlt = getProductImageAlt(product);
   const saved = isInWishlist(product.id);
   const qcHref = safeHref(product.qc_link, "qc");
