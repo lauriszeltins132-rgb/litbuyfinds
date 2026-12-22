@@ -77,7 +77,7 @@ function excludePrimary(
  * "Latest finds" / "Daily picks" rails; every other page shows only rails that
  * match its own categories, so topic pages stop sharing the same product block.
  */
-const GENERIC_RAIL_PATHS = new Set(["/litbuy-finds", "/litbuy-spreadsheet", "/boonbuy-finds"]);
+const GENERIC_RAIL_PATHS = new Set(["/litbuy-finds", "/litbuy-spreadsheet", "/boonbuy-finds", "/boonbuy-spreadsheet"]);
 
 /**
  * Contextual browse rails shown below the primary product grid.
