@@ -23,7 +23,7 @@ import {
 } from "@/lib/brands";
 import { getAllProducts, getCategories } from "@/lib/products";
 import { getBrandPageRails } from "@/lib/brand-page-rails";
-import { getBrandSeo } from "@/lib/seo-content";
+import { getBrandCatalogSummary, getBrandSeo } from "@/lib/seo-content";
 import { getBrandCollectionHref } from "@/lib/brand-collections";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -93,7 +93,7 @@ export default async function BrandLandingPage({ params }: BrandPageProps) {
           </p>
           <h1 className="mt-3 text-3xl font-black sm:text-4xl">{copy.title}</h1>
           <p className="mt-3 max-w-2xl text-sm text-muted">
-            Browse {brand.name} finds with photos, QC references, and LitBuy links.
+            {getBrandCatalogSummary(brand.name, products)}
           </p>
           {collectionHref ? (
             <p className="mt-3">

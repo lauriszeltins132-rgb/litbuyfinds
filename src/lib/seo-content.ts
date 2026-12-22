@@ -6,6 +6,8 @@ import {
 } from "./metadata-copy";
 import { getProductsByBrandSlug } from "./brands";
 import { getAllProducts } from "./products";
+import { hasExactPrice } from "./pricing";
+import type { Product } from "./types";
 
 type LandingCopy = {
   title: string;
@@ -474,6 +476,47 @@ export function getCategorySeo(slug: string, name: string, count: number): Landi
   };
 }
 
+/** One-paragraph summary built from this brand's own listings, so each brand page says something only it can. */
+export function getBrandCatalogSummary(name: string, products: Product[]): string {
+  // Featured sheets ("Trending now", "Latest finds") are site sections, not product types.
+  const byCategory = new Map<string, number>();
+  for (const p of products) {
+    if (p.group === "category") byCategory.set(p.category, (byCategory.get(p.category) ?? 0) + 1);
+  }
+  const topCategories = [...byCategory.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 3)
+    .map(([category, n]) => `${category.toLowerCase()} (${n})`);
+  const parts = [
+    `LitBuy Finds tracks ${products.length} ${products.length === 1 ? "listing" : "listings"} for ${name}.`,
+  ];
+  if (topCategories.length > 0) parts.push(`Main product types: ${topCategories.join(", ")}.`);
+
+  const prices = products
+    .map((p) => p.price)
+    .filter((n): n is number => hasExactPrice(n))
+    .sort((a, b) => a - b);
+  const usd = (n: number) => `$${Math.round(n)}`;
+  if (prices.length > 1) {
+    const median = prices[Math.floor(prices.length / 2)];
+    const under50 = prices.filter((n) => n < 50).length;
+    parts.push(
+      `Listed prices run from ${usd(prices[0])} to ${usd(prices[prices.length - 1])} (median ${usd(median)})` +
+        (under50 > 0 ? `, and ${under50} ${under50 === 1 ? "is" : "are"} under $50.` : ".")
+    );
+  } else if (prices.length === 1) {
+    parts.push(`The listed price is ${usd(prices[0])}.`);
+  }
+
+  const withQc = products.filter((p) => p.qc_link?.trim()).length;
+  parts.push(
+    withQc > 0
+      ? `${withQc} of ${products.length} ${withQc === 1 ? "has" : "have"} a QC photo link.`
+      : "None have a QC photo link yet, so check the seller photos closely."
+  );
+  return parts.join(" ");
+}
+
 export function getBrandSeo(slug: string, name: string, count: number): LandingCopy {
   const copy = BRAND_COPY[slug];
   const categoryLine =
@@ -494,7 +537,7 @@ export function getBrandSeo(slug: string, name: string, count: number): LandingC
   return {
     title,
     description,
-    intro: `A focused view of ${name} products from the LitBuy Finds catalog. Save favorites, compare prices, and buy through LitBuy links.`,
+    intro: getBrandCatalogSummary(name, getProductsByBrandSlug(getAllProducts(), slug)),
   };
 }
 
