@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import noindexPages from "@/data/noindex-pages.json";
 import {
   HOMEPAGE_TITLE,
   PROMO_BANNER_ALT,
@@ -37,6 +38,9 @@ type PageMetadataOptions = {
   authors?: string[];
 };
 
+/** Look-alike pages kept live for visitors but out of Google's index (2026-12-23 doorway list). */
+const NOINDEX_PATHS = new Set<string>(noindexPages);
+
 export function buildPageMetadata({
   title,
   description,
@@ -57,6 +61,7 @@ export function buildPageMetadata({
     title: { absolute: pageTitle },
     description,
     alternates: { canonical: canonicalUrl },
+    ...(NOINDEX_PATHS.has(path) ? { robots: { index: false, follow: true } } : {}),
     ...(type === "article" && publishedTime
       ? {
           other: {

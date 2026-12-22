@@ -39,7 +39,7 @@ test("live coupon pages never link to a redirected BoonBuy page", () => {
 
 test("consolidatedPath: redirect target for retired paths, unchanged otherwise", () => {
   assert.equal(consolidatedPath("/boonbuy-coupons"), "/boonbuy-coupon-code");
-  assert.equal(consolidatedPath("/kakobuy-coupons"), "/kakobuy-coupons");
+  assert.equal(consolidatedPath("/hipobuy-coupons"), "/hipobuy-coupons");
 });
 
 test("Phase 3: the 36 coupon/Telegram/Discord look-alike pages redirect to one page per topic, without chains", async () => {
@@ -77,4 +77,21 @@ test("topic duplicates redirect to one page per topic; older redirects resolve t
   const { default: nextConfig } = await import("../../../next.config");
   const all = await nextConfig.redirects!();
   for (const r of all) assert.ok(!map.has(r.destination), `chain: ${r.source} → ${r.destination}`);
+});
+
+test("2026-12-23 doorway list: look-alikes merge, noindex pages stay live and are never redirect targets", async () => {
+  const { default: redirects } = await import("@/data/consolidated-page-redirects.json");
+  const { default: noindex } = await import("@/data/noindex-pages.json");
+  const map = new Map(redirects.map((r) => [r.source, r.destination]));
+  assert.equal(map.get("/kakobuy-coupons"), "/litbuy-coupons");
+  assert.equal(map.get("/sneaker-finds"), "/categories/shoes");
+  assert.equal(map.get("/best-litbuy-finds-2026"), "/litbuy-finds");
+  assert.equal(noindex.length, 37);
+  for (const path of noindex) {
+    assert.ok(!map.has(path), `noindex page also redirected: ${path}`);
+    assert.ok(![...map.values()].includes(path), `redirect lands on noindex page: ${path}`);
+  }
+  for (const frozen of ["/", "/litbuy-coupons", "/telegram-litbuy", "/litbuy-finds", "/litbuy-spreadsheet"]) {
+    assert.ok(!map.has(frozen) && !noindex.includes(frozen), frozen);
+  }
 });

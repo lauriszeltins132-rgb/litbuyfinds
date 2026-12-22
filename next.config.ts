@@ -4,6 +4,8 @@ import findSlugRedirects from "./src/data/find-slug-redirects.json";
 // Secondary spreadsheet pages consolidated into /litbuy-spreadsheet (0 clicks / 0 impressions in
 // Search Console over 3 months): permanent redirects, also excluded from the sitemap.
 import consolidatedPageRedirects from "./src/data/consolidated-page-redirects.json";
+// Look-alike pages kept live for visitors but out of search indexes (2026-12-23 doorway list).
+import noindexPages from "./src/data/noindex-pages.json";
 
 /**
  * Production security headers.
@@ -239,6 +241,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...noindexPages.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
       {
         source: "/logo.svg",
         headers: [
