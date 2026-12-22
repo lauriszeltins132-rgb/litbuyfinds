@@ -51,7 +51,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
       "Affordable LitBuy finds under $30 — budget-friendly sneakers and fashion with agent links.",
     intro:
       "Strong value picks that stay under $30. Ideal when you want quality finds without overspending.",
-    href: "/best-under-30",
+    href: "/collections/best-budget-finds",
     getProducts: () => getDealProducts(30),
   },
   "daily-drop": {

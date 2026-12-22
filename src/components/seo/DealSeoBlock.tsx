@@ -83,7 +83,7 @@ export default function DealSeoBlock({ products }: DealSeoBlockProps) {
               </li>
               <li>
                 <Link
-                  href="/new-user-guide"
+                  href="/how-to-use-litbuy"
                   className="rounded-full border border-border px-3 py-1 text-xs font-bold hover:border-accent/40 hover:text-accent"
                 >
                   New user guide

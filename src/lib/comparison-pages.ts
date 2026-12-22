@@ -50,7 +50,7 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
     relatedLinks: [
       { href: "/brands/nike", label: "Top Nike" },
       { href: "/brands/adidas", label: "All Adidas" },
-      { href: "/top-rep-sneakers", label: "Top sneakers" },
+      { href: "/collections/best-jordan-finds", label: "Top sneakers" },
     ],
     clusterLinks: [
       { href: "/guides/how-to-use-litbuy-finds", label: "How to use LitBuy Finds" },
@@ -78,7 +78,7 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
         )
       ).slice(0, 48),
     relatedLinks: [
-      { href: "/top-designer-bags", label: "Top designer bags" },
+      { href: "/collections/best-bags", label: "Top designer bags" },
       { href: "/brands/louis-vuitton", label: "Louis Vuitton" },
       { href: "/brands/gucci", label: "Gucci" },
     ],
@@ -112,8 +112,7 @@ export const COMPARISON_PAGES: Record<string, ComparisonConfig> = {
     ],
     relatedLinks: [
       { href: "/trending", label: "Trending page" },
-      { href: "/latest", label: "Latest finds" },
-      { href: "/recently-added", label: "Recently added" },
+      { href: "/latest-finds", label: "Latest finds" },
     ],
     clusterLinks: [
       { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },

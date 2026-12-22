@@ -40,7 +40,7 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Best of", href: "/best-litbuy-finds-2026" },
+          { label: "Best of", href: "/litbuy-finds" },
           { label: config.h1 },
         ]}
         currentPath={config.path}
@@ -162,7 +162,7 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
         <DiscoveryRail
           title="Recently added"
           subtitle="Fresh listings from the catalog"
-          href="/recently-added"
+          href="/latest-finds"
           products={rails.recentlyAdded}
         />
       ) : null}
@@ -171,7 +171,7 @@ export default function BestOfLanding({ config }: BestOfLandingProps) {
         <DiscoveryRail
           title="Trending picks"
           subtitle="From the Trending Now list"
-          href="/best-finds-this-week"
+          href="/trending"
           products={rails.popularWeek}
           showTrendingScore
         />

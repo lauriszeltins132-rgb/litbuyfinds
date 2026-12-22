@@ -173,9 +173,8 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Deals and under-$30 collections help budget shoppers without mixing currencies or inventing discounts.",
         ],
         links: [
-          { href: "/deals", label: "Deals under $30" },
+          { href: "/collections/best-budget-finds", label: "Deals under $30" },
           { href: "/categories/shoes", label: "Shoes category" },
-          { href: "/litbuy-finds-under-30", label: "Finds under $30" },
         ],
       },
       {
@@ -253,7 +252,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
-          { href: "/guides/how-to-order-from-litbuy", label: "Order guide" },
+          { href: "/how-to-use-litbuy", label: "Order guide" },
         ],
       },
       {
@@ -285,8 +284,8 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
-          { href: "/deals", label: "Deals under $30" },
-          { href: "/new-user-guide", label: "New user guide" },
+          { href: "/collections/best-budget-finds", label: "Deals under $30" },
+          { href: "/how-to-use-litbuy", label: "New user guide" },
         ],
       },
     ],
@@ -355,7 +354,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         links: [
           { href: "/litbuy-spreadsheet", label: "Main LitBuy spreadsheet" },
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/trending-litbuy-finds", label: "Trending finds" },
+          { href: "/trending", label: "Trending finds" },
         ],
       },
     ],
@@ -374,7 +373,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     relatedLinks: [
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet (canonical)" },
       { href: "/latest-finds", label: "Latest finds" },
-      { href: "/rep-finds", label: "Rep finds" },
+      { href: "/best-rep-finds", label: "Rep finds" },
       { href: "/litbuy-finds", label: "LitBuy Finds" },
       ...LITBUY_HUB_FOOTER_LINKS,
     ],
@@ -427,12 +426,10 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Clothing, shoe / sneaker, hoodie, jacket, accessories, and streetwear spreadsheet intents all map to real category pages on LitBuy Finds — not separate thin keyword URLs. Open the hub first, then jump into the lane you need.",
         ],
         links: [
-          { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
-          { href: "/sneaker-finds", label: "Sneaker finds" },
-          { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/hoodie-finds", label: "Hoodie finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
+          { href: "/categories/shoes", label: "Shoe spreadsheet" },
+          { href: "/clothing-finds", label: "Streetwear spreadsheet" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
         ],
       },
       {
@@ -472,8 +469,8 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
       { href: "/litbuy-finds", label: "LitBuy finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-qc", label: "QC finds" },
-      { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
+      { href: "/categories/shoes", label: "Shoe spreadsheet" },
+      { href: "/clothing-finds", label: "Streetwear spreadsheet" },
       { href: "/telegram-litbuy", label: "LitBuy Telegram" },
       ...LITBUY_HUB_FOOTER_LINKS,
     ],
@@ -523,7 +520,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "LitBuy Finds is useful regardless of agent — most listings here use LitBuy links, but the discovery tools work even if you only browse before deciding.",
         ],
         links: [
-          { href: "/is-litbuy-legit", label: "Is LitBuy legit" },
+          { href: "/is-litbuy-safe", label: "Is LitBuy legit" },
           { href: "/litbuy-vs-other-agents", label: "Compare agents" },
         ],
       },
@@ -671,7 +668,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "LitBuy Finds does not guarantee seller behavior, shipping speed, authenticity, or fit. We organize public find data to help you browse — outcomes depend on sellers, batches, and your QC review.",
         ],
         links: [
-          { href: "/is-litbuy-legit", label: "Is LitBuy legit" },
+          { href: "/is-litbuy-safe", label: "Is LitBuy legit" },
           { href: "/about", label: "About LitBuy Finds" },
         ],
       },
@@ -759,7 +756,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Sneakers, designer bags, and puffer jackets benefit most from QC because small details affect wear and resale. Budget basics are lower risk but still worth a quick warehouse check.",
         ],
         links: [
-          { href: "/litbuy-sneakers", label: "Sneakers" },
+          { href: "/categories/shoes", label: "Sneakers" },
           { href: "/collections/best-bags", label: "Bags" },
           { href: "/collections/best-jackets", label: "Jackets" },
         ],
@@ -832,7 +829,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/finds", label: "Finds hub" },
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
@@ -885,7 +882,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
       { href: "/telegram-litbuy", label: "LitBuy Telegram" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/best-rep-finds", label: "Rep finds" },
     ],
     publishedTime: PUBLISHED,
@@ -922,7 +919,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
-          { href: "/deals", label: "Budget finds" },
+          { href: "/collections/best-budget-finds", label: "Budget finds" },
         ],
       },
       {
@@ -1064,7 +1061,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/guides/how-to-order-from-litbuy", label: "Order guide" },
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
         ],
       },
@@ -1074,8 +1070,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "When the seller ships to the warehouse, request QC photos. Compare with reference QC on the find page. Approve only when satisfied — designer items and sneakers benefit most from careful review.",
         ],
         links: [
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/litbuy-qc-photos", label: "LitBuy QC guide" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
         ],
       },
       {
@@ -1084,8 +1079,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Choose an international line based on speed, budget, and your country's customs rules. Combine items into one haul to lower cost per piece. Use shipping coupons when LitBuy promotions apply.",
         ],
         links: [
-          { href: "/how-to-save-on-shipping", label: "Save on shipping" },
-          { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
+          { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
         ],
       },
     ],
@@ -1109,7 +1103,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     relatedLinks: [
       { href: "/guides", label: "All guides" },
       { href: "/what-is-litbuy", label: "What is LitBuy" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       ...CORE_RELATED.slice(0, 5),
     ],
     publishedTime: PUBLISHED,
@@ -1155,7 +1149,7 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
           "Remove shoe boxes if you do not need them. Vacuum bags can compress clothing. Avoid ordering heavy items you do not need — budget finds add up in freight.",
         ],
         links: [
-          { href: "/cheap-finds", label: "Cheap finds" },
+          { href: "/collections/best-budget-finds", label: "Cheap finds" },
           { href: "/guides/how-to-save-money-on-shipping", label: "Detailed savings guide" },
         ],
       },
@@ -1166,7 +1160,6 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy signup coupons" },
-          { href: "/litbuy-coupons", label: "Coupon hub" },
         ],
       },
     ],

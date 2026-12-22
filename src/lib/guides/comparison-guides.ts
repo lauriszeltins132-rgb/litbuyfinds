@@ -29,7 +29,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
           "Search by brand on LitBuy Finds to narrow Nike, Jordan, or Moncler lanes. Check Popular Today and Top QC Finds for community-weighted picks.",
         ],
         links: [
-          { href: "/best-litbuy-finds-2026", label: "Best finds" },
+          { href: "/litbuy-finds", label: "Best finds" },
           { href: "/guides/how-to-check-qc-photos", label: "Check QC photos" },
         ],
       },
@@ -38,7 +38,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Extremely low prices often mean lower-tier batches. Compare multiple listings and read QC threads before grail purchases.",
         ],
-        links: [{ href: "/best-under-50", label: "Budget finds" }],
+        links: [{ href: "/collections/best-under-50", label: "Budget finds" }],
       },
     ],
     faqs: [
@@ -66,7 +66,7 @@ export const COMPARISON_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "LitBuy Finds is a discovery catalog with LitBuy agent links. AllChinaBuy has its own browse tools — compare which workflow you prefer.",
         ],
-        links: [{ href: "/litbuy-guide", label: "LitBuy guide" }],
+        links: [{ href: "/guides", label: "LitBuy guide" }],
       },
       {
         heading: "QC and shipping",

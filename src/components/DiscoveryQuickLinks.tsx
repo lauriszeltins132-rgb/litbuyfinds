@@ -4,7 +4,7 @@ const QUICK_LINKS = [
   { href: "/categories", label: "Browse categories" },
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
   { href: "/latest-finds", label: "Latest finds" },
-  { href: "/rep-finds", label: "Rep finds" },
+  { href: "/best-rep-finds", label: "Rep finds" },
   { href: "/litbuy-finds", label: "Best LitBuy finds" },
   { href: "/litbuy-qc", label: "QC finds database" },
   { href: "/finds", label: "Finds database" },

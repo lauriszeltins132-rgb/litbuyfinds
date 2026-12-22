@@ -238,46 +238,44 @@ const BRAND_COPY: Record<string, LandingCopy> = {
 
 const CATEGORY_GUIDES: Record<string, { href: string; label: string }[]> = {
   shoes: [
-    { href: "/top-rep-sneakers", label: "Best rep sneakers guide" },
+    { href: "/collections/best-jordan-finds", label: "Best rep sneakers guide" },
     { href: "/guides/qc-checklist-for-shoes", label: "Shoe QC checklist" },
     { href: "/brands/nike", label: "Best Nike finds" },
   ],
   "hoodies-and-pants": [
-    { href: "/guides/best-hoodie-finds", label: "Best hoodie finds" },
-    { href: "/streetwear-spreadsheet", label: "Streetwear guide" },
-    { href: "/best-litbuy-hoodies", label: "Best LitBuy hoodies" },
+    { href: "/best-litbuy-hoodies", label: "Best hoodie finds" },
+    { href: "/clothing-finds", label: "Streetwear guide" },
   ],
   "coats-and-jackets": [
-    { href: "/guides/best-jacket-finds", label: "Best jacket finds" },
+    { href: "/categories/coats-and-jackets", label: "Best jacket finds" },
     { href: "/guides/best-winter-finds", label: "Winter finds guide" },
     { href: "/best-litbuy-jackets", label: "Best LitBuy jackets" },
   ],
   hoodies: [
-    { href: "/guides/best-hoodie-finds", label: "Best hoodie finds" },
-    { href: "/best-litbuy-hoodies", label: "Best LitBuy hoodies" },
+    { href: "/best-litbuy-hoodies", label: "Best hoodie finds" },
   ],
   jackets: [
-    { href: "/guides/best-jacket-finds", label: "Best jacket finds" },
+    { href: "/categories/coats-and-jackets", label: "Best jacket finds" },
     { href: "/best-litbuy-jackets", label: "Best LitBuy jackets" },
   ],
   tshirts: [
-    { href: "/guides/best-tshirt-finds", label: "Best t-shirt finds" },
+    { href: "/categories/tshirts-and-shorts", label: "Best t-shirt finds" },
     { href: "/guides/best-summer-finds", label: "Summer finds guide" },
   ],
   bags: [
-    { href: "/guides/best-bag-finds", label: "Best bag finds" },
+    { href: "/collections/best-bags", label: "Best bag finds" },
     { href: "/guides/qc-checklist-for-bags", label: "Bag QC checklist" },
   ],
   accessories: [
-    { href: "/guides/best-accessory-finds", label: "Accessory guide" },
-    { href: "/guides/best-bag-finds", label: "Bag finds guide" },
+    { href: "/categories/accessories", label: "Accessory guide" },
+    { href: "/collections/best-bags", label: "Bag finds guide" },
   ],
   electronics: [
     { href: "/guides/how-to-use-litbuy-finds", label: "How to use LitBuy Finds" },
   ],
   default: [
     { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
-    { href: "/guides/how-to-order-from-litbuy", label: "How to order" },
+    { href: "/how-to-use-litbuy", label: "How to order" },
     { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
     { href: "/latest-finds", label: "Latest LitBuy Finds" },
   ],
@@ -288,11 +286,11 @@ const BRAND_GUIDES: Record<string, { href: string; label: string }[]> = {
     { href: "/brands/nike", label: "Best Nike finds guide" },
   ],
   jordan: [{ href: "/brands/jordan", label: "Best Jordan guide" }],
-  adidas: [{ href: "/guides/best-adidas-finds", label: "Best Adidas guide" }],
+  adidas: [{ href: "/brands/adidas", label: "Best Adidas guide" }],
   "new-balance": [
-    { href: "/guides/best-new-balance-finds", label: "New Balance guide" },
+    { href: "/brands/new-balance", label: "New Balance guide" },
   ],
-  asics: [{ href: "/guides/best-asics-finds", label: "Asics guide" }],
+  asics: [{ href: "/brands/asics", label: "Asics guide" }],
   "louis-vuitton": [
     { href: "/brands/louis-vuitton", label: "LV finds guide" },
   ],
@@ -301,9 +299,9 @@ const BRAND_GUIDES: Record<string, { href: string; label: string }[]> = {
   ],
   prada: [{ href: "/brands/prada", label: "Prada guide" }],
   moncler: [{ href: "/brands/moncler", label: "Moncler guide" }],
-  supreme: [{ href: "/guides/best-supreme-finds", label: "Supreme guide" }],
+  supreme: [{ href: "/brands/supreme", label: "Supreme guide" }],
   "ralph-lauren": [
-    { href: "/guides/best-ralph-lauren-finds", label: "Ralph Lauren guide" },
+    { href: "/brands/ralph-lauren", label: "Ralph Lauren guide" },
   ],
   "chrome-hearts": [
     { href: "/brands/chrome-hearts", label: "Chrome Hearts guide" },

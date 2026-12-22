@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const RESOURCES = [
   {
-    href: "/best-litbuy-finds-2026",
+    href: "/litbuy-finds",
     label: "Best LitBuy Finds 2026",
     description: "Curated editor picks with QC photos and agent links",
   },
@@ -23,12 +23,12 @@ const RESOURCES = [
     description: "QC-linked products and quality-check workflow",
   },
   {
-    href: "/rep-finds",
+    href: "/best-rep-finds",
     label: "Rep Finds Hub",
     description: "Searchable rep finds database — best, cheap, and designer lanes",
   },
   {
-    href: "/litbuy-sneakers",
+    href: "/categories/shoes",
     label: "Best LitBuy Sneakers",
     description: "Nike, Jordan, Adidas and New Balance picks",
   },

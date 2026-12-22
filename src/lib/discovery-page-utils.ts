@@ -117,7 +117,7 @@ export function getDiscoveryBrowseRails(options: {
         id: "trending",
         title: "Daily picks",
         subtitle: "A daily rotation of catalog picks",
-        href: "/trending-today",
+        href: "/trending",
         products: trending,
         showTrendingScore: true,
         freshness: "updated-daily",
@@ -135,7 +135,7 @@ export function getDiscoveryBrowseRails(options: {
         id: "sneakers",
         title: "Sneaker finds",
         subtitle: "Nike, Jordan, Adidas & more",
-        href: "/sneaker-finds",
+        href: "/categories/shoes",
         products: sneakers,
       });
     }

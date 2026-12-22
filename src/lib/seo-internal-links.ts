@@ -6,7 +6,7 @@ export const SEO_HUB_LINKS = [
   { href: "/latest-finds", label: "Latest finds" },
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
   { href: "/litbuy-finds", label: "LitBuy finds" },
-  { href: "/rep-finds", label: "Rep finds" },
+  { href: "/best-rep-finds", label: "Rep finds" },
   { href: "/litbuy-qc", label: "QC finds database" },
   { href: "/litbuy-coupons", label: "LitBuy coupons" },
   { href: "/discord-litbuy", label: "LitBuy Discord" },
@@ -16,13 +16,11 @@ export const SEO_HUB_LINKS = [
 export const FINDS_DATABASE_LINKS = [
   { href: "/latest-finds", label: "Latest finds hub" },
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-  { href: "/rep-finds", label: "Rep finds" },
-  { href: "/sneaker-finds", label: "Sneaker finds" },
+  { href: "/best-rep-finds", label: "Rep finds" },
+  { href: "/categories/shoes", label: "Sneaker finds" },
   { href: "/clothing-finds", label: "Clothing finds" },
-  { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-  { href: "/hoodie-finds", label: "Hoodie finds" },
-  { href: "/jacket-finds", label: "Jacket finds" },
-  { href: "/best-rep-finds", label: "Best rep finds" },
+  { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+  { href: "/categories/coats-and-jackets", label: "Jacket finds" },
   { href: "/litbuy-qc", label: "QC finds database" },
   { href: "/brands", label: "Brand finds" },
   { href: "/categories", label: "Category database" },
@@ -40,7 +38,7 @@ export const SPREADSHEET_CLUSTER_LINKS = [
   { href: "/mulebuy-spreadsheet", label: "MuleBuy spreadsheet" },
   { href: "/acbuy-spreadsheet", label: "ACBuy spreadsheet" },
   { href: "/brands/nike", label: "Nike spreadsheet" },
-  { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
+  { href: "/clothing-finds", label: "Streetwear spreadsheet" },
 ] as const;
 
 export const AGENT_FINDS_LINKS = [
@@ -75,16 +73,13 @@ export const AGENT_RESOURCE_LINKS = [
 ] as const;
 
 export const CATEGORY_FINDS_LINKS = [
-  { href: "/best-sneaker-finds", label: "Best sneaker finds" },
-  { href: "/best-clothing-finds", label: "Best clothing finds" },
+  { href: "/categories/shoes", label: "Best sneaker finds" },
+  { href: "/clothing-finds", label: "Best clothing finds" },
   { href: "/best-designer-finds", label: "Best designer finds" },
-  { href: "/sneaker-finds", label: "Sneaker finds" },
-  { href: "/clothing-finds", label: "Clothing finds" },
-  { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-  { href: "/hoodie-finds", label: "Hoodie finds" },
-  { href: "/jacket-finds", label: "Jacket finds" },
-  { href: "/bag-finds", label: "Bag finds" },
-  { href: "/cheap-finds", label: "Cheap finds" },
+  { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+  { href: "/categories/coats-and-jackets", label: "Jacket finds" },
+  { href: "/collections/best-bags", label: "Bag finds" },
+  { href: "/collections/best-budget-finds", label: "Cheap finds" },
   { href: "/best-rep-finds", label: "Best rep finds" },
   { href: "/latest-finds", label: "Latest finds" },
 ] as const;
@@ -94,7 +89,7 @@ export const BRAND_FINDS_LINKS = [
   { href: "/brands/jordan", label: "Jordan finds" },
   { href: "/brands/stussy", label: "Stussy finds" },
   { href: "/brands/moncler", label: "Moncler finds" },
-  { href: "/stone-island-finds", label: "Stone Island finds" },
+  { href: "/brands/stone-island", label: "Stone Island finds" },
   { href: "/brands/chrome-hearts", label: "Chrome Hearts finds" },
 ] as const;
 
@@ -102,8 +97,7 @@ export const GUIDE_AUTHORITY_LINKS = [
   { href: "/guides", label: "Guides hub" },
   { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
   { href: "/how-to-buy-reps", label: "How to buy reps" },
-  { href: "/what-are-qc-photos", label: "What are QC photos" },
-  { href: "/how-to-save-on-shipping", label: "Save on shipping" },
+  { href: "/litbuy-qc-photos", label: "What are QC photos" },
+  { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
   { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
-  { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
 ] as const;

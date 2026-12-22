@@ -213,7 +213,7 @@ const LITBUY_COUPON_SECTIONS: StaticPageSection[] = [
     ],
     links: [
       { href: LITBUY_COUPONS_PATH, label: "Canonical LitBuy coupons" },
-      { href: "/how-to-save-on-shipping", label: "Save on shipping guide" },
+      { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping guide" },
       { href: "/litbuy-coupons", label: "Shipping coupon guide" },
     ],
   },
@@ -225,7 +225,7 @@ const LITBUY_COUPON_SECTIONS: StaticPageSection[] = [
     ],
     links: [
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
     ],
   },
@@ -442,8 +442,8 @@ function buildPageConfig(
       }))
     ),
     relatedDeals: consolidateLinks([
-      { href: "/deals", label: "Best deals" },
-      { href: "/recently-added", label: "Recently added finds" },
+      { href: "/collections/best-budget-finds", label: "Best deals" },
+      { href: "/latest-finds", label: "Recently added finds" },
       { href: agent.findsPath, label: `${agent.name} finds catalog` },
       ...(isLitbuy
         ? [

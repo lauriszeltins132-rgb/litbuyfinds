@@ -21,9 +21,9 @@ export type StaticPage = {
 const GUIDE_LINKS = [
   { href: "/guides", label: "All guides" },
   { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
-  { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
+  { href: "/what-is-litbuy", label: "How LitBuy works" },
   { href: "/how-to-use-litbuy", label: "How to buy" },
-  { href: "/top-rep-sneakers", label: "Best rep sneakers" },
+  { href: "/collections/best-jordan-finds", label: "Best rep sneakers" },
   { href: "/trending", label: "Trending finds" },
   { href: "/categories/shoes", label: "Shoe finds" },
 ];
@@ -70,7 +70,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
         ],
       },
       {
@@ -102,7 +102,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/guides/what-is-a-shopping-agent", label: "What is an agent?" },
-          { href: "/guides/how-to-order-from-litbuy", label: "How to order" },
+          { href: "/how-to-use-litbuy", label: "How to order" },
         ],
       },
       {
@@ -113,7 +113,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/guides/how-to-use-litbuy-agent-links", label: "Agent links guide" },
-          { href: "/guides/how-to-order-from-litbuy", label: "How to order" },
+          { href: "/how-to-use-litbuy", label: "How to order" },
         ],
       },
       {
@@ -208,7 +208,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
           "LitBuy Finds does not process orders. For payment, warehouse, QC, or shipping issues, contact LitBuy directly or ask in the buyer communities above.",
         ],
         links: [
-          { href: "/guides/how-to-order-from-litbuy", label: "How to order guide" },
+          { href: "/how-to-use-litbuy", label: "How to order guide" },
           { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
         ],
       },
@@ -392,8 +392,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
-          { href: "/deals", label: "Deals under $30" },
-          { href: "/collections/best-budget-finds", label: "Best budget finds" },
+          { href: "/collections/best-budget-finds", label: "Deals under $30" },
         ],
       },
       {
@@ -497,7 +496,6 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         links: [
           { href: "/collections/best-budget-finds", label: "Budget collection" },
           { href: "/collections/best-under-20", label: "Under $20 finds" },
-          { href: "/deals", label: "Deals under $30" },
         ],
       },
       {
@@ -505,7 +503,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         paragraphs: [
           "Our deals page filters the catalog to items at or below $30, sorted with photos first so you can scan quickly.",
         ],
-        links: [{ href: "/deals", label: "Shop deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Shop deals under $30" }],
       },
       {
         heading: "Hidden gems",
@@ -534,7 +532,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         links: [
           { href: "/guides/beginner-guide-to-litbuy", label: "Beginner guide" },
           { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
-          { href: "/how-to-save-on-shipping", label: "Save on shipping" },
+          { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
         ],
       },
     ],
@@ -556,7 +554,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
+      { href: "/litbuy-finds", label: "Best finds 2026" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       ...GUIDE_LINKS,
@@ -592,7 +590,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         ],
         links: [
           { href: "/litbuy-coupons", label: "LitBuy coupons" },
-          { href: "/new-user-guide", label: "New user guide" },
+          { href: "/how-to-use-litbuy", label: "New user guide" },
         ],
       },
     ],

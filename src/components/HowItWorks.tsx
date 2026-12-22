@@ -17,7 +17,7 @@ const STEPS = [
     step: "3",
     title: "Click the LitBuy link",
     description: "Open the listing on LitBuy from any product page.",
-    href: "/guides/how-litbuy-works",
+    href: "/what-is-litbuy",
   },
   {
     step: "4",
@@ -29,7 +29,7 @@ const STEPS = [
     step: "5",
     title: "Add item to cart",
     description: "Confirm size and color, then purchase through LitBuy.",
-    href: "/guides/how-to-order-from-litbuy",
+    href: "/how-to-use-litbuy",
   },
   {
     step: "6",

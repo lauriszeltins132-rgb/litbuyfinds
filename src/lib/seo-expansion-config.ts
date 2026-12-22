@@ -87,10 +87,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "This is different from the full sneaker category page, which shows a broader filter of every shoe listing. Use both: browse the category for depth, use this page for a ranked starting point.",
         ],
         links: [
-          { href: "/sneaker-finds", label: "All sneaker finds" },
+          { href: "/categories/shoes", label: "All sneaker finds" },
           { href: "/brands/nike", label: "Nike finds" },
           { href: "/brands/jordan", label: "Jordan finds" },
-          { href: "/top-rep-sneakers", label: "Top rep sneakers list" },
+          { href: "/collections/best-jordan-finds", label: "Top rep sneakers list" },
         ],
       },
       {
@@ -99,17 +99,15 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Every pick links to LitBuy, Kakobuy, MuleBuy, or your preferred agent. Reference QC on a product page shows batch examples — warehouse QC on LitBuy is the final check before you ship.",
         ],
         links: [
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
-          { href: "/litbuy-qc-photos", label: "LitBuy QC guide" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
         ],
       },
     ],
     relatedLinks: [
       { href: "/finds", label: "Finds hub" },
-      { href: "/sneaker-finds", label: "Sneaker category" },
-      { href: "/shoe-spreadsheet", label: "Shoe spreadsheet" },
-      { href: "/top-rep-sneakers", label: "Sneaker buying guide" },
+      { href: "/categories/shoes", label: "Sneaker category" },
+      { href: "/collections/best-jordan-finds", label: "Sneaker buying guide" },
       ...HUB.slice(0, 3),
     ],
     faqs: [
@@ -159,9 +157,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/clothing-finds", label: "All clothing finds" },
-          { href: "/hoodie-finds", label: "Hoodie finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
         ],
       },
       {
@@ -179,8 +176,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     relatedLinks: [
       { href: "/finds", label: "Finds hub" },
       { href: "/clothing-finds", label: "Clothing category" },
-      { href: "/cheap-finds", label: "Budget finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear guide" },
+      { href: "/collections/best-budget-finds", label: "Budget finds" },
       ...CATEGORIES.filter((l) => l.href !== "/clothing-finds").slice(0, 3),
     ],
     faqs: [
@@ -249,7 +245,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           { href: "/brands/moncler", label: "Moncler finds" },
           { href: "/brands/prada", label: "Prada finds" },
           { href: "/brands/chrome-hearts", label: "Chrome Hearts finds" },
-          { href: "/stone-island-finds", label: "Stone Island finds" },
+          { href: "/brands/stone-island", label: "Stone Island finds" },
         ],
       },
       {
@@ -258,17 +254,16 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Hardware, badges, and logo embroidery are the usual failure points. Compare reference QC on LitBuy Finds with warehouse photos on LitBuy before approving shipment — designer batches are not interchangeable.",
         ],
         links: [
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/litbuy-qc", label: "QC authority page" },
           { href: "/guides/qc-checklist-for-bags", label: "Bag QC checklist" },
         ],
       },
     ],
     relatedLinks: [
-      { href: "/rep-finds", label: "Rep finds hub" },
+      { href: "/best-rep-finds", label: "Rep finds hub" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/best-rep-finds", label: "Best rep finds" },
-      { href: "/top-designer-bags", label: "Designer bags list" },
+      { href: "/collections/best-bags", label: "Designer bags list" },
       { href: "/brands/moncler", label: "Moncler guide" },
       { href: "/brands/prada", label: "Prada guide" },
     ],
@@ -321,8 +316,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/brands/nike", label: "Nike finds" },
           { href: "/brands/jordan", label: "Jordan finds" },
-          { href: "/best-sneaker-finds", label: "Best sneaker finds" },
-          { href: "/top-rep-sneakers", label: "Top rep sneakers" },
+          { href: "/categories/shoes", label: "Best sneaker finds" },
+          { href: "/collections/best-jordan-finds", label: "Top rep sneakers" },
         ],
       },
       {
@@ -349,10 +344,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-sneaker-finds", label: "Best sneaker finds" },
+      { href: "/categories/shoes", label: "Best sneaker finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/discord-litbuy", label: "LitBuy Discord" },
-      { href: "/shoe-spreadsheet", label: "Sneaker spreadsheet" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
       ...HUB.filter((l) => !["/litbuy-finds"].includes(l.href)).slice(0, 3),
@@ -399,10 +393,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Streetwear hoodies, puffer jackets, graphic tees, cargos, and designer fashion layers from Moncler, Stone Island, Ralph Lauren, Stussy, and more. Each listing links to agent checkout.",
         ],
         links: [
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-          { href: "/hoodie-finds", label: "Hoodie finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/best-clothing-finds", label: "Best clothing finds" },
+          { href: "/clothing-finds", label: "Streetwear finds" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
         ],
       },
       {
@@ -411,10 +404,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Hoodies and graphic tees lead everyday clicks. Puffer jackets and outerwear from Moncler, Stone Island, and Arc'teryx-style labels need extra QC. Streetwear staples from Stussy, Essentials, and Corteiz appear across hoodie and streetwear find pages.",
         ],
         links: [
-          { href: "/hoodie-finds", label: "Hoodie finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-          { href: "/best-clothing-finds", label: "Best clothing finds" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
+          { href: "/clothing-finds", label: "Streetwear finds" },
         ],
       },
       {
@@ -431,12 +423,11 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-clothing-finds", label: "Best clothing finds" },
+      { href: "/clothing-finds", label: "Best clothing finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-      { href: "/hoodie-finds", label: "Hoodie finds" },
-      { href: "/jacket-finds", label: "Jacket finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
+      { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+      { href: "/categories/coats-and-jackets", label: "Jacket finds" },
       { href: "/finds", label: "Finds hub" },
       { href: "/litbuy-qc", label: "QC database" },
       ...CATEGORIES.filter((l) => l.href !== "/clothing-finds").slice(0, 3),
@@ -494,7 +485,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Graphic hoodies, cargos, varsity jackets, and logo-heavy layers from Stussy, Corteiz, Supreme, and Essentials. Each listing links to verified Weidian or Taobao checkout through LitBuy, Kakobuy, MuleBuy, or other supported agents.",
         ],
         links: [
-          { href: "/hoodie-finds", label: "Hoodie finds" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
           { href: "/latest-finds", label: "Latest finds" },
         ],
@@ -507,7 +498,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         links: [
           { href: "/brands/stussy", label: "Stussy" },
           { href: "/brands/corteiz", label: "Corteiz" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear spreadsheet" },
+          { href: "/clothing-finds", label: "Streetwear spreadsheet" },
         ],
       },
       {
@@ -524,7 +515,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     ],
     relatedLinks: [
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/hoodie-finds", label: "Hoodie finds" },
+      { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
@@ -578,9 +569,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/collections/best-bags", label: "LitBuy bags hub" },
-          { href: "/top-designer-bags", label: "Designer bags list" },
           { href: "/categories/accessories", label: "Accessories category" },
-          { href: "/guides/best-bag-finds", label: "Bag buying guide" },
         ],
       },
       {
@@ -590,7 +579,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC database" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
         ],
       },
@@ -671,7 +660,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC database" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
         ],
       },
@@ -693,15 +682,13 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Puffers are bulky — factor volumetric weight into shipping. Bundle jackets with lighter items in one parcel when possible, and use rehearsal packing on your agent before paying freight.",
         ],
         links: [
-          { href: "/how-to-save-on-shipping", label: "Save on shipping" },
-          { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
+          { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
         ],
       },
     ],
     relatedLinks: [
-      { href: "/hoodie-finds", label: "Hoodie finds" },
+      { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-qc", label: "QC database" },
@@ -755,7 +742,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/best-litbuy-hoodies", label: "LitBuy hoodies hub" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
+          { href: "/clothing-finds", label: "Streetwear finds" },
         ],
       },
       {
@@ -782,8 +769,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     ],
     relatedLinks: [
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-      { href: "/jacket-finds", label: "Jacket finds" },
+      { href: "/categories/coats-and-jackets", label: "Jacket finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/litbuy-qc", label: "QC database" },
@@ -841,14 +827,13 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/collections/best-under-20", label: "Under $20" },
-          { href: "/best-under-30", label: "Under $30" },
-          { href: "/collections/best-budget-finds", label: "Top budget list" },
+          { href: "/collections/best-budget-finds", label: "Under $30" },
         ],
       },
     ],
     relatedLinks: [
-      { href: "/rep-finds", label: "Rep finds hub" },
-      { href: "/deals", label: "Deals hub" },
+      { href: "/best-rep-finds", label: "Rep finds hub" },
+      { href: "/collections/best-budget-finds", label: "Deals hub" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
       ...HUB.slice(0, 4),
     ],
@@ -892,8 +877,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "This page ranks standout picks. The main /rep-finds authority covers cheap rep finds, designer rep finds, category lanes, and how rep finds connect to the LitBuy Spreadsheet and QC database.",
         ],
         links: [
-          { href: "/rep-finds", label: "Rep finds hub" },
-          { href: "/cheap-finds", label: "Cheap finds" },
+          { href: "/best-rep-finds", label: "Rep finds hub" },
+          { href: "/collections/best-budget-finds", label: "Cheap finds" },
           { href: "/best-designer-finds", label: "Designer finds" },
         ],
       },
@@ -915,7 +900,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Sneakers, streetwear, designer outerwear, and bags each have dedicated find pages. Start at the rep finds hub for overview, then drill into sneaker finds or clothing finds for full category browsing.",
         ],
         links: [
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
           { href: "/best-designer-finds", label: "Designer finds" },
           { href: "/latest-finds", label: "Latest finds" },
@@ -927,7 +912,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           `Best rep finds highlights editor-ranked products from the LitBuy Finds database of ${FINDS_STATS.totalFindsLabel} finds. Every listing links to a full product page with brand and category connections — use Latest Finds for new spreadsheet imports and the LitBuy Spreadsheet guide for bulk reference.`,
         ],
         links: [
-          { href: "/rep-finds", label: "Rep finds hub" },
+          { href: "/best-rep-finds", label: "Rep finds hub" },
           { href: "/latest-finds", label: "Latest finds hub" },
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
           { href: "/litbuy-qc", label: "QC finds database" },
@@ -936,13 +921,13 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/rep-finds", label: "Rep finds hub" },
+      { href: "/best-rep-finds", label: "Rep finds hub" },
       { href: "/finds", label: "Finds hub" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
       { href: "/litbuy-finds", label: "Best LitBuy finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
       ...CATEGORIES.slice(0, 3),
     ],
@@ -1014,9 +999,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/best-rep-finds", label: "Best rep finds" },
-          { href: "/cheap-finds", label: "Cheap finds" },
+          { href: "/collections/best-budget-finds", label: "Cheap finds" },
           { href: "/best-designer-finds", label: "Designer finds" },
-          { href: "/best-under-30", label: "Under $30" },
         ],
       },
       {
@@ -1025,11 +1009,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Sneakers, clothing, streetwear, hoodies, jackets, and bags each have dedicated find databases. Jump into a category when you want filters and volume; return here for the overall rep finds map.",
         ],
         links: [
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
-          { href: "/bag-finds", label: "Bag finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
+          { href: "/collections/best-bags", label: "Bag finds" },
         ],
       },
       {
@@ -1039,9 +1022,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC finds database" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-          { href: "/best-rep-spreadsheets", label: "Rep spreadsheets" },
         ],
       },
     ],
@@ -1052,9 +1034,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/litbuy-finds", label: "LitBuy finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
       { href: "/finds", label: "Finds hub" },
-      { href: "/cheap-finds", label: "Cheap finds" },
+      { href: "/collections/best-budget-finds", label: "Cheap finds" },
       { href: "/best-designer-finds", label: "Designer finds" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
       ...CATEGORIES.slice(0, 3),
     ],
@@ -1125,9 +1107,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/discord-litbuy", label: "LitBuy Discord" },
       { href: "/guides", label: "Guides" },
       ...AGENTS,
-      { href: "/chinese-agent-finds", label: "Chinese agent finds" },
-      { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets" },
-      { href: "/best-rep-spreadsheets", label: "Best rep spreadsheets" },
+      { href: "/litbuy-vs-other-agents", label: "Chinese agent finds" },
+      { href: "/litbuy-spreadsheet", label: "Agent spreadsheets" },
     ],
     faqs: [
       {
@@ -1164,8 +1145,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Weidian is popular for sneakers and streetwear. Taobao covers a wider fashion mix. Agents like LitBuy handle payment, warehouse storage, QC photos, and international shipping.",
         ],
         links: [
-          { href: "/litbuy-taobao", label: "Taobao guide" },
-          { href: "/best-weidian-finds", label: "Best Weidian finds" },
+          { href: "/guides/how-to-buy-from-taobao", label: "Taobao guide" },
+          { href: "/guides/how-to-buy-from-weidian", label: "Best Weidian finds" },
         ],
       },
       {
@@ -1177,8 +1158,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-agent-finds", label: "Best agent finds" },
-      { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets" },
+      { href: "/litbuy-vs-other-agents", label: "Best agent finds" },
+      { href: "/litbuy-spreadsheet", label: "Agent spreadsheets" },
       ...SPREADSHEETS.slice(0, 4),
     ],
     faqs: [
@@ -1242,8 +1223,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     ],
     relatedLinks: [
       ...SPREADSHEETS,
-      { href: "/best-rep-spreadsheets", label: "Best rep spreadsheets" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/litbuy-spreadsheet", label: "Best rep spreadsheets" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/discord-litbuy", label: "LitBuy Discord" },
@@ -1282,10 +1263,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
       { href: "/latest-finds", label: "Latest finds" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
-      { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets hub" },
       ...SPREADSHEETS,
       { href: "/discord-litbuy", label: "LitBuy Discord" },
     ],
@@ -1338,7 +1318,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           { href: "/finds", label: "Finds hub" },
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
           { href: "/litbuy-qc", label: "QC finds database" },
-          { href: "/rep-finds", label: "Rep finds" },
+          { href: "/best-rep-finds", label: "Rep finds" },
           { href: "/categories", label: "Category database" },
         ],
       },
@@ -1348,11 +1328,10 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "New drops span sneakers, clothing, streetwear, and outerwear. Use category find pages when you want the full database for one lane — not just today's additions.",
         ],
         links: [
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-          { href: "/hoodie-finds", label: "Hoodie finds" },
-          { href: "/jacket-finds", label: "Jacket finds" },
+          { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
+          { href: "/categories/coats-and-jackets", label: "Jacket finds" },
           { href: "/best-rep-finds", label: "Best rep finds" },
         ],
       },
@@ -1363,8 +1342,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet guide" },
-          { href: "/recently-added", label: "Recently added" },
-          { href: "/trending-today", label: "Trending today" },
+          { href: "/latest-finds", label: "Recently added" },
+          { href: "/trending", label: "Trending today" },
         ],
       },
       {
@@ -1375,7 +1354,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/litbuy-qc", label: "QC product database" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/collections/best-qc-approved-finds", label: "QC finds collection" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC photos" },
         ],
@@ -1385,11 +1364,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
       { href: "/finds", label: "Finds hub" },
       { href: "/litbuy-finds", label: "LitBuy finds catalog" },
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
-      { href: "/rep-finds", label: "Rep finds" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
+      { href: "/best-rep-finds", label: "Rep finds" },
+      { href: "/categories/shoes", label: "Sneaker finds" },
       { href: "/clothing-finds", label: "Clothing finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-      { href: "/best-rep-finds", label: "Best rep finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
       { href: "/brands", label: "Brand finds" },
       { href: "/categories", label: "Categories" },
@@ -1452,9 +1429,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     brandLinks: ["nike"],
     categoryLinks: ["shoes"],
     relatedLinks: [
-      { href: "/best-sneaker-finds", label: "Best sneaker finds" },
+      { href: "/categories/shoes", label: "Best sneaker finds" },
       { href: "/brands/nike", label: "Best Nike finds" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/finds", label: "Finds hub" },
     ],
     sections: [
@@ -1487,9 +1463,8 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Most Nike finds land in sneakers, with Tech Fleece and ACG pieces in clothing and outerwear. Use sneaker finds for footwear-focused browsing and clothing finds for layers.",
         ],
         links: [
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
           { href: "/clothing-finds", label: "Clothing finds" },
-          { href: "/categories/shoes", label: "Shoes category" },
         ],
       },
     ],
@@ -1529,10 +1504,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     brandLinks: ["jordan", "nike"],
     categoryLinks: ["shoes"],
     relatedLinks: [
-      { href: "/best-sneaker-finds", label: "Best sneaker finds" },
+      { href: "/categories/shoes", label: "Best sneaker finds" },
       { href: "/brands/jordan", label: "Best Jordan finds" },
       { href: "/brands/nike", label: "Nike finds" },
-      { href: "/sneaker-finds", label: "Sneaker finds" },
       { href: "/finds", label: "Finds hub" },
     ],
     sections: [
@@ -1543,7 +1517,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
         ],
         links: [
           { href: "/brands/jordan", label: "Jordan brand hub" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
         ],
       },
       {
@@ -1555,7 +1529,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           { href: "/brands/jordan", label: "Jordan spreadsheet" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/litbuy-qc", label: "QC database" },
-          { href: "/sneaker-finds", label: "Sneaker finds" },
+          { href: "/categories/shoes", label: "Sneaker finds" },
         ],
       },
     ],
@@ -1594,10 +1568,9 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     filter: { keywords: ["stussy"] },
     brandLinks: ["stussy"],
     relatedLinks: [
-      { href: "/best-clothing-finds", label: "Best clothing finds" },
+      { href: "/clothing-finds", label: "Best clothing finds" },
       { href: "/brands/stussy", label: "Best Stussy finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-      { href: "/hoodie-finds", label: "Hoodie finds" },
+      { href: "/best-litbuy-hoodies", label: "Hoodie finds" },
       { href: "/finds", label: "Finds hub" },
     ],
     sections: [
@@ -1640,7 +1613,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     relatedLinks: [
       { href: "/best-designer-finds", label: "Best designer finds" },
       { href: "/collections/best-moncler-finds", label: "Moncler collection" },
-      { href: "/jacket-finds", label: "Jacket finds" },
+      { href: "/categories/coats-and-jackets", label: "Jacket finds" },
       { href: "/finds", label: "Finds hub" },
       { href: "/brands/moncler", label: "Moncler guide" },
     ],
@@ -1651,7 +1624,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Puffer shape, badge alignment, and zipper hardware are the usual QC focus points. Compare reference QC on the product page with warehouse photos before approving international freight.",
         ],
         links: [
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/guides/qc-checklist-for-clothing", label: "Clothing QC checklist" },
         ],
       },
@@ -1682,7 +1655,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     brandLinks: ["chrome-hearts"],
     relatedLinks: [
       { href: "/best-designer-finds", label: "Best designer finds" },
-      { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
+      { href: "/clothing-finds", label: "Streetwear finds" },
       { href: "/categories/accessories", label: "Accessories" },
       { href: "/finds", label: "Finds hub" },
       { href: "/brands/chrome-hearts", label: "Chrome Hearts guide" },
@@ -1724,7 +1697,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     filter: { keywords: ["prada"] },
     brandLinks: ["prada"],
     relatedLinks: [
-      { href: "/bag-finds", label: "Bag finds" },
+      { href: "/collections/best-bags", label: "Bag finds" },
       { href: "/best-rep-finds", label: "Designer finds" },
       { href: "/finds", label: "Finds hub" },
     ],
@@ -1755,7 +1728,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     categoryLinks: ["coats-and-jackets"],
     relatedLinks: [
       { href: "/best-designer-finds", label: "Best designer finds" },
-      { href: "/jacket-finds", label: "Jacket finds" },
+      { href: "/categories/coats-and-jackets", label: "Jacket finds" },
       { href: "/brands/stone-island", label: "Stone Island brand hub" },
       { href: "/finds", label: "Finds hub" },
     ],
@@ -1766,7 +1739,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
           "Compass badge placement and arm patch stitching separate good batches from bad ones. Use reference QC on LitBuy Finds, then verify your exact jacket on warehouse photos.",
         ],
         links: [
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/brands/moncler", label: "Moncler finds" },
         ],
       },
@@ -1795,7 +1768,7 @@ export const SEO_EXPANSION_PAGES: Record<string, SeoLandingPageEntry> = {
     updateFrequency: "weekly",
     filter: { keywords: ["canada goose", "goose"] },
     relatedLinks: [
-      { href: "/jacket-finds", label: "Jacket finds" },
+      { href: "/categories/coats-and-jackets", label: "Jacket finds" },
       { href: "/brands/moncler", label: "Moncler finds" },
       { href: "/finds", label: "Finds hub" },
     ],

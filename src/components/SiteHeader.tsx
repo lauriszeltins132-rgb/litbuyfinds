@@ -18,7 +18,7 @@ const navLinks = [
   { href: "/finds", label: "Finds" },
   { href: "/trending", label: "Trending" },
   { href: "/latest-finds", label: "New Finds" },
-  { href: "/best-litbuy-finds-2026", label: "Best 2026" },
+  { href: "/litbuy-finds", label: "Best 2026" },
   { href: "/guides", label: "Guides" },
   { href: "/brands", label: "Brands" },
   { href: "/categories", label: "Categories" },

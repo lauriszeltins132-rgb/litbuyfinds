@@ -63,7 +63,7 @@ export default function HomepageSeoContent() {
                 LitBuy spreadsheet
               </Link>
               <Link
-                href="/sneaker-finds"
+                href="/categories/shoes"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 Sneaker finds
@@ -75,19 +75,19 @@ export default function HomepageSeoContent() {
                 Clothing finds
               </Link>
               <Link
-                href="/streetwear-spreadsheet"
+                href="/clothing-finds"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 Streetwear finds
               </Link>
               <Link
-                href="/hoodie-finds"
+                href="/best-litbuy-hoodies"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 Hoodie finds
               </Link>
               <Link
-                href="/jacket-finds"
+                href="/categories/coats-and-jackets"
                 className="rounded-full border border-border px-3 py-1.5 text-xs font-bold hover:border-accent/40 hover:text-accent"
               >
                 Jacket finds

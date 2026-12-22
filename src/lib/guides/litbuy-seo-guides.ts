@@ -33,8 +33,8 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
           "Use spreadsheets when you want the raw source. Use LitBuy Finds when you want discovery, filters, and shareable collection pages.",
         ],
         links: [
-          { href: "/top-litbuy-finds-this-month", label: "Top finds this month" },
-          { href: "/guides/litbuy-shopping-agent", label: "LitBuy shopping agent" },
+          { href: "/trending", label: "Top finds this month" },
+          { href: "/what-is-litbuy", label: "LitBuy shopping agent" },
         ],
       },
     ],
@@ -107,7 +107,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
     ],
     relatedLinks: [
       { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
-      { href: "/most-popular-finds-now", label: "Popular today" },
+      { href: "/trending", label: "Popular today" },
       ...CORE_LINKS,
     ],
   }),
@@ -164,7 +164,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/guides/what-is-litbuy", label: "What is LitBuy?" },
-          { href: "/guides/how-to-order-from-litbuy", label: "How to order" },
+          { href: "/how-to-use-litbuy", label: "How to order" },
         ],
       },
     ],
@@ -176,8 +176,8 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-weidian-finds", label: "Weidian finds" },
-      { href: "/guides/litbuy-taobao-finds", label: "Taobao finds" },
+      { href: "/guides/how-to-buy-from-weidian", label: "Weidian finds" },
+      { href: "/guides/how-to-buy-from-taobao", label: "Taobao finds" },
       ...CORE_LINKS,
     ],
   }),
@@ -211,8 +211,8 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/guides/litbuy-taobao-finds", label: "Taobao finds" },
-      { href: "/litbuy-sneakers", label: "Best sneakers" },
+      { href: "/guides/how-to-buy-from-taobao", label: "Taobao finds" },
+      { href: "/categories/shoes", label: "Best sneakers" },
       ...CORE_LINKS,
     ],
   }),
@@ -246,7 +246,7 @@ export const LITBUY_SEO_GUIDES: Record<string, GuidePage> = {
       },
     ],
     relatedLinks: [
-      { href: "/best-weidian-finds", label: "Weidian finds" },
+      { href: "/guides/how-to-buy-from-weidian", label: "Weidian finds" },
       { href: "/collections/best-jackets", label: "Best jackets" },
       ...CORE_LINKS,
     ],

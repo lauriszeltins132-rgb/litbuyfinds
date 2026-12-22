@@ -319,7 +319,7 @@ export const BRAND_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Simple RL tees and polos sometimes overlap with budget collections. Check deals when you want rotation basics at lower price points.",
         ],
-        links: [{ href: "/deals", label: "Budget finds under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Budget finds under $30" }],
       },
     ],
     faqs: [
@@ -368,7 +368,7 @@ export const BRAND_GUIDES: Record<string, GuidePage> = {
           "Trending Supreme rows often surface in streetwear collections before you find them on a long brand scroll. Cross-check when hunting current graphics.",
         ],
         links: [
-          { href: "/streetwear-spreadsheet", label: "Top streetwear finds" },
+          { href: "/clothing-finds", label: "Top streetwear finds" },
           { href: "/trending", label: "Trending finds" },
         ],
       },

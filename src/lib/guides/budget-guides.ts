@@ -27,7 +27,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "The deals page focuses on sub-$30 listings — strong for test pieces, basics, and accessories. Pair one deal item with a mid-tier main piece rather than filling a haul with only the lowest rows.",
         ],
-        links: [{ href: "/deals", label: "Deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Deals under $30" }],
       },
       {
         heading: "Remember shipping is not the listing price",
@@ -42,7 +42,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
           "Not every affordable row lands on budget collections immediately. Recently added and category pages sometimes surface cheap basics before they hit editorial lists.",
         ],
         links: [
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
           { href: "/categories", label: "All categories" },
         ],
       },
@@ -78,7 +78,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "The deals page is built around the under-$30 band. Start here for a tight scroll instead of filtering the entire site manually.",
         ],
-        links: [{ href: "/deals", label: "Deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Deals under $30" }],
       },
       {
         heading: "Cross-check the budget top list",
@@ -136,14 +136,14 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "The top products under $50 page groups catalog rows in a mid-budget band. Use it when $30 deals feel too basic but you are not ready for premium price tiers.",
         ],
-        links: [{ href: "/top-products-under-50", label: "Top finds under $50" }],
+        links: [{ href: "/collections/best-under-50", label: "Top finds under $50" }],
       },
       {
         heading: "Compare $30 vs $50 tiers consciously",
         paragraphs: [
           "The jump from deals to under-$50 often buys better fabric, stitching, or branding detail — but not always. Open parallel listings in both lanes when deciding if the extra $15–$20 matters.",
         ],
-        links: [{ href: "/deals", label: "Deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Deals under $30" }],
       },
       {
         heading: "Stretch $50 across one anchor plus extras",
@@ -311,7 +311,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Basics and accessories fit the deals lane well. Stack affordable tees and socks, then allocate more budget to shoes or a backpack.",
         ],
-        links: [{ href: "/deals", label: "Deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Deals under $30" }],
       },
       {
         heading: "Browse bags for campus carry",
@@ -325,7 +325,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "School start dates do not wait for slow shipping lines. Browse and buy with enough lead time for warehouse QC and freight.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "How to order" }],
+        links: [{ href: "/how-to-use-litbuy", label: "How to order" }],
       },
     ],
     faqs: [
@@ -375,7 +375,7 @@ export const BUDGET_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/categories/tshirts", label: "T-shirts" },
-          { href: "/deals", label: "Budget deals" },
+          { href: "/collections/best-budget-finds", label: "Budget deals" },
         ],
       },
       {

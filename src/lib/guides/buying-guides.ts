@@ -92,7 +92,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
           "Many product listings here source from Weidian URLs embedded in the agent link. Filter by category or brand, open the card, and read any notes on the row before you click through.",
         ],
         links: [
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
           { href: "/brands", label: "Brand pages" },
         ],
       },
@@ -108,7 +108,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Weidian domestic shipping is usually fast relative to international legs. When QC lands, compare to reference photos you saved while browsing. Use your own judgment on whether flaws are acceptable for the price.",
         ],
-        links: [{ href: "/guides/how-litbuy-works", label: "Full LitBuy flow" }],
+        links: [{ href: "/what-is-litbuy", label: "Full LitBuy flow" }],
       },
     ],
     faqs: [
@@ -168,7 +168,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Complete payment on LitBuy, not on Taobao directly. Warehouse QC is where you confirm the seller sent the colorway you picked. QC references from the find page are comparison material, not a substitute.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "Order walkthrough" }],
+        links: [{ href: "/how-to-use-litbuy", label: "Order walkthrough" }],
       },
     ],
     faqs: [
@@ -216,7 +216,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/categories", label: "Categories" },
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
         ],
       },
       {
@@ -275,7 +275,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "You do not need one mega checkout day. Buy item one, see how fast it hits the warehouse, then add item two while the first waits in storage. Just watch free storage timers on LitBuy.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "How to order" }],
+        links: [{ href: "/how-to-use-litbuy", label: "How to order" }],
       },
       {
         heading: "Approve QC before you bundle",
@@ -344,8 +344,8 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
           "Cheapest is not always best. Read recent delivery times for your country, customs habits, and size limits. A mid-priced line with tracking you trust beats a lost budget parcel.",
         ],
         links: [
-          { href: "/guides/how-to-order-from-litbuy", label: "Order and ship flow" },
-          { href: "/recently-added", label: "Stock up on small finds" },
+          { href: "/how-to-use-litbuy", label: "Order and ship flow" },
+          { href: "/latest-finds", label: "Stock up on small finds" },
         ],
       },
       {
@@ -405,7 +405,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Spreadsheet URLs go stale. Always open agent links from the live product page on LitBuy Finds rather than a bookmark from last month. Imports refresh on recently added when curators update rows.",
         ],
-        links: [{ href: "/recently-added", label: "Recently added" }],
+        links: [{ href: "/latest-finds", label: "Recently added" }],
       },
       {
         heading: "Verify on LitBuy before paying",
@@ -413,7 +413,7 @@ export const BUYING_GUIDES: Record<string, GuidePage> = {
           "LitBuy shows the live marketplace listing. Confirm color code, size, and thumbnail. QC references on the find page helped you browse before buying — this screen is the last check before money leaves your account.",
         ],
         links: [
-          { href: "/guides/how-to-order-from-litbuy", label: "Complete an order" },
+          { href: "/how-to-use-litbuy", label: "Complete an order" },
           { href: "/brands/nike", label: "Browse Nike finds" },
         ],
       },

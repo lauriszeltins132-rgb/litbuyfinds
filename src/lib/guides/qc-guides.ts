@@ -26,7 +26,7 @@ export const QC_GUIDES: Record<string, GuidePage> = {
           "You buy through an agent. The seller ships domestically to the warehouse. Staff unpacks the parcel, photographs the item from several angles, and uploads the images to your order panel. You approve, request a closer shot, or open a support ticket if something looks wrong.",
         ],
         links: [
-          { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
+          { href: "/what-is-litbuy", label: "How LitBuy works" },
           { href: "/guides/how-to-check-qc-photos", label: "How to check QC photos" },
         ],
       },

@@ -40,7 +40,7 @@ export default function BrandProductRails({
         <DiscoveryRail
           title={`Recently Added ${brandName} (${rails.stats.recentlyAddedCount})`}
           subtitle="Fresh listings in the catalog"
-          href="/recently-added"
+          href="/latest-finds"
           products={rails.recentlyAdded}
         />
       ) : null}
@@ -58,7 +58,7 @@ export default function BrandProductRails({
         <DiscoveryRail
           title={`Budget ${brandName} Finds (${rails.stats.budgetCount})`}
           subtitle="Under $50 — great for haul fillers"
-          href="/best-under-50"
+          href="/collections/best-under-50"
           products={rails.bestUnder50}
         />
       ) : null}

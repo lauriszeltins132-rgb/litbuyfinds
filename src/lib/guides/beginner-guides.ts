@@ -43,8 +43,8 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           "QC references on a find page can help you compare batches, but warehouse photos of your exact item are still the check that matters before you ship.",
         ],
         links: [
-          { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
-          { href: "/recently-added", label: "Recently added listings" },
+          { href: "/what-is-litbuy", label: "How LitBuy works" },
+          { href: "/latest-finds", label: "Recently added listings" },
         ],
       },
     ],
@@ -86,7 +86,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           "An agent gives sellers a warehouse address in China and converts your payment so the order can go through.",
         ],
         links: [
-          { href: "/guides/why-use-a-shopping-agent", label: "Why use a shopping agent?" },
+          { href: "/guides/what-is-a-shopping-agent", label: "Why use a shopping agent?" },
           { href: "/categories", label: "Browse categories" },
         ],
       },
@@ -96,8 +96,8 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           "You submit a link, pay the item price plus a service fee, and wait for domestic delivery to the warehouse. Staff can photograph the product for QC. When you are happy — or when you have more items ready — you pay freight and the parcel leaves for your country.",
         ],
         links: [
-          { href: "/guides/how-litbuy-works", label: "How LitBuy works" },
-          { href: "/guides/how-to-order-from-litbuy", label: "How to order from LitBuy" },
+          { href: "/what-is-litbuy", label: "How LitBuy works" },
+          { href: "/how-to-use-litbuy", label: "How to order from LitBuy" },
         ],
       },
       {
@@ -176,7 +176,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "A $12 accessory plus fees and solo shipping rarely makes sense. Many buyers shortlist finds on LitBuy Finds, buy a few pieces over a couple of weeks, then ship once.",
         ],
-        links: [{ href: "/recently-added", label: "Recently added finds" }],
+        links: [{ href: "/latest-finds", label: "Recently added finds" }],
       },
     ],
     faqs: [
@@ -225,7 +225,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Check color, size, and variant on the LitBuy product screen. Prices can shift slightly from the find page — marketplace sellers update listings often. Pay with your LitBuy balance or linked method.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "How to order from LitBuy" }],
+        links: [{ href: "/how-to-use-litbuy", label: "How to order from LitBuy" }],
       },
       {
         heading: "Warehouse arrival and QC",
@@ -296,7 +296,6 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         links: [
           { href: "/how-to-use-litbuy", label: "How to buy from LitBuy" },
           { href: "/guides/how-to-use-litbuy-agent-links", label: "LitBuy agent link converter" },
-          { href: "/guides/how-to-order-from-litbuy", label: "Order walkthrough" },
         ],
       },
       {
@@ -354,7 +353,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
           "We map each row to a URL on LitBuy Finds with brand detection, category placement, and card text for browsing. Agent links on the product page should match the sheet intent — always confirm on LitBuy before paying.",
         ],
         links: [
-          { href: "/recently-added", label: "Recently added imports" },
+          { href: "/latest-finds", label: "Recently added imports" },
           { href: "/guides/how-to-use-litbuy-finds", label: "Site browsing tips" },
         ],
       },
@@ -366,7 +365,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         links: [
           { href: "/litbuy-spreadsheet", label: "Complete LitBuy spreadsheet" },
           { href: "/latest-finds", label: "Latest spreadsheet additions" },
-          { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
+          { href: "/litbuy-finds", label: "Best finds 2026" },
           { href: "/collections/best-budget-finds", label: "Budget finds" },
           { href: "/trending", label: "Trending finds" },
           { href: "/brands", label: "Brand index" },
@@ -412,7 +411,7 @@ export const BEGINNER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/trending", label: "Trending" },
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
           { href: "/categories/shoes", label: "Shoe category" },
         ],
       },

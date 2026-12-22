@@ -128,7 +128,7 @@ export default function BrandSeoBlock({
               ))}
             </ul>
             <Link
-              href="/guides/how-to-order-from-litbuy"
+              href="/how-to-use-litbuy"
               className="mt-4 inline-block text-xs font-bold text-accent hover:underline"
             >
               How to order guide →

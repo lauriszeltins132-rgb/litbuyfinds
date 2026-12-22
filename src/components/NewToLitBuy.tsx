@@ -9,7 +9,7 @@ const CARDS = [
   {
     title: "How to Order",
     description: "From find to cart: account setup, QC, and shipping prep.",
-    href: "/guides/how-to-order-from-litbuy",
+    href: "/how-to-use-litbuy",
   },
   {
     title: "QC Photos Explained",

@@ -59,8 +59,8 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
             { href: "/latest-finds", label: "Latest finds" },
             { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
             { href: "/litbuy-qc", label: "QC database" },
-            { href: "/litbuy-sneakers", label: "Best sneakers" },
-            { href: "/best-under-50", label: "Under $50" },
+            { href: "/categories/shoes", label: "Best sneakers" },
+            { href: "/collections/best-under-50", label: "Under $50" },
           ],
         },
         {
@@ -90,8 +90,8 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
             { href: "/latest-finds", label: "Latest finds" },
             { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
             { href: "/litbuy-qc", label: "QC database" },
-            { href: "/best-jordan-finds-2026", label: "Jordan 2026" },
-            { href: "/litbuy-sneakers", label: "Best sneakers" },
+            { href: "/collections/best-jordan-finds", label: "Jordan 2026" },
+            { href: "/categories/shoes", label: "Best sneakers" },
           ],
         },
       ]
@@ -110,7 +110,7 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
           paragraphs: [
             "Campus and Samba colorways are community favorites. Compare listing photos to reference QC before you buy.",
           ],
-          links: [{ href: "/guides/best-adidas-finds", label: "Adidas guide" }],
+          links: [{ href: "/brands/adidas", label: "Adidas guide" }],
         },
       ]
     ),
@@ -154,7 +154,7 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
           ],
           links: [
             { href: "/best-litbuy-hoodies", label: "Best hoodies" },
-            { href: "/best-under-50", label: "Under $50" },
+            { href: "/collections/best-under-50", label: "Under $50" },
           ],
         },
       ]
@@ -213,7 +213,7 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
           paragraphs: [
             "Polos and quarter-zips are the most listed items. Filter by price for budget-friendly rotation pieces.",
           ],
-          links: [{ href: "/guides/best-ralph-lauren-finds", label: "Ralph Lauren guide" }],
+          links: [{ href: "/brands/ralph-lauren", label: "Ralph Lauren guide" }],
         },
       ]
     ),
@@ -231,7 +231,7 @@ export const BRAND_AUTHORITY: Record<string, BrandAuthorityContent> = {
           paragraphs: [
             "Triple S and Track-style silhouettes appear frequently. Always confirm live LitBuy price at checkout.",
           ],
-          links: [{ href: "/litbuy-sneakers", label: "Sneakers" }],
+          links: [{ href: "/categories/shoes", label: "Sneakers" }],
         },
       ]
     ),
@@ -396,8 +396,7 @@ const EXTENDED_BRAND_COPY: Record<
     categories: "sneakers, hoodies, jackets, and accessories",
     qcTip: "Nike batches vary widely — compare swoosh placement and toe box height in QC photos.",
     links: [
-      { href: "/litbuy-sneakers", label: "Best sneakers" },
-      { href: "/categories/shoes", label: "Shoe category" },
+      { href: "/categories/shoes", label: "Best sneakers" },
     ],
   },
   jordan: {
@@ -406,14 +405,14 @@ const EXTENDED_BRAND_COPY: Record<
     qcTip: "Jordan 1 highs need hourglass shape and wings logo checks in warehouse QC.",
     links: [
       { href: "/brands/nike", label: "Nike finds" },
-      { href: "/litbuy-sneakers", label: "Best sneakers" },
+      { href: "/categories/shoes", label: "Best sneakers" },
     ],
   },
   adidas: {
     focus: "Campus, Samba, and terrace classics",
     categories: "sneakers and streetwear apparel",
     qcTip: "Check three-stripe alignment and sole shape on Campus and Samba batches.",
-    links: [{ href: "/litbuy-sneakers", label: "Best sneakers" }],
+    links: [{ href: "/categories/shoes", label: "Best sneakers" }],
   },
   moncler: {
     focus: "puffers, vests, and winter outerwear",
@@ -449,7 +448,7 @@ const EXTENDED_BRAND_COPY: Record<
     focus: "oversized runners and statement hoodies",
     categories: "sneakers and designer streetwear",
     qcTip: "Runner sole shape and logo placement vary — always request warehouse QC.",
-    links: [{ href: "/litbuy-sneakers", label: "Best sneakers" }],
+    links: [{ href: "/categories/shoes", label: "Best sneakers" }],
   },
   "louis-vuitton": {
     focus: "monogram bags, belts, and small leather goods",

@@ -26,7 +26,7 @@ const GUIDE_LINKS = [
 ];
 
 const COLLECTION_LINKS = [
-  { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
+  { href: "/litbuy-finds", label: "Best finds 2026" },
   { href: "/brands/nike", label: "Best Nike finds" },
   { href: "/collections/best-qc-approved-finds", label: "QC finds" },
   { href: "/collections/best-budget-finds", label: "Budget collection" },
@@ -35,10 +35,9 @@ const COLLECTION_LINKS = [
 const RESOURCE_LINKS = [
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
   { href: "/latest-finds", label: "Latest finds" },
-  { href: "/rep-finds", label: "Rep finds" },
+  { href: "/best-rep-finds", label: "Rep finds" },
   { href: "/finds", label: "Finds database" },
   { href: "/litbuy-qc", label: "QC finds database" },
-  { href: "/best-rep-finds", label: "Best rep finds" },
 ];
 
 const TRUST_LINKS = [

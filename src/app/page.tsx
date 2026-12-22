@@ -66,7 +66,7 @@ export default async function HomePage() {
       <DiscoveryRail
         title={getDailyFindsTitle()}
         subtitle="A daily rotation of catalog picks with photos and prices"
-        href="/trending-today"
+        href="/trending"
         products={rails.popularToday}
         showTrendingScore
         freshness="updated-daily"
@@ -102,7 +102,7 @@ export default async function HomePage() {
         <DiscoveryRail
           title={getWeeklyFindsTitle()}
           subtitle="Trending sneakers, jackets and streetwear"
-          href="/trending-this-week"
+          href="/trending"
           products={rails.popularWeek}
           showTrendingScore
           freshness="updated-weekly"

@@ -40,7 +40,7 @@ const SUPPORT_RELATED = [
   { href: "/litbuy-coupons", label: "LitBuy invite code" },
   { href: "/telegram-litbuy", label: "LitBuy Telegram" },
   { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
-  { href: "/how-to-save-on-shipping", label: "Save on shipping" },
+  { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
   { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
 ] as const;
 
@@ -93,7 +93,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/how-to-use-litbuy", label: "How to use LitBuy" },
-          { href: "/how-to-save-on-shipping", label: "Save on shipping" },
+          { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping" },
         ],
       },
       {
@@ -192,7 +192,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
           "Browse the LitBuy spreadsheet / catalog so you fill a parcel with finds you actually want — coupon savings matter more on a planned haul than on one-off emergency ships.",
         ],
         links: [
-          { href: "/how-to-save-on-shipping", label: "Save on shipping tips" },
+          { href: "/guides/how-shipping-works-with-agents", label: "Save on shipping tips" },
           { href: "/litbuy-spreadsheet", label: "LitBuy spreadsheet" },
           { href: "/telegram-litbuy", label: "LitBuy Telegram" },
         ],
@@ -360,7 +360,7 @@ export const LITBUY_COUPON_SUPPORT_PAGES: Record<string, AuthorityPage> = {
         ],
         links: [
           { href: "/telegram-litbuy", label: "LitBuy Telegram updates" },
-          { href: "/is-litbuy-legit", label: "Is LitBuy legit" },
+          { href: "/is-litbuy-safe", label: "Is LitBuy legit" },
         ],
       },
       {

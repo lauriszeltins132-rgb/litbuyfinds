@@ -18,7 +18,7 @@ const TIPS = [
   },
   {
     text: "Want fresh products?",
-    href: "/recently-added",
+    href: "/latest-finds",
     label: "View Recently Added",
   },
   {

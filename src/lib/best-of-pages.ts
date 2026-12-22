@@ -47,7 +47,7 @@ function withQc() {
 }
 
 const GUIDE_CLUSTER = [
-  { href: "/litbuy-guide", label: "LitBuy guide" },
+  { href: "/guides", label: "LitBuy guide" },
   { href: "/litbuy-qc", label: "LitBuy QC guide" },
   { href: "/how-to-use-litbuy", label: "How to buy" },
 ];
@@ -71,7 +71,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
       ...GUIDE_CLUSTER,
     ],
     relatedBestOfHrefs: [
-      { href: "/best-finds-this-week", label: "This week" },
+      { href: "/trending", label: "This week" },
       { href: "/litbuy-qc", label: "QC items" },
     ],
     faqs: [
@@ -103,8 +103,8 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["shoes", "hoodies-and-pants"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-litbuy-finds-2026", label: "All best finds" },
-      { href: "/best-finds-this-month", label: "This month" },
+      { href: "/litbuy-finds", label: "All best finds" },
+      { href: "/trending", label: "This month" },
     ],
     faqs: [
       {
@@ -129,8 +129,8 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["shoes", "accessories", "coats-and-jackets"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-finds-this-week", label: "This week" },
-      { href: "/best-litbuy-finds-2026", label: "All best finds" },
+      { href: "/trending", label: "This week" },
+      { href: "/litbuy-finds", label: "All best finds" },
     ],
     faqs: [],
   },
@@ -150,8 +150,8 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["accessories", "tshirts-and-shorts"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-under-30", label: "Under $30" },
-      { href: "/best-under-50", label: "Under $50" },
+      { href: "/collections/best-budget-finds", label: "Under $30" },
+      { href: "/collections/best-under-50", label: "Under $50" },
     ],
     faqs: [
       {
@@ -178,7 +178,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/collections/best-under-20", label: "Under $20" },
-      { href: "/best-under-50", label: "Under $50" },
+      { href: "/collections/best-under-50", label: "Under $50" },
     ],
     faqs: [],
   },
@@ -198,7 +198,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["shoes", "hoodies-and-pants", "accessories"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-under-30", label: "Under $30" },
+      { href: "/collections/best-budget-finds", label: "Under $30" },
       { href: "/collections/best-under-100", label: "Under $100" },
     ],
     faqs: [
@@ -224,7 +224,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["shoes", "coats-and-jackets", "accessories"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-under-50", label: "Under $50" },
+      { href: "/collections/best-under-50", label: "Under $50" },
       { href: "/collections/best-jackets", label: "Best jackets" },
     ],
     faqs: [],
@@ -244,11 +244,11 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedBrandSlugs: ["nike", "jordan", "adidas", "new-balance", "asics"],
     relatedCategorySlugs: ["shoes"],
     relatedGuideHrefs: [
-      { href: "/litbuy-sneakers", label: "LitBuy sneakers guide" },
+      { href: "/categories/shoes", label: "LitBuy sneakers guide" },
       ...GUIDE_CLUSTER,
     ],
     relatedBestOfHrefs: [
-      { href: "/best-under-50", label: "Sneakers under $50" },
+      { href: "/collections/best-under-50", label: "Sneakers under $50" },
       { href: "/litbuy-qc", label: "QC sneakers" },
     ],
     faqs: [
@@ -298,8 +298,8 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedCategorySlugs: ["hoodies-and-pants"],
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
-      { href: "/best-under-50", label: "Under $50" },
-      { href: "/best-litbuy-finds-2026", label: "All best finds" },
+      { href: "/collections/best-under-50", label: "Under $50" },
+      { href: "/litbuy-finds", label: "All best finds" },
     ],
     faqs: [],
   },
@@ -355,7 +355,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
     relatedGuideHrefs: GUIDE_CLUSTER,
     relatedBestOfHrefs: [
       { href: "/collections/best-bags", label: "Best bags" },
-      { href: "/best-under-30", label: "Under $30" },
+      { href: "/collections/best-budget-finds", label: "Under $30" },
     ],
     faqs: [],
   },
@@ -378,7 +378,7 @@ export const BEST_OF_PAGES: Record<string, BestOfPageConfig> = {
       { href: "/guides/how-to-check-qc-photos", label: "How to check QC" },
     ],
     relatedBestOfHrefs: [
-      { href: "/litbuy-sneakers", label: "Best sneakers" },
+      { href: "/categories/shoes", label: "Best sneakers" },
       { href: "/collections/best-jackets", label: "Best jackets" },
     ],
     faqs: [
@@ -446,7 +446,7 @@ export function getContextualBestOfLinks(context: {
   maxPrice?: number;
 }): { href: string; label: string }[] {
   const links: { href: string; label: string }[] = [
-    { href: "/best-litbuy-finds-2026", label: "Best Finds" },
+    { href: "/litbuy-finds", label: "Best Finds" },
     { href: "/collections", label: "Collections" },
   ];
 
@@ -466,7 +466,7 @@ export function getContextualBestOfLinks(context: {
   }
 
   if (context.categorySlug === "shoes" || context.brandSlug === "nike" || context.brandSlug === "jordan") {
-    links.push({ href: "/litbuy-sneakers", label: "Best Sneakers" });
+    links.push({ href: "/categories/shoes", label: "Best Sneakers" });
   }
   if (context.categorySlug === "coats-and-jackets" || context.brandSlug === "moncler") {
     links.push({ href: "/collections/best-jackets", label: "Best Jackets" });
@@ -479,7 +479,7 @@ export function getContextualBestOfLinks(context: {
   }
 
   if (context.maxPrice !== undefined && context.maxPrice <= 30) {
-    links.push({ href: "/collections/best-under-30", label: "Under $30" });
+    links.push({ href: "/collections/best-budget-finds", label: "Under $30" });
   } else if (context.maxPrice !== undefined && context.maxPrice <= 50) {
     links.push({ href: "/collections/best-under-50", label: "Under $50" });
   } else {
@@ -487,7 +487,7 @@ export function getContextualBestOfLinks(context: {
   }
 
   links.push({ href: "/litbuy-qc", label: "Top QC Finds" });
-  links.push({ href: "/collections/trending-this-week", label: "Trending Week" });
+  links.push({ href: "/trending", label: "Trending Week" });
 
   const seen = new Set<string>();
   return links.filter((link) => {

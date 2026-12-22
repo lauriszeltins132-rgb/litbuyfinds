@@ -65,7 +65,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       { href: "/guides/litbuy-finds", label: "LitBuy finds guide" },
     ],
     clusterLinks: [
-      { href: "/litbuy-sneakers", label: "Best sneakers" },
+      { href: "/categories/shoes", label: "Best sneakers" },
       { href: "/collections/best-jordan-finds", label: "Jordan finds" },
     ],
   }),
@@ -79,12 +79,12 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Jordan-heavy collection ranked for photos and QC. Share this page when someone asks for Jordan links.",
     getProducts: TOP_LISTS["best-jordan-finds-2026"].getProducts,
     relatedLinks: [
-      { href: "/best-jordan-finds-2026", label: "Jordan 2026 list" },
+      { href: "/collections/best-jordan-finds", label: "Jordan 2026 list" },
       { href: "/brands/jordan", label: "All Jordan" },
     ],
     clusterLinks: [
       { href: "/brands/nike", label: "Nike finds" },
-      { href: "/litbuy-sneakers", label: "Sneakers" },
+      { href: "/categories/shoes", label: "Sneakers" },
     ],
   }),
   "best-moncler-finds": wrap("best-moncler-finds", {
@@ -116,7 +116,6 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     getProducts: TOP_LISTS["top-budget-finds"].getProducts,
     relatedLinks: [
       { href: "/collections/best-budget-finds", label: "Top budget list" },
-      { href: "/deals", label: "Deals page" },
     ],
     clusterLinks: [
       { href: "/litbuy-spreadsheet", label: "Spreadsheet guide" },
@@ -170,8 +169,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Handbags, crossbody, and backpack picks with photos and LitBuy links.",
     getProducts: TOP_LISTS["top-designer-bags"].getProducts,
     relatedLinks: [
-      { href: "/top-designer-bags", label: "Designer bags list" },
-      { href: "/best-bag-brands-on-litbuy", label: "Bag brands" },
+      { href: "/collections/best-bags", label: "Designer bags list" },
     ],
     clusterLinks: [
       { href: "/collections/best-budget-finds", label: "Budget finds" },
@@ -187,7 +185,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "Sneaker-heavy shareable collection for TikTok bios, Discord, and Reddit threads.",
     getProducts: TOP_LISTS["top-rep-sneakers"].getProducts,
     relatedLinks: [
-      { href: "/top-rep-sneakers", label: "Top sneakers list" },
+      { href: "/collections/best-jordan-finds", label: "Top sneakers list" },
       { href: "/categories/shoes", label: "Shoes category" },
     ],
     clusterLinks: [
@@ -205,10 +203,9 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "A shareable snapshot of standout LitBuy rep finds for 2026 — curated from the spreadsheet catalog with QC references, trusted agent links, and daily sync updates.",
     getProducts: () => getEditorsPicks(96),
     relatedLinks: [
-      { href: "/best-litbuy-finds-2026", label: "Best finds landing page" },
+      { href: "/litbuy-finds", label: "Best finds landing page" },
       { href: "/collections/best-budget-finds", label: "Budget finds" },
-      { href: "/top-litbuy-finds-this-month", label: "This month" },
-      { href: "/most-popular-finds-now", label: "Popular today" },
+      { href: "/trending", label: "This month" },
       { href: "/guides/litbuy-finds", label: "LitBuy finds guide" },
     ],
     clusterLinks: [
@@ -232,7 +229,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       { href: "/guides/litbuy-finds", label: "LitBuy finds guide" },
     ],
     clusterLinks: [
-      { href: "/best-litbuy-finds-2026", label: "Best finds 2026" },
+      { href: "/litbuy-finds", label: "Best finds 2026" },
     ],
   }),
 
@@ -321,7 +318,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     getProducts: TOP_LISTS["top-products-under-20"].getProducts,
     relatedLinks: [
       { href: "/collections/best-under-20", label: "Under $20 list" },
-      { href: "/collections/best-under-30", label: "Under $30" },
+      { href: "/collections/best-budget-finds", label: "Under $30" },
     ],
     clusterLinks: [{ href: "/collections/best-budget-finds", label: "Budget finds" }],
   }),
@@ -335,7 +332,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     intro: "Budget-friendly rotation pieces under $30 with LitBuy links.",
     getProducts: TOP_LISTS["top-budget-finds"].getProducts,
     relatedLinks: [
-      { href: "/best-under-30", label: "Under $30 list" },
+      { href: "/collections/best-budget-finds", label: "Under $30 list" },
       { href: "/collections/best-under-50", label: "Under $50" },
     ],
     clusterLinks: [{ href: "/collections/best-under-20", label: "Under $20" }],
@@ -350,10 +347,10 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     intro: "Mid-budget picks under $50 — strong value for haul building and first-time buyers.",
     getProducts: TOP_LISTS["top-products-under-50"].getProducts,
     relatedLinks: [
-      { href: "/best-under-50", label: "Under $50 list" },
+      { href: "/collections/best-under-50", label: "Under $50 list" },
       { href: "/collections/best-under-100", label: "Under $100" },
     ],
-    clusterLinks: [{ href: "/litbuy-sneakers", label: "Best sneakers" }],
+    clusterLinks: [{ href: "/categories/shoes", label: "Best sneakers" }],
   }),
 
   "best-under-100": wrap("best-under-100", {
@@ -386,7 +383,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     ],
     clusterLinks: [
       { href: "/collections/best-qc-approved-finds", label: "QC finds" },
-      { href: "/litbuy-sneakers", label: "Sneakers" },
+      { href: "/categories/shoes", label: "Sneakers" },
     ],
   }),
 
@@ -401,10 +398,9 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
     getProducts: () => filterFeaturedEligible(priced(getTrendingProducts())).slice(0, 72),
     relatedLinks: [
       { href: "/trending", label: "Trending page" },
-      { href: "/best-finds-this-week", label: "Best this week" },
     ],
     clusterLinks: [
-      { href: "/best-litbuy-finds-2026", label: "Best 2026" },
+      { href: "/litbuy-finds", label: "Best 2026" },
     ],
   }),
 
@@ -418,8 +414,7 @@ export const SHARE_COLLECTIONS: Record<string, SeoListConfig> = {
       "High-engagement picks from visitor clicks and saves — useful when you want what others are bookmarking.",
     getProducts: () => getEngagementPicks(72),
     relatedLinks: [
-      { href: "/most-popular-finds-now", label: "Popular today" },
-      { href: "/collections/trending-this-week", label: "Trending week" },
+      { href: "/trending", label: "Popular today" },
       { href: "/litbuy-coupons", label: "LitBuy coupons" },
     ],
     clusterLinks: [

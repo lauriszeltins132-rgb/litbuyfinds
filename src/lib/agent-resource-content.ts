@@ -383,7 +383,6 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
               ]
             : [
                 { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet hub" },
-                { href: "/rep-agent-spreadsheets", label: "All agent spreadsheets" },
               ]),
         ],
       },
@@ -432,11 +431,10 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
             ]
           : [
               { href: agentFindsPath(agent), label: `${name} finds` },
-              { href: "/sneaker-finds", label: "Sneaker finds" },
+              { href: "/categories/shoes", label: "Sneaker finds" },
               { href: "/clothing-finds", label: "Clothing finds" },
-              { href: "/streetwear-spreadsheet", label: "Streetwear finds" },
-              { href: "/jacket-finds", label: "Jacket finds" },
-              { href: "/rep-finds", label: "Rep finds hub" },
+              { href: "/categories/coats-and-jackets", label: "Jacket finds" },
+              { href: "/best-rep-finds", label: "Rep finds hub" },
             ],
       },
       {
@@ -454,7 +452,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
             ],
         links: [
           { href: "/litbuy-qc", label: "QC finds database" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
           { href: "/collections/best-qc-approved-finds", label: "QC finds" },
         ],
       },
@@ -468,7 +466,6 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
         ],
         links: [
           { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet (canonical)" },
-          { href: "/best-rep-spreadsheets", label: "Best rep spreadsheets" },
           { href: agentReviewPath(agent), label: `${name} review` },
         ],
       },
@@ -502,8 +499,7 @@ export function buildAgentSpreadsheetConfig(agent: AgentResourceDefinition) {
       { href: "/litbuy-spreadsheet", label: "LitBuy Spreadsheet" },
       { href: "/latest-finds", label: "Latest finds" },
       { href: "/litbuy-qc", label: "QC finds database" },
-      { href: "/rep-finds", label: "Rep finds" },
-      { href: "/rep-agent-spreadsheets", label: "Agent spreadsheets hub" },
+      { href: "/best-rep-finds", label: "Rep finds" },
       ...SPREADSHEET_CLUSTER_LINKS.filter(
         (link) => !link.href.includes(slug)
       ).slice(0, 5),
@@ -737,7 +733,7 @@ export function buildAgentReviewPage(
         ],
         links: [
           { href: "/guides/how-shipping-works-with-agents", label: "Shipping guide" },
-          { href: "/what-are-qc-photos", label: "What are QC photos" },
+          { href: "/litbuy-qc-photos", label: "What are QC photos" },
         ],
       },
       {

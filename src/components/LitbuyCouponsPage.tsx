@@ -329,7 +329,7 @@ export default function LitbuyCouponsPage() {
               the percentage as a checkout discount, not a flat fee. Pair the
               shipping coupon with lighter finds when testing your first haul, and
               see our{" "}
-              <Link href="/how-to-save-on-shipping" className="font-semibold text-accent hover:underline">
+              <Link href="/guides/how-shipping-works-with-agents" className="font-semibold text-accent hover:underline">
                 shipping savings guide
               </Link>{" "}
               for haul tips.

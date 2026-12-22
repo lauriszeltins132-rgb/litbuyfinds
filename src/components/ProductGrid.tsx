@@ -46,7 +46,7 @@ export default memo(function ProductGrid({
             New finds
           </Link>
           <Link
-            href="/best-under-30"
+            href="/collections/best-budget-finds"
             className="rounded-full border border-border px-4 py-2 text-sm font-bold hover:border-accent/40 hover:text-accent"
           >
             Under $30

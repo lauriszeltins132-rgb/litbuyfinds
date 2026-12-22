@@ -20,7 +20,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
           "Streetwear listings are tagged inconsistently — one seller calls it a crewneck, another a sweatshirt. Collections like our streetwear top list group stronger entries so you see shape and price before diving into filters.",
           "Open the streetwear collection first, then note which brands or silhouettes keep appearing. That tells you what is actively dropping this week.",
         ],
-        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
+        links: [{ href: "/clothing-finds", label: "Top streetwear finds" }],
       },
       {
         heading: "Build outfits by layer",
@@ -41,7 +41,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/trending", label: "Trending finds" },
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/latest-finds", label: "Recently added" },
         ],
       },
       {
@@ -108,7 +108,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Editorial streetwear lists sometimes surface hoodies that are trending before they appear in your default sort order. Use both the category lane and collection pages when hunting a specific aesthetic.",
         ],
-        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
+        links: [{ href: "/clothing-finds", label: "Top streetwear finds" }],
       },
     ],
     faqs: [
@@ -222,8 +222,8 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
           "Neutral blanks anchor a wardrobe; graphics add personality. Browse price-sorted basics first if you are filling gaps, then hunt statement pieces on trending or recently added.",
         ],
         links: [
-          { href: "/deals", label: "Budget finds" },
-          { href: "/recently-added", label: "Recently added" },
+          { href: "/collections/best-budget-finds", label: "Budget finds" },
+          { href: "/latest-finds", label: "Recently added" },
         ],
       },
     ],
@@ -280,7 +280,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Streetwear top lists sometimes highlight coordinated bottom pieces trending with a specific aesthetic. Check collections when category scrolling feels noisy.",
         ],
-        links: [{ href: "/streetwear-spreadsheet", label: "Top streetwear finds" }],
+        links: [{ href: "/clothing-finds", label: "Top streetwear finds" }],
       },
     ],
     faqs: [
@@ -377,7 +377,7 @@ export const FASHION_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "When you want label-specific silhouettes — monogram canvas, quilting patterns, hardware families — designer bag collections narrow the field faster than scrolling the full category.",
         ],
-        links: [{ href: "/top-designer-bags", label: "Top designer bags" }],
+        links: [{ href: "/collections/best-bags", label: "Top designer bags" }],
       },
       {
         heading: "Compare hardware and strap options",

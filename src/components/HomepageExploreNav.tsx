@@ -9,7 +9,7 @@ const EXPLORE_LINKS = [
   {
     title: "Recently Added",
     description: "Fresh drops from the latest sheet",
-    href: "/recently-added",
+    href: "/latest-finds",
   },
   {
     title: "Brands",
@@ -29,7 +29,7 @@ const EXPLORE_LINKS = [
   {
     title: "How to Buy",
     description: "Step-by-step LitBuy ordering guide",
-    href: "/guides/how-to-order-from-litbuy",
+    href: "/how-to-use-litbuy",
   },
 ] as const;
 

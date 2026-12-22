@@ -20,7 +20,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
           "Top rep sneakers and best rep sneakers pages group high-traffic silhouettes — runners, basketball shapes, and everyday retro styles — with photos and agent links ready to open.",
         ],
         links: [
-          { href: "/top-rep-sneakers", label: "Top rep sneakers" },
+          { href: "/collections/best-jordan-finds", label: "Top rep sneakers" },
         ],
       },
       {
@@ -48,7 +48,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "When a pair looks right, click through to LitBuy, confirm size and colorway, and pay. Wait for warehouse QC before you add it to an international haul.",
         ],
-        links: [{ href: "/guides/how-to-order-from-litbuy", label: "How to order" }],
+        links: [{ href: "/how-to-use-litbuy", label: "How to order" }],
       },
     ],
     faqs: [
@@ -264,7 +264,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Not every NB listing is a premium 990. Scan lower price bands on the brand page or under-$50 collections for simpler runners and sale colorways.",
         ],
-        links: [{ href: "/deals", label: "Deals under $30" }],
+        links: [{ href: "/collections/best-budget-finds", label: "Deals under $30" }],
       },
     ],
     faqs: [
@@ -352,7 +352,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         paragraphs: [
           "Top products under $50 gathers sub-fifty listings across categories with photos prioritized. Sneakers rotate in as imports update — check back if your size is not there today.",
         ],
-        links: [{ href: "/top-products-under-50", label: "Top under $50" }],
+        links: [{ href: "/collections/best-under-50", label: "Top under $50" }],
       },
       {
         heading: "Filter the shoe category",
@@ -361,7 +361,7 @@ export const SNEAKER_GUIDES: Record<string, GuidePage> = {
         ],
         links: [
           { href: "/categories/shoes", label: "All shoes" },
-          { href: "/deals", label: "Deals under $30" },
+          { href: "/collections/best-budget-finds", label: "Deals under $30" },
         ],
       },
       {
