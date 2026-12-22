@@ -126,9 +126,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     product.group === "featured"
       ? product.category_slug === "trending-now"
         ? "/trending"
-        : product.category_slug === "latest-finds"
-          ? "/latest-finds"
-          : "/latest"
+        : "/latest-finds"
       : `/categories/${product.category_slug}`;
   const categoryFindsHref = getCategoryFindsPagePath(product.category_slug);
   const facts = getProductFacts(product, categoryHref);
